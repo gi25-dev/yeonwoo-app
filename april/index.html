@@ -512,139 +512,305 @@ function seedLesson8(){
   };
 }
 
-/* ---------- seed data: B3 Lesson 1 · What’s Bal Diwas? ---------- */
-function seedB3L1(){
+/* ---------- seed data: B1 Lesson 1 · Where Is Harry? (Part 1) ---------- */
+function seedB1L1(){
   return {
-    id: 'b3l1',
-    book: 'Seed 1 · B3',
+    id: 'b1l1',
+    book: DEFAULT_SEED + ' · B1',
     no: 1,
-    bookCode: 'B3',
-    title: 'What’s Bal Diwas?',
+    bookCode: 'B1',
+    title: 'Where Is Harry? (Part 1)',
     passage: [
-      '“You don’t need [[your school uniform]],” Mom says. “It’s Bal Diwas today!”',
-      'Bonnie sighs. “I don’t know what that is. India has too many [[special celebrations]].”',
-      '“I know the culture seems strange,” Mom says, “but I’m glad we moved here.”',
-      '“I [[miss my old school]],” Bonnie says. “We had more playtime there.”',
-      '“Well, you’re in luck,” Mom says. “Today, you get to [[play all day]]. ‘Bal Diwas’ means ‘Children’s Day’!”'
+      'Brent’s class [[owns a pet hamster]].',
+      'His name is Harry.',
+      'Everyone loves him.',
+      'This week, it is [[Brent’s turn to take care of Harry]].',
+      '“Don’t forget about Harry,” the teacher says kindly.',
+      'On Monday, Brent feeds Harry.',
+      'On Tuesday, Brent [[forgets about Harry]].',
+      'On Wednesday, Brent suddenly remembers.',
+      'He checks on Harry.',
+      'Harry’s cage is empty!',
+      'Brent [[looks everywhere]].',
+      'He doesn’t find him.',
+      'Where did Harry go?'
     ],
     dialog: [
-      {who:'A', text:'What special day is it today?'},
-      {who:'B', text:'Oh, it’s Children’s Day!'},
-      {who:'A', text:'Huh? What’s that?'},
-      {who:'B', text:'It means you get to play all day.'}
+      {who:'A', text:'Our class needs a pet.'},
+      {who:'B', text:'What pet should we get?'},
+      {who:'A', text:'How about a hamster?'},
+      {who:'B', text:'Sure! Then, we’ll need a cage for it.'}
     ],
     vocab: [
-      {w:'all day', m:'하루 종일', bold:true},
-      {w:'celebration', m:'기념 행사', bold:true},
-      {w:'Children’s Day', m:'어린이날', bold:true},
-      {w:'glad', m:'기쁜', bold:true},
-      {w:'luck', m:'운, 행운', bold:true},
-      {w:'move', m:'이사하다', bold:true},
-      {w:'old', m:'예전의', bold:true},
-      {w:'playtime', m:'놀이 시간', bold:true},
-      {w:'special', m:'특별한', bold:true},
-      {w:'strange', m:'낯선, 이상한', bold:true},
-      {w:'culture', m:'문화', bold:false},
-      {w:'India', m:'인도', bold:false},
-      {w:'mean', m:'뜻하다', bold:false},
-      {w:'miss', m:'그리워하다', bold:false},
-      {w:'need', m:'필요하다', bold:false},
-      {w:'play', m:'놀다', bold:false},
-      {w:'school uniform', m:'교복', bold:false},
-      {w:'seem', m:'(~인 것처럼) 보이다', bold:false},
-      {w:'sigh', m:'한숨을 쉬다', bold:false},
-      {w:'too', m:'너무', bold:false}
+      {w:'cage', m:'(동물의) 우리', bold:true},
+      {w:'check on', m:'~을 확인하다', bold:true},
+      {w:'empty', m:'비어 있는', bold:true},
+      {w:'feed', m:'먹이를 주다', bold:true},
+      {w:'find', m:'찾다', bold:true},
+      {w:'own', m:'가지고 있다, 소유하다', bold:true},
+      {w:'pet', m:'반려동물', bold:true},
+      {w:'remember', m:'기억하다', bold:true},
+      {w:'take care of', m:'~를 돌보다', bold:true},
+      {w:'turn', m:'차례', bold:true},
+      {w:'class', m:'반', bold:false},
+      {w:'everyone', m:'모두', bold:false},
+      {w:'everywhere', m:'모든 곳에', bold:false},
+      {w:'forget', m:'잊다', bold:false},
+      {w:'hamster', m:'햄스터', bold:false},
+      {w:'kindly', m:'친절하게', bold:false},
+      {w:'look', m:'찾아보다', bold:false},
+      {w:'name', m:'이름', bold:false},
+      {w:'suddenly', m:'갑자기', bold:false},
+      {w:'week', m:'주, 일주일', bold:false}
     ],
     keyVoca: [
-      {word:'all day', phrase:'play all day', m:'하루 종일 놀다'},
-      {word:'celebration', phrase:'special celebrations', m:'특별한 기념 행사들'},
-      {word:'Children’s Day', phrase:'Children’s Day', m:'어린이날'},
-      {word:'glad', phrase:'I’m glad', m:'나는 기쁘다'},
-      {word:'luck', phrase:'in luck', m:'운이 좋은'},
-      {word:'move', phrase:'moved here', m:'여기로 이사 왔다'},
-      {word:'old', phrase:'my old school', m:'나의 예전 학교'},
-      {word:'playtime', phrase:'had more playtime', m:'더 많은 놀이 시간이 있었다'},
-      {word:'special', phrase:'special celebrations', m:'특별한 기념 행사들'},
-      {word:'strange', phrase:'seems strange', m:'낯설게 보이다'}
+      {word:'cage', phrase:'Harry’s cage', m:'Harry의 우리'},
+      {word:'check on', phrase:'checks on Harry', m:'Harry를 확인한다'},
+      {word:'empty', phrase:'Harry’s cage is empty.', m:'Harry의 우리가 비어 있다.'},
+      {word:'feed', phrase:'feeds Harry', m:'Harry에게 먹이를 준다'},
+      {word:'find', phrase:'doesn’t find him', m:'그를 찾지 못한다'},
+      {word:'own', phrase:'owns a pet hamster', m:'반려 햄스터를 가지고 있다'},
+      {word:'pet', phrase:'owns a pet hamster', m:'반려 햄스터를 가지고 있다'},
+      {word:'remember', phrase:'suddenly remembers', m:'갑자기 기억한다'},
+      {word:'take care of', phrase:'take care of Harry', m:'Harry를 돌보다'},
+      {word:'turn', phrase:'Brent’s turn', m:'Brent의 차례'}
     ],
     chunk: [
-      {s:'“You don’t need [[your school uniform]].”', m:'“너는 네 교복이 필요 없어.”'},
-      {s:'“India has too many [[special celebrations]].”', m:'“인도에는 너무 많은 특별한 기념 행사들이 있어요.”'},
-      {s:'“I [[miss my old school]].”', m:'“저는 제 옛 학교가 그리워요.”'},
-      {s:'“Today, you get to [[play all day]].”', m:'“오늘 너는 하루 종일 놀 수 있단다.”'}
+      {s:'Brent’s class [[owns a pet hamster]].', m:'Brent의 반은 반려 햄스터를 가지고 있다.'},
+      {s:'This week, it is [[Brent’s turn to take care of Harry]].', m:'이번 주는 Brent가 Harry를 돌볼 차례다.'},
+      {s:'On Tuesday, Brent [[forgets about Harry]].', m:'화요일에 Brent는 Harry에 대해 잊어버린다.'},
+      {s:'Brent [[looks everywhere]].', m:'Brent는 모든 곳을 찾아본다.'}
     ],
-    created: '2026-11-24'
+    created: '2026-11-29'
   };
 }
 
-/* ---------- seed data: B3 Lesson 2 · You’re Invited! ---------- */
-function seedB3L2(){
+/* ---------- seed data: B1 Lesson 2 · Where Is Harry? (Part 2) ---------- */
+function seedB1L2(){
   return {
-    id: 'b3l2',
-    book: 'Seed 1 · B3',
+    id: 'b1l2',
+    book: DEFAULT_SEED + ' · B1',
     no: 2,
-    bookCode: 'B3',
-    title: 'You’re Invited!',
+    bookCode: 'B1',
+    title: 'Where Is Harry? (Part 2)',
     passage: [
-      'Dear Jing,',
-      'In November, we [[celebrate Thanksgiving]]. Everyone celebrates what they have. We think about how lucky we are.',
-      'Thanksgiving is also [[a day to eat]]! Mom is going to make pumpkin pie. Dad is going to make turkey stuffing. Together, we will [[cook a turkey]].',
-      'But do you know the best part? You and your family are invited! I hope that you can come. Please [[write back to me]] soon!',
-      'Your friend, Maria'
+      'Brent looks for Harry the hamster.',
+      'He asks his classmates to help.',
+      '“Is he [[under a desk]]?” asks Brent.',
+      '“No, he isn’t,” Jim answers.',
+      '“Is he behind the green bookshelf?” asks Brent hopefully.',
+      '“No,” says Lisa.',
+      'Then, Brent hears [[an unusual noise]].',
+      'He looks [[inside Sarah’s desk]].',
+      'It’s Harry!',
+      'He is eating Sarah’s peanuts.',
+      'Everyone is [[glad to see Harry]].',
+      '“I won’t forget to feed Harry again!” says Brent.'
     ],
     dialog: [
-      {who:'A', text:'I can’t wait for Thanksgiving!'},
-      {who:'B', text:'What are you going to do? I have no plans.'},
-      {who:'A', text:'Our family is going to cook a turkey. You should come!'},
-      {who:'B', text:'That sounds fun. Now, I’m so excited!'}
+      {who:'A', text:'We’re getting a kitten. Are you excited?'},
+      {who:'B', text:'Oh, Mom. Yes! What do we need to do?'},
+      {who:'A', text:'First, we need to get pet food.'},
+      {who:'B', text:'And let’s buy some toys, too!'}
     ],
     vocab: [
-      {w:'celebrate', m:'기념하다', bold:true},
-      {w:'eat', m:'먹다', bold:true},
-      {w:'hope', m:'바라다', bold:true},
-      {w:'invite', m:'초대하다', bold:true},
-      {w:'lucky', m:'운이 좋은', bold:true},
-      {w:'part', m:'부분', bold:true},
-      {w:'pumpkin', m:'호박', bold:true},
-      {w:'Thanksgiving', m:'추수감사절', bold:true},
-      {w:'turkey', m:'칠면조', bold:true},
-      {w:'write back', m:'답장하다', bold:true},
-      {w:'best', m:'가장 좋은', bold:false},
-      {w:'come', m:'오다', bold:false},
-      {w:'cook', m:'요리하다', bold:false},
-      {w:'November', m:'11월', bold:false},
-      {w:'pie', m:'파이', bold:false},
-      {w:'plan', m:'계획', bold:false},
-      {w:'soon', m:'곧', bold:false},
-      {w:'sound', m:'들리다', bold:false},
-      {w:'think', m:'생각하다', bold:false},
-      {w:'together', m:'다 같이', bold:false}
+      {w:'behind', m:'뒤에', bold:true},
+      {w:'bookshelf', m:'책장', bold:true},
+      {w:'classmate', m:'반 친구', bold:true},
+      {w:'help', m:'도와주다, 돕다', bold:true},
+      {w:'inside', m:'안에', bold:true},
+      {w:'look for', m:'~을 찾아보다', bold:true},
+      {w:'noise', m:'소리', bold:true},
+      {w:'peanut', m:'땅콩', bold:true},
+      {w:'under', m:'밑에', bold:true},
+      {w:'unusual', m:'(보통과 달리) 이상한', bold:true},
+      {w:'again', m:'다시', bold:false},
+      {w:'answer', m:'대답하다', bold:false},
+      {w:'ask', m:'① 요청하다 ② 묻다', bold:false},
+      {w:'desk', m:'책상', bold:false},
+      {w:'eat', m:'먹다', bold:false},
+      {w:'glad', m:'기쁜', bold:false},
+      {w:'green', m:'초록색의', bold:false},
+      {w:'hear', m:'듣다', bold:false},
+      {w:'hopefully', m:'희망을 갖고', bold:false},
+      {w:'kitten', m:'새끼 고양이', bold:false}
     ],
     keyVoca: [
-      {word:'celebrate', phrase:'celebrate Thanksgiving', m:'추수감사절을 기념한다'},
-      {word:'eat', phrase:'a day to eat', m:'먹기 위한 날'},
-      {word:'hope', phrase:'hope that you can come', m:'네가 올 수 있길 바란다'},
-      {word:'invite', phrase:'are invited', m:'초대되었다'},
-      {word:'lucky', phrase:'how lucky we are', m:'우리가 얼마나 운이 좋은지'},
-      {word:'part', phrase:'the best part', m:'가장 좋은 부분'},
-      {word:'pumpkin', phrase:'pumpkin pie', m:'호박 파이'},
-      {word:'Thanksgiving', phrase:'celebrate Thanksgiving', m:'추수감사절을 기념한다'},
-      {word:'turkey', phrase:'cook a turkey', m:'칠면조를 요리하다'},
-      {word:'write back', phrase:'write back to me', m:'나에게 답장하다'}
+      {word:'behind', phrase:'behind the green bookshelf', m:'초록색 책장 뒤에'},
+      {word:'bookshelf', phrase:'the green bookshelf', m:'초록색 책장'},
+      {word:'classmate', phrase:'his classmates', m:'그의 반 친구들'},
+      {word:'help', phrase:'asks his classmates to help', m:'그의 반 친구들에게 도와달라고 요청한다'},
+      {word:'inside', phrase:'looks inside Sarah’s desk', m:'Sarah의 책상 안을 들여다본다'},
+      {word:'look for', phrase:'looks for Harry the hamster', m:'햄스터 Harry를 찾아본다'},
+      {word:'noise', phrase:'an unusual noise', m:'이상한 소리'},
+      {word:'peanut', phrase:'Sarah’s peanuts', m:'Sarah의 땅콩들'},
+      {word:'under', phrase:'under a desk', m:'책상 밑에'},
+      {word:'unusual', phrase:'an unusual noise', m:'이상한 소리'}
     ],
     chunk: [
-      {s:'In November, we [[celebrate Thanksgiving]].', m:'11월에 우리는 추수감사절을 기념해.'},
-      {s:'Thanksgiving is also [[a day to eat]]!', m:'추수감사절은 또한 먹기 위한 날이기도 해!'},
-      {s:'Together, we will [[cook a turkey]].', m:'우리는 다 같이 칠면조를 요리할 거야.'},
-      {s:'Please [[write back to me]] soon!', m:'부디 곧 나에게 답장해 줘!'}
+      {s:'“Is he [[under a desk]]?” asks Brent.', m:'“그가 책상 밑에 있니?” Brent가 묻는다.'},
+      {s:'Then, Brent hears [[an unusual noise]].', m:'그때, Brent는 이상한 소리를 듣는다.'},
+      {s:'He looks [[inside Sarah’s desk]].', m:'그는 Sarah의 책상 안을 들여다본다.'},
+      {s:'Everyone is [[glad to see Harry]].', m:'모두들 Harry를 봐서 기쁘다.'}
     ],
-    created: '2026-11-24'
+    created: '2026-11-29'
+  };
+}
+
+/* ---------- seed data: B1 Lesson 3 · Mr. Garcia’s Surprise ---------- */
+function seedB1L3(){
+  return {
+    id: 'b1l3',
+    book: DEFAULT_SEED + ' · B1',
+    no: 3,
+    bookCode: 'B1',
+    title: 'Mr. Garcia’s Surprise',
+    passage: [
+      'Mr. Garcia [[walks into the classroom]].',
+      '“Good morning!” he calls cheerfully.',
+      'The students are usually loud.',
+      'But not today.',
+      'They just say, “Hello.”',
+      'The students are around the big table.',
+      'They [[hide their work]].',
+      '“Do they have a secret?” Mr. Garcia wonders.',
+      'Finally, he says, “[[Time for class]]!”',
+      'The students [[hold up]] a big picture.',
+      'It says, “Happy Teachers’ Day!”',
+      'The students smile.',
+      'Mr. Garcia smiles back.',
+      '“Thanks, everyone!” he says.'
+    ],
+    dialog: [
+      {who:'A', text:'Teachers’ Day is coming soon. Should we do something special?'},
+      {who:'B', text:'Yes, we can draw a picture for our teacher.'},
+      {who:'A', text:'That’s nice. And we can sing a song, too!'},
+      {who:'B', text:'Great! Let’s plan this together.'}
+    ],
+    expr: [
+      ['smile back', '되받아 미소 짓다']
+    ],
+    vocab: [
+      {w:'around', m:'주위에', bold:true},
+      {w:'cheerfully', m:'기분 좋게', bold:true},
+      {w:'classroom', m:'교실', bold:true},
+      {w:'hide', m:'숨기다', bold:true},
+      {w:'hold up', m:'들어 올리다', bold:true},
+      {w:'loud', m:'시끄러운', bold:true},
+      {w:'secret', m:'비밀', bold:true},
+      {w:'table', m:'탁자', bold:true},
+      {w:'wonder', m:'궁금해하다', bold:true},
+      {w:'work', m:'작업물', bold:true},
+      {w:'call', m:'외치다', bold:false},
+      {w:'class', m:'수업', bold:false},
+      {w:'finally', m:'마침내', bold:false},
+      {w:'just', m:'단지', bold:false},
+      {w:'picture', m:'그림', bold:false},
+      {w:'plan', m:'계획하다', bold:false},
+      {w:'student', m:'학생', bold:false},
+      {w:'Teachers’ Day', m:'스승의 날', bold:false},
+      {w:'time', m:'시간', bold:false},
+      {w:'usually', m:'평소에', bold:false}
+    ],
+    keyVoca: [
+      {word:'around', phrase:'around the big table', m:'큰 탁자 주위에'},
+      {word:'cheerfully', phrase:'calls cheerfully', m:'기분 좋게 외친다'},
+      {word:'classroom', phrase:'walks into the classroom', m:'교실 안으로 걸어 들어온다'},
+      {word:'hide', phrase:'hide their work', m:'그들의 작업물을 숨긴다'},
+      {word:'hold up', phrase:'hold up a big picture', m:'큰 그림을 들어 올린다'},
+      {word:'loud', phrase:'usually loud', m:'평소에 시끄러운'},
+      {word:'secret', phrase:'have a secret', m:'비밀이 있다'},
+      {word:'table', phrase:'around the big table', m:'큰 탁자 주위에'},
+      {word:'wonder', phrase:'Mr. Garcia wonders', m:'Garcia 선생님이 궁금해한다'},
+      {word:'work', phrase:'hide their work', m:'그들의 작업물을 숨긴다'}
+    ],
+    chunk: [
+      {s:'Mr. Garcia [[walks into the classroom]].', m:'Garcia 선생님이 교실 안으로 걸어 들어온다.'},
+      {s:'They [[hide their work]].', m:'그들은 그들의 작업물을 숨긴다.'},
+      {s:'Finally, he says, “[[Time for class]]!”', m:'마침내 그가 말한다. “수업 시간이다!”'},
+      {s:'The students [[hold up]] a big picture.', m:'학생들이 큰 그림을 들어 올린다.'}
+    ],
+    created: '2026-11-29'
+  };
+}
+
+/* ---------- seed data: B1 Lesson 4 · Learning Adventures ---------- */
+function seedB1L4(){
+  return {
+    id: 'b1l4',
+    book: DEFAULT_SEED + ' · B1',
+    no: 4,
+    bookCode: 'B1',
+    title: 'Learning Adventures',
+    passage: [
+      'VR can take students to amazing places right in their classroom.',
+      'Students can visit the Amazon rainforest.',
+      'They can see interesting plants.',
+      'They can find [[strange animals]].',
+      'Students can visit [[an old city]].',
+      'They can walk [[in the streets]].',
+      'They can meet [[people from long ago]].',
+      'It’s like they are really there.',
+      'Students can’t do these things by reading books.',
+      'So, VR is more exciting!'
+    ],
+    dialog: [
+      {who:'A', text:'We’re going to use VR headsets in our classroom.'},
+      {who:'B', text:'What are we going to use them for?'},
+      {who:'A', text:'We can fly in the sky with them.'},
+      {who:'B', text:'That’s amazing! I can’t wait to try them!'}
+    ],
+    expr: [
+      ['by reading books', '책을 읽는 것으로'],
+      ['VR headsets', '가상현실 체험 안경']
+    ],
+    vocab: [
+      {w:'amazing', m:'놀라운', bold:true},
+      {w:'exciting', m:'흥미진진한', bold:true},
+      {w:'long ago', m:'먼 옛날', bold:true},
+      {w:'old', m:'고대의', bold:true},
+      {w:'place', m:'장소', bold:true},
+      {w:'rainforest', m:'열대우림', bold:true},
+      {w:'right', m:'바로', bold:true},
+      {w:'street', m:'거리', bold:true},
+      {w:'take', m:'데려가다', bold:true},
+      {w:'visit', m:'방문하다', bold:true},
+      {w:'adventure', m:'모험', bold:false},
+      {w:'city', m:'도시', bold:false},
+      {w:'find', m:'발견하다', bold:false},
+      {w:'interesting', m:'흥미로운', bold:false},
+      {w:'meet', m:'만나다', bold:false},
+      {w:'plant', m:'식물', bold:false},
+      {w:'really', m:'실제로', bold:false},
+      {w:'strange', m:'낯선, 이상한', bold:false},
+      {w:'the Amazon', m:'아마존', bold:false},
+      {w:'VR (virtual reality)', m:'가상현실', bold:false}
+    ],
+    keyVoca: [
+      {word:'amazing', phrase:'amazing places', m:'놀라운 장소들'},
+      {word:'exciting', phrase:'is more exciting', m:'더 흥미진진하다'},
+      {word:'long ago', phrase:'people from long ago', m:'먼 옛날의 사람들'},
+      {word:'old', phrase:'an old city', m:'고대 도시'},
+      {word:'place', phrase:'amazing places', m:'놀라운 장소들'},
+      {word:'rainforest', phrase:'the Amazon rainforest', m:'아마존 열대우림'},
+      {word:'right', phrase:'right in their classroom', m:'그들의 교실에서 바로'},
+      {word:'street', phrase:'walk in the streets', m:'거리를 걷다'},
+      {word:'take', phrase:'take students to amazing places', m:'학생들을 놀라운 장소들로 데려가다'},
+      {word:'visit', phrase:'visit the Amazon rainforest', m:'아마존 열대우림을 방문하다'}
+    ],
+    chunk: [
+      {s:'They can find [[strange animals]].', m:'그들은 낯선 동물들을 발견할 수 있습니다.'},
+      {s:'Students can visit [[an old city]].', m:'학생들은 고대 도시를 방문할 수 있습니다.'},
+      {s:'They can walk [[in the streets]].', m:'그들은 거리에서 걸어 다닐 수 있습니다.'},
+      {s:'They can meet [[people from long ago]].', m:'그들은 먼 옛날의 사람들을 만날 수 있습니다.'}
+    ],
+    created: '2026-11-29'
   };
 }
 
 /* 기본 내장 레슨 — 앱을 열 때 저장된 기록에 빠진 레슨은 자동으로 합쳐요 */
 function builtinLessons(){
-  return [seedLesson7(), seedLesson8(), seedB3L1(), seedB3L2()];
+  return [seedLesson7(), seedLesson8(), seedB1L1(), seedB1L2(), seedB1L3(), seedB1L4()];
 }
 
 /* 저장된 데이터는 그대로 두고, 없는 내장 레슨만 뒤에 덧붙입니다 */
@@ -689,13 +855,69 @@ function ensureBookOf(d, l){
   return true;
 }
 
+/* ---------- 예전에 넣었던 B3 레슨·그래프 정리 ----------
+   A3 Lesson 7·8의 진도·점수·게임 기록은 그대로 두고, B3(Seed 1 · B3)만 걷어냅니다. */
+var RETIRED_CODES = ['B3'];
+function pruneRetired(d){
+  if(!d) return 0;
+  var removed = 0, gone = {};
+  var keep = [];
+  for(var i=0;i<d.lessons.length;i++){
+    var L = d.lessons[i];
+    if(!L) continue;
+    var id = String(L.id == null ? '' : L.id);
+    /* 예전에 넣었던 B3 내장 레슨(b3l1·b3l2)만 걷어내요 — 사용자가 나중에 직접 넣은 레슨은 건드리지 않아요 */
+    if(id === 'b3l1' || id === 'b3l2' || (RETIRED_CODES.indexOf(codeOf(L)) >= 0 && /^b3l[0-9]+$/.test(id))){
+      gone[id] = true; removed++;
+    } else {
+      keep.push(L);
+    }
+  }
+  d.lessons = keep;
+
+  var b3Left = false;
+  for(var q=0;q<d.lessons.length;q++){ if(codeOf(d.lessons[q]) === 'B3') b3Left = true; }
+  var books = [];
+  if(d.books){
+    for(var b=0;b<d.books.length;b++){
+      var bk = d.books[b];
+      if(!bk) continue;
+      var nm = String(bk.name == null ? '' : bk.name);
+      /* B3 레슨이 하나도 안 남았을 때만 B3 그래프를 지워요 */
+      if(!b3Left && (String(bk.id) === 'bb3' || nameCode(nm) === 'B3')){ removed++; continue; }
+      books.push(bk);
+    }
+  }
+  d.books = books;
+
+  if(d.progress){
+    for(var k in d.progress){
+      if(d.progress.hasOwnProperty(k) && gone[k]){ delete d.progress[k]; removed++; }
+    }
+  }
+  return removed;
+}
+/* 사라진 레슨·책을 가리키던 "마지막 위치"를 안전한 곳으로 옮겨요 */
+function fixLast(d){
+  if(!d || !d.lessons || !d.lessons.length) return false;
+  var changed = false;
+  if(!d.books || !d.books.length){ d.books = [{id:'b1', name: DEFAULT_BOOK, scores:{}, max10:false}]; }
+  if(!d.last){ d.last = {tab:'chunk', lessonId:'l7', section:'lesson', bookId:d.books[0].id}; return true; }
+  if(!byId(d.lessons, d.last.lessonId)){
+    var fb = byId(d.lessons, 'l7') || d.lessons[0];
+    d.last.lessonId = fb.id; changed = true;
+  }
+  if(!byId(d.books, d.last.bookId)){ d.last.bookId = d.books[0].id; changed = true; }
+  return changed;
+}
+
 function freshDB(){
   return {
     v: 1,
     lessons: builtinLessons(),
     books: [
       {id:'b1', name: DEFAULT_BOOK, scores:{}, max10:false},
-      {id:'bb3', name: DEFAULT_SEED + ' · B3', scores:{}, max10:false}
+      {id:'bb1', name: DEFAULT_SEED + ' · B1', scores:{}, max10:false}
     ],
     progress: {},
     games: {match:{best:0, plays:0}, blank:{best:0, plays:0}},
@@ -706,8 +928,8 @@ function freshDB(){
 
 var DB = loadDB();
 var NEW_LESSONS = DB._added || [];
-if(NEW_LESSONS.length || DB._bookAdded){
-  delete DB._added; delete DB._bookAdded;
+if(NEW_LESSONS.length || DB._bookAdded || DB._pruned){
+  delete DB._added; delete DB._bookAdded; delete DB._pruned;
   save();
 }
 
@@ -722,8 +944,11 @@ function loadDB(){
     if(!d.games) d.games = {match:{best:0,plays:0}, blank:{best:0,plays:0}};
     if(!d.last) d.last = {tab:'chunk', lessonId:d.lessons[0].id, section:'lesson', bookId:d.books[0].id};
     if(!d.settings) d.settings = {rate:1.0};
+    var pruned = pruneRetired(d);
     var added = mergeBuiltins(d);
+    var fixed = fixLast(d);
     if(added.length) d._added = added;
+    if(pruned || fixed) d._pruned = pruned || 1;
     return d;
   }catch(e){
     var f = freshDB(); f._lsfail = true; return f;
@@ -1017,6 +1242,14 @@ function secLesson(L){
       dg += '<div class="dl '+(L.dialog[d].who==='B'?'b':'')+'"><span class="who">'+esc(L.dialog[d].who)+'</span><span class="txt">'+esc(L.dialog[d].text)+'</span></div>';
     }
   }
+  /* 교재 하단 표현 (smile back — 되받아 미소 짓다 처럼) */
+  var ex = '';
+  if(L.expr && L.expr.length){
+    for(var e=0; e<L.expr.length; e++){
+      ex += '<div class="muted" style="margin-top:4px;line-height:1.5"><b style="color:#0C7A50">'+esc(L.expr[e][0])+'</b> · '+esc(L.expr[e][1])+'</div>';
+    }
+    if(ex) ex = '<div style="margin-top:8px;border-top:1px dashed #CFE7DB;padding-top:6px">'+ex+'</div>';
+  }
   return '<div class="card lesson-head">' +
       '<div class="lesson-no">LESSON ' + esc(L.no) + ' · ' + esc(seedOf(L.book)) + ' · ' + esc(codeOf(L)) + '</div>' +
       '<h1 class="lesson-title">' + esc(L.title) + '</h1>' +
@@ -1031,7 +1264,7 @@ function secLesson(L){
       '<div class="hint">🔊 버튼을 누르면 영어로 읽어 줘요. 초록색 부분이 이번 Lesson의 청크예요.</div>' +
     '</div>' +
     '<div class="card passage">' + ps +
-      (dg ? '<div class="dialog"><div class="muted" style="margin-bottom:6px;font-weight:800;color:#0C7A50">Talk Together</div>' + dg + '</div>' : '') +
+      (dg ? '<div class="dialog"><div class="muted" style="margin-bottom:6px;font-weight:800;color:#0C7A50">Talk Together</div>' + dg + ex + '</div>' : '') +
     '</div>';
 }
 
