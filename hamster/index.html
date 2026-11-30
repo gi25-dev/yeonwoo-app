@@ -75,6 +75,20 @@ ul{list-style:none}
 .shav{position:absolute;border-radius:2px;display:block;opacity:.9}
 .tunnel{position:absolute;z-index:16;left:0;bottom:0;width:100px}
 .tunnel svg{width:100%;height:auto;display:block}
+.chew{position:absolute;z-index:16;left:0;bottom:0;width:110px;opacity:.95}
+.chew svg{width:100%;height:auto;display:block}
+.seedScatter{position:absolute;top:0;left:0;right:0;bottom:0;z-index:16;pointer-events:none}
+.seedScatter i{position:absolute;width:8px;height:4.5px;border-radius:50% 50% 50% 50%;
+  background:linear-gradient(180deg,#c9a06a,#a9803f);transform:rotate(-18deg);opacity:.9}
+.seedScatter i:nth-child(2n){transform:rotate(14deg)}
+.motes{position:absolute;top:0;left:0;right:0;bottom:0;z-index:4;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.7);
+  animation:moteFloat 14s linear infinite;opacity:0}
+.motes i:nth-child(1){left:18%;top:38%;animation-delay:0s}
+.motes i:nth-child(2){left:42%;top:52%;animation-delay:3.5s}
+.motes i:nth-child(3){left:68%;top:30%;animation-delay:7s}
+.motes i:nth-child(4){left:84%;top:60%;animation-delay:10s}
+@keyframes moteFloat{0%{opacity:0;transform:translate(0,0)}20%{opacity:.7}80%{opacity:.5}100%{opacity:0;transform:translate(22px,-40px)}}
 .beddingFront{position:absolute;left:0;right:0;bottom:0;height:9%;z-index:14;background:linear-gradient(180deg,rgba(224,199,155,0) 0%,#e0c79b 42%,#d8bc8e 100%);pointer-events:none}
 .beddingFront .shavings{opacity:.95}
 
@@ -537,6 +551,17 @@ ul{list-style:none}
           <path d="M14 46 a46 34 0 0 1 92 0" fill="none" stroke="#c99a68" stroke-width="3" opacity=".7"/>
         </svg>
       </div>
+      <div class="chew" id="chew">
+        <svg viewBox="0 0 120 26">
+          <rect x="4" y="9" width="112" height="12" rx="6" fill="#e2bc8b" stroke="#c09461" stroke-width="2" transform="rotate(-3 60 15)"/>
+          <path d="M22 10 l8 10 M44 10 l8 10 M66 10 l8 10 M88 10 l8 10" stroke="#cfa877" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="seedScatter" id="seedScatter">
+        <i style="left:46%;bottom:12%"></i><i style="left:53%;bottom:7%"></i><i style="left:61%;bottom:15%"></i>
+        <i style="left:67%;bottom:9%"></i><i style="left:74%;bottom:4%"></i><i style="left:82%;bottom:12%"></i>
+      </div>
+      <div class="motes" id="discMotes"><i></i><i></i><i></i><i></i></div>
       <div class="beddingFront"><div class="shavings" id="shavingsFront"></div></div>
       <div class="fx" id="fx"></div>
       <div class="bubbleLayer" id="bubbleLayer"></div>
@@ -1171,6 +1196,13 @@ function layoutStage(){
     tn.style.width = Math.round(tnW) + 'px';
     tn.style.left = Math.round(x0 + cw*0.03) + 'px';
     tn.style.bottom = Math.round(h*0.035) + 'px';
+  }
+  var cw2 = $('chew');
+  if(cw2){
+    var cwW = Math.min(cw*0.30, 132);
+    cw2.style.width = Math.round(cwW) + 'px';
+    cw2.style.left = Math.round(x0 + cw*0.60) + 'px';
+    cw2.style.bottom = Math.round(h*0.075) + 'px';
   }
   var sh = $('shelf');
   if(sh) sh.style.bottom = Math.round(Math.max(h*0.50, floorY - wheelW*0.055 + wheelW + 14)) + 'px';
