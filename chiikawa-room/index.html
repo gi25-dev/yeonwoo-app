@@ -978,11 +978,11 @@ function separate(){
   for (var i=0;i<running.length;i++){
     for (var j=i+1;j<running.length;j++){
       var a = running[i], b = running[j];
-      if (a.state !== 'walk' || b.state !== 'walk') continue;
+      if (a.state === 'lie' || a.state === 'sit' || b.state === 'lie' || b.state === 'sit') continue;
       var du = b.u - a.u, dv = b.v - a.v;
       var d = Math.sqrt(du*du + dv*dv);
-      if (d < 0.15 && d > 0.0001){
-        var push = (0.15 - d) * 0.30;
+      if (d < 0.17 && d > 0.0001){
+        var push = (0.17 - d) * 0.34;
         var ux = du/d, vx = dv/d;
         a.u = cv(a.u - ux*push, 0.05, 0.95);
         a.v = cv(a.v - vx*push, 0.05, 0.95);
@@ -1200,7 +1200,16 @@ function toggleFriend(id){
       return;
     }
   }
-  room.friends.push({id:id, u:0.35 + Math.random()*0.3, v:0.5 + Math.random()*0.3});
+  var fu = 0.35 + Math.random()*0.3, fv = 0.55 + Math.random()*0.3, fbest = -1;
+  for (var t2=0;t2<10;t2++){
+    var cu2 = 0.2 + Math.random()*0.6, cv2 = 0.3 + Math.random()*0.5, md2 = 9;
+    for (var q=0;q<room.friends.length;q++){
+      var dd2 = Math.sqrt((room.friends[q].u-cu2)*(room.friends[q].u-cu2) + (room.friends[q].v-cv2)*(room.friends[q].v-cv2));
+      if (dd2 < md2) md2 = dd2;
+    }
+    if (md2 > fbest){ fbest = md2; fu = cu2; fv = cv2; }
+  }
+  room.friends.push({id:id, u:fu, v:fv});
   renderChars(); renderSheet(); saveNow();
   toast(CHARS[id].name + ' 초대 완료!');
 }
