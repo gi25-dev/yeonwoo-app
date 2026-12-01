@@ -144,6 +144,12 @@ button{font-family:inherit}
 .mini{border:1.5px solid #f0d8c8;background:#fffdfa;color:#8a5a4a;font-size:11.5px;font-weight:800;
  border-radius:10px;padding:6px 9px;margin-left:6px}
 .mini.pri{background:#ffe3ec;border-color:#ffbcd3;color:#c05c7c}
+.opts{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -3px}
+.opt{width:33.33%;padding:3px;text-align:center}
+.opt .chip{height:44px;border-radius:11px;border:2px solid #f0d8c8;background-color:#fff}
+.opt.on .chip{border-color:#ff9dbb;box-shadow:0 0 0 2px rgba(255,157,187,.35)}
+.opt .onm{font-size:10.5px;color:#a3836f;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt.on .onm{color:#c05c7c;font-weight:800}
 .actions{display:-webkit-box;display:flex;margin-top:4px}
 .actions button{-webkit-box-flex:1;flex:1;border:1.5px solid #f0d8c8;background:#fffdfa;color:#8a5a4a;
  font-size:12.5px;font-weight:800;border-radius:13px;padding:10px 0;margin:0 4px}
@@ -450,19 +456,49 @@ var CHARS = {
 /* ── 테마 ─────────────────────────────────── */
 var THEMES = [
   {id:'cozy', name:'치이카와 코지 룸', ex:'크림 벽지 + 원목 바닥',
-   wallA:'#fff3e3', wallB:'#f7e2ca', line:'#ecd0b2', floorA:'#f3d6b0', floorB:'#e9c49a',
-   base:'#e3bd95', acc:'#ffb3cd', sky:'#cdeaff', edgeA:'#fff8ee', edgeB:'#f7e9d9'},
+   wall:'cream', floor:'wood', base:'#e3bd95', line:'#ecd0b2', edgeA:'#fff8ee', edgeB:'#f7e9d9'},
   {id:'cave', name:'하치와레 동굴 아지트', ex:'파란 동굴 벽 + 조약돌 바닥',
-   wallA:'#6fa3d4', wallB:'#5789b8', line:'#3f6d98', floorA:'#9b8878', floorB:'#88756a',
-   base:'#55708c', acc:'#a8d8f0', sky:'#2f3a72', edgeA:'#8fc0e6', edgeB:'#79aad4'},
+   wall:'cave', floor:'stone', base:'#55708c', line:'#3f6d98', edgeA:'#8fc0e6', edgeB:'#79aad4'},
   {id:'cafe', name:'우사기 디저트 카페', ex:'핑크 벽 + 민트 체크 바닥',
-   wallA:'#ffe7f0', wallB:'#ffd2e2', line:'#f5bcd0', floorA:'#e8f7f1', floorB:'#ffffff',
-   base:'#ffbcd3', acc:'#ff9dbb', sky:'#d8f1ff', edgeA:'#fff6fa', edgeB:'#ffe3ee'}
+   wall:'pink', floor:'minttile', base:'#ffbcd3', line:'#f5bcd0', edgeA:'#fff6fa', edgeB:'#ffe3ee'}
 ];
 
+/* ── 벽지 6종 ──────────────────────────────── */
+var WALLS = [
+  {id:'cream',  name:'크림 꽃벽지', base:'#fff3e3', alt:'#fdeada', dot:'#f6dcc4', style:'stripe'},
+  {id:'pink',   name:'파스텔 핑크', base:'#ffe7f0', alt:'#ffd7e7', dot:'#f8c2d6', style:'stripe'},
+  {id:'sky',    name:'하늘색 벽지', base:'#e8f4fd', alt:'#d8ecfb', dot:'#bcdcf4', style:'stripe'},
+  {id:'check',  name:'핑크 체크',   base:'#fff4f8', alt:'#ffdde9', dot:'#ffc6d9', style:'check'},
+  {id:'cave',   name:'동굴 블루',   base:'#6fa3d4', alt:'#5f92c2', dot:'#93c3e8', style:'rock'},
+  {id:'dot',    name:'카페 도트',   base:'#ffe9f1', alt:'#ffe0ec', dot:'#ffc2d8', style:'dots'}
+];
+
+/* ── 바닥재 6종 ────────────────────────────── */
+var FLOORS = [
+  {id:'wood',      name:'원목 마루',   a:'#f3d6b0', b:'#e9c49a', line:'#d3a87f', style:'plank'},
+  {id:'whwood',    name:'화이트 우드', a:'#fdf7ef', b:'#f3e8da', line:'#e2d2c1', style:'plank'},
+  {id:'check',     name:'체크 타일',   a:'#ffffff', b:'#ffd8e4', line:'#f3bccd', style:'check'},
+  {id:'pinkcarpet',name:'핑크 카펫',   a:'#ffdfe9', b:'#ffd0de', line:'#f7b8cb', style:'carpet'},
+  {id:'stone',     name:'조약돌 바닥', a:'#9b8878', b:'#8b786a', line:'#7b6a5e', style:'stone'},
+  {id:'minttile',  name:'민트 타일',   a:'#eefaf5', b:'#cdeee4', line:'#b2ddd0', style:'check'}
+];
+
+function wallDef(id){
+  for (var i=0;i<WALLS.length;i++) if (WALLS[i].id === id) return WALLS[i];
+  return WALLS[0];
+}
+function floorDef(id){
+  for (var i=0;i<FLOORS.length;i++) if (FLOORS[i].id === id) return FLOORS[i];
+  return FLOORS[0];
+}
+
 /* ── 상태 ─────────────────────────────────── */
-function blankRoom(theme){
-  return {theme:theme||'cozy', items:[], friends:[]};
+function blankRoom(themeId){
+  var t = themeId || 'cozy';
+  var th = null;
+  for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === t) th = THEMES[i];
+  if (!th) th = THEMES[0];
+  return {theme:t, wall:th.wall, floor:th.floor, items:[], friends:[]};
 }
 var S = {v:1, active:0, night:false, walk:true,
   rooms:[blankRoom('cozy'), blankRoom('cozy'), blankRoom('cozy')]};
@@ -560,34 +596,53 @@ function drawShell(){
   var wallR = 'M'+cx+' '+(ty+wh)+' L'+rB+' '+midY+' L'+rB+' '+(midY-wh)+' L'+cx+' '+ty+' Z';
   var floorP = 'M'+cx+' '+(ty+wh)+' L'+rB+' '+midY+' L'+cx+' '+floorBot+' L'+lB+' '+midY+' Z';
 
-  /* 벽지 무늬(테마별) */
-  var defs = '', wallFillL = T.wallA, wallFillR = T.wallB, floorFill = T.floorA, floorFill2 = T.floorB;
+  /* 벽지·바닥 무늬 */
+  var WD = wallDef(curRoom().wall || T.wall);
+  var FD = floorDef(curRoom().floor || T.floor);
+  var defs = '';
 
-  if (T.id === 'cozy'){
-    defs += '<pattern id="pwall" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">'+
-            '<rect width="30" height="30" fill="'+T.wallA+'"/><rect width="12" height="30" fill="#fdeada"/>'+
-            '<circle cx="21" cy="9" r="1.5" fill="#f6dcc4"/><circle cx="21" cy="24" r="1.5" fill="#f6dcc4"/></pattern>'+
-            '<pattern id="pfloor" width="56" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">'+
-            '<rect width="56" height="34" fill="'+T.floorA+'"/>'+
-            '<rect y="0" width="56" height="17" fill="'+T.floorB+'" opacity=".55"/>'+
-            '<path d="M0 17h56M0 34h56M14 0v17M42 17v17" stroke="#d3a87f" stroke-width="1.6" opacity=".7"/></pattern>';
-  } else if (T.id === 'cave'){
+  if (WD.style === 'stripe'){
+    defs += '<pattern id="pwall" width="30" height="30" patternUnits="userSpaceOnUse">'+
+            '<rect width="30" height="30" fill="'+WD.base+'"/><rect width="12" height="30" fill="'+WD.alt+'"/>'+
+            '<circle cx="21" cy="9" r="1.5" fill="'+WD.dot+'"/><circle cx="21" cy="24" r="1.5" fill="'+WD.dot+'"/></pattern>';
+  } else if (WD.style === 'check'){
+    defs += '<pattern id="pwall" width="40" height="40" patternUnits="userSpaceOnUse">'+
+            '<rect width="40" height="40" fill="'+WD.base+'"/><rect width="20" height="20" fill="'+WD.alt+'"/>'+
+            '<rect x="20" y="20" width="20" height="20" fill="'+WD.alt+'"/>'+
+            '<circle cx="10" cy="30" r="1.6" fill="'+WD.dot+'" opacity=".8"/></pattern>';
+  } else if (WD.style === 'rock'){
     defs += '<pattern id="pwall" width="46" height="46" patternUnits="userSpaceOnUse">'+
-            '<rect width="46" height="46" fill="'+T.wallA+'"/>'+
-            '<circle cx="12" cy="14" r="7" fill="#7fb1dd" opacity=".55"/><circle cx="34" cy="30" r="9" fill="#78aad6" opacity=".45"/>'+
-            '<circle cx="26" cy="8" r="3" fill="#8fc0e6" opacity=".5"/></pattern>'+
-            '<pattern id="pfloor" width="52" height="30" patternUnits="userSpaceOnUse">'+
-            '<rect width="52" height="30" fill="'+T.floorA+'"/>'+
-            '<circle cx="14" cy="10" r="4" fill="#9a8a7c" opacity=".55"/><circle cx="36" cy="20" r="5" fill="#8d7d70" opacity=".5"/>'+
-            '<circle cx="44" cy="6" r="2.4" fill="#a8988a" opacity=".6"/></pattern>';
+            '<rect width="46" height="46" fill="'+WD.base+'"/>'+
+            '<circle cx="12" cy="14" r="7" fill="'+WD.alt+'" opacity=".55"/><circle cx="34" cy="30" r="9" fill="'+WD.alt+'" opacity=".45"/>'+
+            '<circle cx="26" cy="8" r="3" fill="'+WD.dot+'" opacity=".5"/></pattern>';
   } else {
     defs += '<pattern id="pwall" width="34" height="34" patternUnits="userSpaceOnUse">'+
-            '<rect width="34" height="34" fill="'+T.wallA+'"/>'+
-            '<circle cx="8" cy="9" r="2" fill="#ffc2d8"/><circle cx="24" cy="22" r="2" fill="#ffd9a8"/>'+
-            '<circle cx="17" cy="29" r="1.6" fill="#c9e8df"/></pattern>'+
-            '<pattern id="pfloor" width="44" height="30" patternUnits="userSpaceOnUse">'+
-            '<rect width="44" height="30" fill="#ffffff"/><rect width="22" height="15" fill="#cdeee4"/>'+
-            '<rect x="22" y="15" width="22" height="15" fill="#cdeee4"/></pattern>';
+            '<rect width="34" height="34" fill="'+WD.base+'"/>'+
+            '<circle cx="8" cy="9" r="2" fill="'+WD.dot+'"/><circle cx="24" cy="22" r="2" fill="'+WD.alt+'"/>'+
+            '<circle cx="17" cy="29" r="1.6" fill="'+WD.dot+'" opacity=".7"/></pattern>';
+  }
+
+  if (FD.style === 'plank'){
+    defs += '<pattern id="pfloor" width="56" height="34" patternUnits="userSpaceOnUse">'+
+            '<rect width="56" height="34" fill="'+FD.a+'"/>'+
+            '<rect y="0" width="56" height="17" fill="'+FD.b+'" opacity=".55"/>'+
+            '<path d="M0 17h56M0 34h56M14 0v17M42 17v17" stroke="'+FD.line+'" stroke-width="1.6" opacity=".7"/></pattern>';
+  } else if (FD.style === 'check'){
+    defs += '<pattern id="pfloor" width="44" height="30" patternUnits="userSpaceOnUse">'+
+            '<rect width="44" height="30" fill="'+FD.a+'"/>'+
+            '<rect width="22" height="15" fill="'+FD.b+'"/>'+
+            '<rect x="22" y="15" width="22" height="15" fill="'+FD.b+'"/>'+
+            '<path d="M0 0h44v30" stroke="'+FD.line+'" stroke-width="1" opacity=".5"/></pattern>';
+  } else if (FD.style === 'carpet'){
+    defs += '<pattern id="pfloor" width="24" height="24" patternUnits="userSpaceOnUse">'+
+            '<rect width="24" height="24" fill="'+FD.a+'"/>'+
+            '<circle cx="6" cy="6" r="1.4" fill="'+FD.b+'"/><circle cx="18" cy="16" r="1.4" fill="'+FD.b+'"/>'+
+            '<path d="M0 12h24" stroke="'+FD.b+'" stroke-width="1" opacity=".35"/></pattern>';
+  } else {
+    defs += '<pattern id="pfloor" width="52" height="30" patternUnits="userSpaceOnUse">'+
+            '<rect width="52" height="30" fill="'+FD.a+'"/>'+
+            '<circle cx="14" cy="10" r="4" fill="'+FD.b+'" opacity=".6"/><circle cx="36" cy="20" r="5" fill="'+FD.b+'" opacity=".5"/>'+
+            '<circle cx="44" cy="6" r="2.4" fill="'+FD.line+'" opacity=".55"/></pattern>';
   }
 
   var floor = '<path d="'+floorP+'" fill="url(#pfloor)"/>';
@@ -1305,25 +1360,74 @@ $('modal').addEventListener('click', function(e){
   if (e.target.id === 'modal') closeModal();
 });
 
-$('btnTheme').addEventListener('click', function(){
+function wallSwatch(w){
+  var bg = '';
+  if (w.style === 'stripe') bg = 'repeating-linear-gradient(90deg,'+w.base+' 0px,'+w.base+' 9px,'+w.alt+' 9px,'+w.alt+' 15px)';
+  else if (w.style === 'check') bg = 'repeating-conic-gradient('+w.alt+' 0% 25%,'+w.base+' 0% 50%) 50%/16px 16px';
+  else if (w.style === 'rock') bg = 'radial-gradient(circle at 30% 30%,'+w.alt+' 0 6px,'+w.base+' 7px)';
+  else bg = 'radial-gradient(circle at 30% 30%,'+w.dot+' 0 2px,'+w.base+' 3px) 0 0/12px 12px, '+w.base;
+  return bg;
+}
+function floorSwatch(f){
+  if (f.style === 'plank') return 'repeating-linear-gradient(180deg,'+f.a+' 0px,'+f.a+' 8px,'+f.b+' 8px,'+f.b+' 16px)';
+  if (f.style === 'check') return 'repeating-conic-gradient('+f.b+' 0% 25%,'+f.a+' 0% 50%) 50%/14px 14px';
+  if (f.style === 'carpet') return 'radial-gradient(circle at 30% 30%,'+f.b+' 0 2px,'+f.a+' 3px) 0 0/10px 10px, '+f.a;
+  return 'radial-gradient(circle at 30% 30%,'+f.b+' 0 7px,'+f.a+' 8px)';
+}
+function themeSheetHTML(){
   var h = '<h3>공간 테마 고르기</h3><div class="sub">방 분위기를 통째로 바꿔요</div>';
+  var room = curRoom();
   for (var i=0;i<THEMES.length;i++){
     var t = THEMES[i];
-    var on = (curRoom().theme === t.id) ? ' on' : '';
+    var on = (room.theme === t.id) ? ' on' : '';
+    var wd = wallDef(t.wall), fd = floorDef(t.floor);
     h += '<div class="themerow'+on+'" data-theme="'+t.id+'">'+
-      '<div class="sw" style="background:-webkit-linear-gradient(160deg,'+t.wallA+' 0%,'+t.wallA+' 46%,'+t.floorA+' 46%,'+t.floorB+' 100%);background:linear-gradient(160deg,'+t.wallA+' 0%,'+t.wallA+' 46%,'+t.floorA+' 46%,'+t.floorB+' 100%)"></div>'+
+      '<div class="sw" style="background:-webkit-linear-gradient(160deg,'+wd.base+' 0%,'+wd.base+' 46%,'+fd.a+' 46%,'+fd.b+' 100%);background:linear-gradient(160deg,'+wd.base+' 0%,'+wd.base+' 46%,'+fd.a+' 46%,'+fd.b+' 100%)"></div>'+
       '<div><div class="nm">'+t.name+'</div><div class="ex">'+t.ex+'</div></div>'+
       '<div style="margin-left:auto;color:#ff9dbb;font-weight:800">'+(on?'✓':'')+'</div></div>';
   }
-  h += '<div class="actions"><button class="pri" onclick="closeModal()">닫기</button></div>';
-  openModal(h);
+  h += '<div class="sub" style="margin:12px 0 6px">벽지</div><div class="opts">';
+  for (var wi=0; wi<WALLS.length; wi++){
+    var w = WALLS[wi];
+    var won = (room.wall === w.id) ? ' on' : '';
+    h += '<div class="opt'+won+'" data-wall="'+w.id+'"><div class="chip" style="background:'+wallSwatch(w)+'"></div><div class="onm">'+w.name+'</div></div>';
+  }
+  h += '</div><div class="sub" style="margin:12px 0 6px">바닥재</div><div class="opts">';
+  for (var fi=0; fi<FLOORS.length; fi++){
+    var f = FLOORS[fi];
+    var fon = (room.floor === f.id) ? ' on' : '';
+    h += '<div class="opt'+fon+'" data-floor="'+f.id+'"><div class="chip" style="background:'+floorSwatch(f)+'"></div><div class="onm">'+f.name+'</div></div>';
+  }
+  h += '</div><div class="actions"><button class="pri" onclick="closeModal()">닫기</button></div>';
+  return h;
+}
+$('btnTheme').addEventListener('click', function(){
+  openModal(themeSheetHTML());
 });
 $('modalbox').addEventListener('click', function(e){
-  var row = e.target;
-  while (row && row !== this && !row.getAttribute('data-theme')) row = row.parentNode;
-  if (!row || row === this) return;
-  var id = row.getAttribute('data-theme');
+  var el = e.target;
+  var themeEl = el, wallEl = el, floorEl = el;
+  while (themeEl && themeEl !== this && !themeEl.getAttribute('data-theme')) themeEl = themeEl.parentNode;
+  while (wallEl && wallEl !== this && !wallEl.getAttribute('data-wall')) wallEl = wallEl.parentNode;
+  while (floorEl && floorEl !== this && !floorEl.getAttribute('data-floor')) floorEl = floorEl.parentNode;
+  if (wallEl && wallEl !== this && wallEl.getAttribute('data-wall')){
+    curRoom().wall = wallEl.getAttribute('data-wall');
+    drawShell(); layoutAll(); saveNow();
+    document.getElementById('modalbox').innerHTML = themeSheetHTML();
+    return;
+  }
+  if (floorEl && floorEl !== this && floorEl.getAttribute('data-floor')){
+    curRoom().floor = floorEl.getAttribute('data-floor');
+    drawShell(); layoutAll(); saveNow();
+    document.getElementById('modalbox').innerHTML = themeSheetHTML();
+    return;
+  }
+  if (!themeEl || themeEl === this) return;
+  var id = themeEl.getAttribute('data-theme');
   curRoom().theme = id;
+  for (var ti=0;ti<THEMES.length;ti++){
+    if (THEMES[ti].id === id){ curRoom().wall = THEMES[ti].wall; curRoom().floor = THEMES[ti].floor; }
+  }
   selected = null;
   drawShell(); layoutAll(); saveNow(); closeModal();
   toast(theme().name + ' 테마로 바꿨어요');
@@ -1372,7 +1476,7 @@ $('modalbox').addEventListener('click', function(e){
 });
 
 function cloneRoom(r){
-  return JSON.parse(JSON.stringify({theme:r.theme, items:r.items, friends:r.friends}));
+  return JSON.parse(JSON.stringify({theme:r.theme, wall:r.wall, floor:r.floor, items:r.items, friends:r.friends}));
 }
 
 var PRESETS = {
@@ -1422,8 +1526,8 @@ function applyPreset(name){
               zb:(ITEMS[a.k] && ITEMS[a.k].cat==='snack' ? 60 : 0)};
     room.items.push(it);
   }
-  if (name === 'party') room.theme = 'cafe';
-  if (name === 'cozy') room.theme = 'cozy';
+  if (name === 'party'){ room.theme = 'cafe'; room.wall = 'pink'; room.floor = 'check'; }
+  if (name === 'cozy'){ room.theme = 'cozy'; room.wall = 'cream'; room.floor = 'wood'; }
   selected = null;
   drawShell(); renderItems(); renderChars(); layoutAll(); saveNow();
   toast(name==='empty' ? '방을 비웠어요' : '프리셋을 적용했어요');
@@ -1500,6 +1604,8 @@ function load(){
       if (!r) { S.rooms[i] = blankRoom('cozy'); continue; }
       S.rooms[i] = {
         theme: r.theme || 'cozy',
+        wall: r.wall || null,
+        floor: r.floor || null,
         items: (r.items || []).map(function(it){
           return {id:nid(), k:it.k, u:it.u, v:it.v, f:it.f||0, s:it.s||1,
                   h:(it.h===undefined?0.6:it.h), side:it.side||'L', zb:it.zb||0};
