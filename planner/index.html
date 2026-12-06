@@ -342,7 +342,8 @@ em{font-style:normal}
 .modal.on{display:block}
 .mBack{position:absolute;left:0;top:0;right:0;bottom:0}
 .mBox{
-  position:relative;max-width:540px;margin:20px auto;background:#FFFDF9;
+  position:relative;max-width:540px;margin:14px auto;background:#FFFDF9;
+  max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
   border:1px solid #E0D4C1;border-radius:12px;padding:16px 16px 14px;
   box-shadow:0 18px 50px rgba(60,42,26,.32);
 }
@@ -361,16 +362,16 @@ em{font-style:normal}
 .bk-ta{width:100%;height:88px;border:1px solid #E3D6C4;border-radius:7px;font-size:12px;padding:8px;
   background:#FCF8F0;color:#6B563F;font-family:Menlo,Consolas,monospace;word-break:break-all;resize:none}
 .addSubj{width:100%;height:32px;border:1px dashed #DCCFBB;border-radius:7px;background:#FCF8F0;font-size:11.5px;font-weight:700;color:#8A7660;margin-top:2px}
-.subjRow{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px dashed #EEE3D3;padding:8px 0}
+.subjRow{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px dashed #EEE3D3;padding:5px 0}
 .subjRow.isDel{opacity:.55}
-.subjSw{width:20px;height:20px;border-radius:5px;flex:none;margin-right:7px;border:1px solid rgba(80,60,40,.12)}
-.subjNameIn{flex:1;min-width:90px;height:28px;border:1px solid #E3D6C4;border-radius:6px;background:#FFFDF9;
+.subjSw{width:16px;height:16px;border-radius:4px;flex:none;margin-right:6px;border:1px solid rgba(80,60,40,.12)}
+.subjNameIn{flex:1;min-width:90px;height:26px;border:1px solid #E3D6C4;border-radius:6px;background:#FFFDF9;
   font-size:16px;padding:0 8px;outline:none}
 .subjDel{flex:none;height:26px;padding:0 9px;margin-left:6px;border:1px solid #E8D3CE;border-radius:6px;
   background:#FFF8F6;color:#B4685C;font-size:10.5px;font-weight:700}
 .subjDel.undo{color:#6C8A5F;border-color:#D7E3D1;background:#F7FBF4}
-.swatches{display:flex;flex-wrap:wrap;width:100%;margin-top:7px}
-.sw{width:19px;height:19px;border-radius:50%;margin:0 4px 3px 0;border:1px solid rgba(80,60,40,.14)}
+.swatches{display:flex;flex-wrap:wrap;width:100%;margin-top:5px}
+.sw{width:16px;height:16px;border-radius:50%;margin:0 3px 2px 0;border:1px solid rgba(80,60,40,.14)}
 .sw.on{box-shadow:0 0 0 2px #FFFDF9,0 0 0 4px #8A6A4E}
 .subjWarn{width:100%;font-size:10px;color:#B4685C;margin-top:4px}
 
@@ -1270,7 +1271,7 @@ function openSubjectMenu(i, anchor){
 /* ---------------- 모달 ---------------- */
 function openModal(html){
   var m = document.getElementById('modal');
-  m.innerHTML = html;
+  m.innerHTML = '<div class="mBack" data-act="closeModal"></div><div class="mBox">' + html + '</div>';
   m.classList.add('on');
 }
 function closeModal(){
@@ -1316,7 +1317,7 @@ function openSubjectEditor(){
     draft.push({id:s.id, name:s.name, color:s.color, del:false});
   }
   openModal('<h3>⚙️ 과목 / 학원 편집 <button data-act="closeModal">닫기</button></h3>'
-    + '<p class="mNote">이름과 색을 바꾸면 이미 칠한 시간표 색도 함께 바뀌어요.<br>과목을 지워도 다른 기록은 그대로 남아요.</p>'
+    + '<p class="mNote">이름과 색을 바꾸면 이미 칠한 시간표 색도 함께 바뀌어요.</p>'
     + '<div id="subjEditor"></div>'
     + '<button class="addSubj" data-act="subjAdd">＋ 새 과목 / 학원 추가</button>'
     + '<div class="mActs"><button class="btn" data-act="closeModal">취소</button>'
