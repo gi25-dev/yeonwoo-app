@@ -811,9 +811,307 @@ function seedB1L4(){
   };
 }
 
+/* ---------- seed data: B1 Lesson 5 · Puppy Love (Part 1) ---------- */
+function seedB1L5(){
+  return {
+    id: 'b1l5',
+    book: DEFAULT_SEED + ' · B1',
+    no: 5,
+    bookCode: 'B1',
+    title: 'Puppy Love (Part 1)',
+    passage: [
+      '“Why is Tappy always napping?” Celina complains.',
+      '“Good question,” Mom says.',
+      '“I have [[a book about puppies]]. You can read it while Tappy naps.”',
+      '“Puppies need lots of sleep. They sleep [[twelve to eighteen hours]] a day. They also [[need exercise]].”',
+      'Tappy wakes up.',
+      'Celina closes the book.',
+      '“Want to [[go for a walk]], Tappy?” Celina asks.',
+      '“Tap! Tap! Tap!” Tappy’s tail answers.'
+    ],
+    dialog: [
+      {who:'A', text:'I can’t wait to see my puppy!'},
+      {who:'B', text:'Wow, you really like her.'},
+      {who:'A', text:'Yes, she’s so cute. But she’s always sleeping.'},
+      {who:'B', text:'Well, that’s how puppies grow strong!'}
+    ],
+    expr: [
+      ['Tap! Tap! Tap!', '탁! 탁! 탁!']
+    ],
+    vocab: [
+      {w:'about', m:'~에 대한', bold:false},
+      {w:'book', m:'책', bold:false},
+      {w:'close', m:'(책을) 덮다', bold:false},
+      {w:'complain', m:'불평하다', bold:true},
+      {w:'cute', m:'귀여운', bold:false},
+      {w:'exercise', m:'운동', bold:true},
+      {w:'grow', m:'(~하게) 되다', bold:false},
+      {w:'hour', m:'시간', bold:true},
+      {w:'lots of', m:'많은', bold:false},
+      {w:'nap', m:'낮잠을 자다', bold:true},
+      {w:'need', m:'필요하다', bold:false},
+      {w:'puppy', m:'강아지', bold:true},
+      {w:'question', m:'질문', bold:true},
+      {w:'read', m:'읽다', bold:false},
+      {w:'sleep', m:'① 잠 ② 잠을 자다', bold:true},
+      {w:'strong', m:'튼튼한', bold:false},
+      {w:'tail', m:'꼬리', bold:true},
+      {w:'wake up', m:'깨어나다', bold:true},
+      {w:'walk', m:'산책', bold:true},
+      {w:'while', m:'~하는 동안', bold:false}
+    ],
+    keyVoca: [
+      {word:'complain', phrase:'Celina complains', m:'Celina가 불평한다'},
+      {word:'exercise', phrase:'need exercise', m:'운동이 필요하다'},
+      {word:'hour', phrase:'eighteen hours', m:'18시간'},
+      {word:'nap', phrase:'while Tappy naps', m:'Tappy가 낮잠을 자는 동안'},
+      {word:'puppy', phrase:'a book about puppies', m:'강아지들에 대한 책'},
+      {word:'question', phrase:'Good question.', m:'좋은 질문이야.'},
+      {word:'sleep', phrase:'need lots of sleep', m:'많은 잠이 필요하다'},
+      {word:'tail', phrase:'Tappy’s tail', m:'Tappy의 꼬리'},
+      {word:'wake up', phrase:'Tappy wakes up.', m:'Tappy가 깨어난다.'},
+      {word:'walk', phrase:'go for a walk', m:'산책하러 가다'}
+    ],
+    chunk: [
+      {s:'I have [[a book about puppies]].', m:'나는 강아지들에 대한 책이 있어.'},
+      {s:'They sleep [[twelve to eighteen hours]] a day.', m:'그들은 하루에 12시간에서 18시간을 잡니다.'},
+      {s:'They also [[need exercise]].', m:'그들은 또한 운동이 필요합니다.'},
+      {s:'“Want to [[go for a walk]], Tappy?” Celina asks.', m:'“산책하러 가고 싶니, Tappy?” Celina가 묻는다.'}
+    ],
+    created: '2026-12-07'
+  };
+}
+
+/* ---------- seed data: B1 Lesson 6 · Puppy Love (Part 2) ---------- */
+function seedB1L6(){
+  return {
+    id: 'b1l6',
+    book: DEFAULT_SEED + ' · B1',
+    no: 6,
+    bookCode: 'B1',
+    title: 'Puppy Love (Part 2)',
+    passage: [
+      '“Puppies are [[a big responsibility]]. They also need baths and playtime,” Celina reads in the puppy book.',
+      'Celina gives Tappy a sniff.',
+      '“Ugh! Tappy, you [[smell terrible]]!”',
+      'Celina [[gives Tappy a bath]].',
+      'Now, Tappy’s ready to play.',
+      'Celina has a squeaky puppy toy.',
+      'She throws it to Tappy.',
+      'Tappy catches it!',
+      '“Good job, Tappy!” Celina says.',
+      '“Tap! Tap! Tap!” Tappy’s tail agrees.'
+    ],
+    dialog: [
+      {who:'A', text:'Umm, Mom? What’s all this?'},
+      {who:'B', text:'Those are the things we need to do for our dog.'},
+      {who:'A', text:'Do we have to give him a bath often?'},
+      {who:'B', text:'Of course! Dogs need clean fur to stay healthy.'}
+    ],
+    expr: [
+      ['gives Tappy a sniff', 'Tappy의 냄새를 맡는다'],
+      ['Good job, Tappy!', '잘했어, Tappy!'],
+      ['Ugh!', '윽!'],
+      ['What’s all this?', '이게 다 뭐예요?']
+    ],
+    vocab: [
+      {w:'agree', m:'동의하다', bold:true},
+      {w:'bath', m:'목욕', bold:true},
+      {w:'big', m:'큰', bold:false},
+      {w:'catch', m:'잡다', bold:true},
+      {w:'clean', m:'깨끗한', bold:false},
+      {w:'fur', m:'(동물의) 털', bold:false},
+      {w:'healthy', m:'건강한', bold:false},
+      {w:'now', m:'이제', bold:false},
+      {w:'often', m:'자주', bold:false},
+      {w:'play', m:'놀다', bold:false},
+      {w:'playtime', m:'놀이 시간', bold:false},
+      {w:'ready', m:'준비가 된', bold:true},
+      {w:'responsibility', m:'책임', bold:true},
+      {w:'smell', m:'냄새가 나다', bold:true},
+      {w:'sniff', m:'(콧김을 들이켜) 냄새를 맡다', bold:false},
+      {w:'squeaky', m:'찍찍 소리를 내는', bold:true},
+      {w:'stay', m:'유지하다', bold:false},
+      {w:'terrible', m:'고약한', bold:true},
+      {w:'throw', m:'던지다', bold:true},
+      {w:'toy', m:'장난감', bold:true}
+    ],
+    keyVoca: [
+      {word:'agree', phrase:'Tappy’s tail agrees', m:'Tappy의 꼬리가 동의한다'},
+      {word:'bath', phrase:'need baths', m:'목욕이 필요하다'},
+      {word:'catch', phrase:'catches it', m:'그것을 잡는다'},
+      {word:'ready', phrase:'ready to play', m:'놀 준비가 된'},
+      {word:'responsibility', phrase:'a big responsibility', m:'큰 책임'},
+      {word:'smell', phrase:'smell terrible', m:'고약한 냄새가 난다'},
+      {word:'squeaky', phrase:'a squeaky puppy toy', m:'찍찍 소리를 내는 강아지 장난감'},
+      {word:'terrible', phrase:'smell terrible', m:'고약한 냄새가 난다'},
+      {word:'throw', phrase:'throws it to Tappy', m:'그것을 Tappy에게 던진다'},
+      {word:'toy', phrase:'a squeaky puppy toy', m:'찍찍 소리를 내는 강아지 장난감'}
+    ],
+    chunk: [
+      {s:'“Puppies are [[a big responsibility]].”', m:'“강아지들은 큰 책임입니다.”'},
+      {s:'“Tappy, you [[smell terrible]]!”', m:'“Tappy, 너한테 고약한 냄새가 나!”'},
+      {s:'Celina [[gives Tappy a bath]].', m:'Celina가 Tappy를 목욕시킨다.'},
+      {s:'Now, Tappy’s [[ready to play]].', m:'이제 Tappy는 놀 준비가 되었다.'}
+    ],
+    created: '2026-12-07'
+  };
+}
+
+/* ---------- seed data: B1 Lesson 7 · Tap and Tell ---------- */
+function seedB1L7(){
+  return {
+    id: 'b1l7',
+    book: DEFAULT_SEED + ' · B1',
+    no: 7,
+    bookCode: 'B1',
+    title: 'Tap and Tell',
+    passage: [
+      'Dear Diary,',
+      'Today, Tappy came to Show and Tell.',
+      'I [[explained her name]] to my classmates.',
+      'I also talked about [[proper puppy care]].',
+      'Other kids brought their pets, too.',
+      'Two kids brought their cats.',
+      'Four kids brought hamsters.',
+      'And guess what?',
+      'Five kids brought dogs!',
+      'Tappy was excited to meet them.',
+      '“Tap! Tap! Tap!” Tappy [[greeted her new friends]].',
+      'Celina'
+    ],
+    dialog: [
+      {who:'A', text:'How was Show and Tell today?'},
+      {who:'B', text:'It was great! So many students brought fish.'},
+      {who:'A', text:'Really? How many students?'},
+      {who:'B', text:'Five! They were the most popular pets!'}
+    ],
+    expr: [
+      ['Show and Tell', '각자의 물건을 가져와 발표하는 수업'],
+      ['the most popular', '가장 인기 있는']
+    ],
+    vocab: [
+      {w:'bring [brought]', m:'데려오다', bold:true},
+      {w:'care', m:'관리, 돌봄', bold:true},
+      {w:'classmate', m:'반 친구', bold:false},
+      {w:'come [came]', m:'오다', bold:false},
+      {w:'dear', m:'(편지 앞부분의) ~에게', bold:false},
+      {w:'diary', m:'일기', bold:true},
+      {w:'excited', m:'신이 난', bold:true},
+      {w:'explain', m:'설명하다', bold:true},
+      {w:'greet', m:'인사하다', bold:true},
+      {w:'guess', m:'알아맞히다', bold:false},
+      {w:'kid', m:'아이', bold:false},
+      {w:'hamster', m:'햄스터', bold:false},
+      {w:'meet', m:'만나다', bold:false},
+      {w:'new', m:'새로운', bold:false},
+      {w:'other', m:'다른', bold:true},
+      {w:'pet', m:'반려동물', bold:true},
+      {w:'popular', m:'인기 있는', bold:false},
+      {w:'proper', m:'올바른', bold:true},
+      {w:'so', m:'정말', bold:false},
+      {w:'talk', m:'이야기하다', bold:true}
+    ],
+    keyVoca: [
+      {word:'bring [brought]', phrase:'brought their cats', m:'그들의 고양이를 데려왔다'},
+      {word:'care', phrase:'proper puppy care', m:'올바른 강아지 관리'},
+      {word:'diary', phrase:'Dear Diary,', m:'일기에게,'},
+      {word:'excited', phrase:'excited to meet them', m:'그들을 만나서 신이 난'},
+      {word:'explain', phrase:'explained her name', m:'그녀의 이름을 설명했다'},
+      {word:'greet', phrase:'greeted her new friends', m:'그녀의 새로운 친구들과 인사했다'},
+      {word:'other', phrase:'other kids', m:'다른 아이들'},
+      {word:'pet', phrase:'their pets', m:'그들의 반려동물들'},
+      {word:'proper', phrase:'proper puppy care', m:'올바른 강아지 관리'},
+      {word:'talk', phrase:'talked about proper puppy care', m:'올바른 강아지 관리에 대해 이야기했다'}
+    ],
+    chunk: [
+      {s:'I [[explained her name]] to my classmates.', m:'나는 반 친구들에게 그녀의 이름을 설명했어.'},
+      {s:'I also talked about [[proper puppy care]].', m:'나는 또한 올바른 강아지 관리에 대해 이야기했어.'},
+      {s:'Four kids [[brought hamsters]].', m:'네 명의 아이들이 햄스터를 데려왔어.'},
+      {s:'Tappy [[greeted her new friends]].', m:'Tappy는 그녀의 새로운 친구들과 인사했어.'}
+    ],
+    created: '2026-12-07'
+  };
+}
+
+/* ---------- seed data: B1 Lesson 8 · A Bow-Wow for Puppy Chow ---------- */
+function seedB1L8(){
+  return {
+    id: 'b1l8',
+    book: DEFAULT_SEED + ' · B1',
+    no: 8,
+    bookCode: 'B1',
+    title: 'A Bow-Wow for Puppy Chow',
+    passage: [
+      'Puppies [[get bigger]] day by day.',
+      'It’s important to watch their diets.',
+      'Puppies need puppy food.',
+      'And sometimes treats are okay.',
+      'Cheese and bacon are [[good treats]].',
+      'But they should only have a little.',
+      'Chocolate, grapes, and avocados are dangerous.',
+      'Even [[little pieces]] can hurt puppies.',
+      'They’re never okay as treats.',
+      'Healthy puppies have [[great diets]].',
+      'And healthy puppies are happy puppies!'
+    ],
+    dialog: [
+      {who:'A', text:'My dog never listens to me.'},
+      {who:'B', text:'How about training him with treats?'},
+      {who:'A', text:'Treats? Well, I have some chocolate at home.'},
+      {who:'B', text:'That’s a bad idea! Try cheese or bacon.'}
+    ],
+    expr: [
+      ['bow-wow', '멍멍'],
+      ['puppy chow', '강아지 먹이']
+    ],
+    vocab: [
+      {w:'a little', m:'조금', bold:false},
+      {w:'avocado', m:'아보카도', bold:false},
+      {w:'bigger', m:'더 큰', bold:false},
+      {w:'dangerous', m:'위험한', bold:true},
+      {w:'day by day', m:'나날이', bold:false},
+      {w:'diet', m:'식습관', bold:true},
+      {w:'even', m:'~조차도', bold:false},
+      {w:'food', m:'먹이', bold:true},
+      {w:'get', m:'(~하게) 되다', bold:false},
+      {w:'grape', m:'포도', bold:false},
+      {w:'great', m:'훌륭한', bold:false},
+      {w:'healthy', m:'건강한', bold:true},
+      {w:'hurt', m:'아프게 하다', bold:true},
+      {w:'important', m:'중요한', bold:true},
+      {w:'little', m:'작은', bold:false},
+      {w:'never', m:'절대 ~ 않은', bold:true},
+      {w:'piece', m:'조각', bold:true},
+      {w:'train', m:'훈련하다', bold:false},
+      {w:'treat', m:'간식', bold:true},
+      {w:'watch', m:'주의하다', bold:true}
+    ],
+    keyVoca: [
+      {word:'dangerous', phrase:'are dangerous', m:'위험하다'},
+      {word:'diet', phrase:'great diets', m:'훌륭한 식습관'},
+      {word:'food', phrase:'puppy food', m:'강아지 먹이'},
+      {word:'healthy', phrase:'healthy puppies', m:'건강한 강아지들'},
+      {word:'hurt', phrase:'hurt puppies', m:'강아지들을 아프게 하다'},
+      {word:'important', phrase:'is important to watch their diets', m:'그들의 식습관을 주의하는 것이 중요하다'},
+      {word:'never', phrase:'never okay', m:'절대 괜찮지 않은'},
+      {word:'piece', phrase:'even little pieces', m:'작은 조각들조차도'},
+      {word:'treat', phrase:'good treats', m:'좋은 간식들'},
+      {word:'watch', phrase:'watch their diets', m:'그들의 식습관을 주의하다'}
+    ],
+    chunk: [
+      {s:'Puppies [[get bigger]] day by day.', m:'강아지들은 나날이 커집니다.'},
+      {s:'Cheese and bacon are [[good treats]].', m:'치즈와 베이컨은 좋은 간식들입니다.'},
+      {s:'Even [[little pieces]] can hurt puppies.', m:'작은 조각들조차도 강아지들을 아프게 할 수 있습니다.'},
+      {s:'Healthy puppies have [[great diets]].', m:'건강한 강아지들은 훌륭한 식습관을 갖고 있습니다.'}
+    ],
+    created: '2026-12-07'
+  };
+}
+
 /* 기본 내장 레슨 — 앱을 열 때 저장된 기록에 빠진 레슨은 자동으로 합쳐요 */
 function builtinLessons(){
-  return [seedLesson7(), seedLesson8(), seedB1L1(), seedB1L2(), seedB1L3(), seedB1L4()];
+  return [seedLesson7(), seedLesson8(), seedB1L1(), seedB1L2(), seedB1L3(), seedB1L4(), seedB1L5(), seedB1L6(), seedB1L7(), seedB1L8()];
 }
 
 /* 저장된 데이터는 그대로 두고, 없는 내장 레슨만 뒤에 덧붙입니다 */
