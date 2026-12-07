@@ -197,6 +197,23 @@ em{font-style:normal}
   -webkit-user-select:none;-moz-user-select:none;user-select:none;
   touch-action:pan-y;
 }
+/* 잠금(보기) 상태: 표 위를 끌면 페이지만 스크롤되고 칠해지지 않음 */
+.ttGrid.lock{touch-action:pan-y;cursor:default}
+.ttGrid.lock .ttCell:hover{box-shadow:none}
+/* 수정 상태: 표 위 드래그가 스크롤에 뺏기지 않고 그대로 칠해짐 */
+.ttGrid.edit{touch-action:none;cursor:crosshair}
+.ttState{display:inline-flex;align-items:center;height:23px;padding:0 8px;margin-left:5px;border-radius:12px;
+  font-size:10px;font-weight:800;white-space:nowrap;flex:none}
+.ttState.lock{background:#EFF3EC;border:1px solid #D8E2D2;color:#5F7A55}
+.ttState.edit{background:#FCF1DC;border:1px solid #E7D2AF;color:#94672F}
+.ttSaveBtn{background:#8A6A4E !important;border-color:#7C5C41 !important;color:#FFF9EF !important;font-weight:800 !important}
+.ttSaveBtn:active{background:#75573D !important}
+.ttHint{display:block;margin:0 0 7px;padding:6px 9px;border-radius:8px;background:#F5F8F2;border:1px dashed #D9E4D2;
+  font-size:10px;color:#687C5D;line-height:1.5}
+.ttHint b{font-weight:800;color:#4F6A44;white-space:nowrap}
+.ttTools{display:flex;align-items:center;flex-wrap:wrap;margin:0 0 7px}
+.ttTools .btn{height:22px;padding:0 8px;margin-right:4px;font-size:10px;margin-left:0}
+.ttToolHint{margin-left:auto;font-size:9.5px;color:#A5947E;white-space:nowrap}
 .ttCorner{height:18px;background:#F7F1E5;border-right:1px solid #E8DECE;border-bottom:1px solid #E8DECE}
 .ttCol{
   height:18px;line-height:17px;text-align:center;font-size:9px;color:#A0917C;font-weight:700;
@@ -491,9 +508,6 @@ em{font-style:normal}
 .tmLast .btn{margin-left:8px;height:24px;font-size:10px}
 
 /* ---------- 반응형 ---------- */
-@media (min-width:900px){
-  .ttGrid{touch-action:none}
-}
 @media (max-width:1100px){
   .statNum{font-size:20px}
   .wTask{font-size:9.5px}
@@ -548,6 +562,10 @@ em{font-style:normal}
   .wPlus{width:24px;height:24px;font-size:14px}
   .ttGrid{grid-template-columns:24px repeat(6,minmax(0,1fr))}
   .ttHour{font-size:8px}
+  .ttStateLab{display:inline}
+  .ttState{padding:0 6px}
+  .ttHint{font-size:9.5px;padding:5px 7px}
+  .ttToolHint{display:none}
   .mCell{min-height:70px;padding:4px 4px 12px}
   .mTime{font-size:8px;padding:0 4px}
   .mGoal{font-size:8px}
@@ -642,6 +660,10 @@ var CUR = todayStr();
 var VIEW = 'main';
 var BRUSH = null;
 var PMODE = 10;   /* 타임테이블 칠하기 단위: 10분 / 1분 */
+var EDIT = false;     /* 일간 타임테이블 수정 모드 (기본은 잠금) */
+var EDIT_MIN = null;  /* 수정 중인 1분 기록 (저장 전까지 state에는 안 씀) */
+var editOrig = null;  /* 수정 시작 시점의 기록 (취소·변경 여부 판단) */
+var editDs = '';      /* 수정 중인 날짜 */
 var draft = null;
 var confirmCb = null;
 var saveTimer = null;
@@ -1003,6 +1025,13 @@ function minOfDay(d){
   if (!d.min || d.min.length !== MINS) d.min = decodeMin(d.min, d.time);
   return d.min;
 }
+/* 수정 중에는 저장 전 초안(EDIT_MIN)을 화면에 보여 줄 때 쓰는 임시 날짜 객체 */
+function shownDay(d){
+  if (!EDIT || EDIT_MIN == null) return d;
+  if (!d) return d;
+  return {goal:d.goal, tasks:d.tasks, time:timeFromMin(EDIT_MIN), min:EDIT_MIN,
+          praise:d.praise, stamp:d.stamp, stampDate:d.stampDate};
+}
 function minChar(d, mi){
   var s = minOfDay(d);
   if (mi < 0 || mi >= MINS) return '.';
@@ -1138,7 +1167,7 @@ function renderHeader(){
     val = minutesOf(getDay(todayStr()));
   } else if (VIEW === 'day') {
     lab = 'DAILY STUDY TIME';
-    val = minutesOf(getDay(CUR));
+    val = minutesOf(EDIT ? shownDay(getDay(CUR)) : getDay(CUR));
   } else if (VIEW === 'week') {
     lab = 'WEEKLY TOTAL TIME';
     val = weekMinutes(mondayOf(CUR));
@@ -1189,7 +1218,7 @@ function paintModeHtml(){
     + '</div>';
 }
 function ttHtml(d){
-  var h = '<div class="ttGrid" id="ttGrid">';
+  var h = '<div class="ttGrid ' + (EDIT ? 'edit' : 'lock') + '" id="ttGrid">';
   h += '<div class="ttCell ttCorner"></div>';
   for (var c = 0; c < 6; c++) h += '<div class="ttCol">' + ((c + 1) * 10) + '</div>';
   for (var r = 0; r < HOURS.length; r++) {
@@ -1222,7 +1251,9 @@ function ratioHtml(d, withText){
   if (withText) {
     h += '<div class="ratioTxt">';
     if (!tot.total) {
-      h += '아직 칠한 시간이 없어요. 위 팔레트에서 과목을 고르고 시간표를 눌러 보세요.';
+      h += EDIT
+        ? '아직 칠한 시간이 없어요. 위 팔레트에서 과목을 고르고 시간표를 눌러 보세요.'
+        : '아직 칠한 시간이 없어요. ✏️ 수정을 누르면 과목 색으로 칠할 수 있어요.';
     } else {
       var parts = [];
       for (var j = 0; j < tot.list.length; j++) {
@@ -1275,13 +1306,27 @@ function dayHtml(){
   h += '<button class="addTaskBtn" data-act="addTasks">＋ 할 일 3칸 더 추가</button>';
   h += '</section>';
   h += '<section class="card ttCard">';
-  h += '<div class="cardHead"><h2 class="cardTitle">1-MIN TIMETABLE <em class="hideSm">(06시~익일 05시 · 1칸 = 1분)</em></h2>'
-    + '<div class="headBtns"><button class="btn" data-act="editSubjects">⚙️ 과목/학원 편집</button>'
-    + '<button class="btn" data-act="clearTt">전체 지우기</button></div></div>';
-  h += paletteHtml();
-  h += paintModeHtml();
-  h += ttHtml(d);
-  h += ratioHtml(d, true);
+  h += '<div class="cardHead"><h2 class="cardTitle">1-MIN TIMETABLE <em class="hideSm">(06시~익일 05시 · 1칸 = 1분)</em></h2>';
+  if (EDIT) {
+    h += '<div class="headBtns"><span class="ttState edit">✏️<span class="ttStateLab"> 수정 중</span></span>'
+      + '<button class="btn ttSaveBtn" data-act="ttSave">💾 저장</button>'
+      + '<button class="btn" data-act="ttCancel">취소</button></div>';
+  } else {
+    h += '<div class="headBtns"><span class="ttState lock">🔒<span class="ttStateLab"> 잠금</span></span>'
+      + '<button class="btn ttEditBtn" data-act="ttEdit">✏️ 수정</button></div>';
+  }
+  h += '</div>';
+  if (EDIT) {
+    h += paletteHtml();
+    h += paintModeHtml();
+    h += '<div class="ttTools"><button class="btn" data-act="editSubjects">⚙️ 과목/학원 편집</button>'
+      + '<button class="btn" data-act="clearTt">🗑 전체 지우기</button>'
+      + '<span class="ttToolHint">표 위를 끌면 칠해져요</span></div>';
+  } else {
+    h += '<div class="ttHint">🔒 보기 전용이에요 · 표 위를 올려도 칠해지지 않아요 · 색칠은 <b>✏️ 수정</b></div>';
+  }
+  h += ttHtml(shownDay(d));
+  h += ratioHtml(shownDay(d), true);
   h += '</section>';
   h += '</div>';
   h += stampHtml(d);
@@ -1739,6 +1784,8 @@ function streakHtml(){
 
 /* ---------------- 렌더 ---------------- */
 function render(){
+  /* 수정 중에 다른 화면·날짜로 가면 저장 전 초안은 버리고 원래대로 돌아감 */
+  if (EDIT && (VIEW !== 'day' || editDs !== CUR)) dropEdit();
   renderHeader();
   var v = document.getElementById('view');
   if (VIEW === 'main') v.innerHTML = mainHtml();
@@ -1749,7 +1796,7 @@ function render(){
   bindGrid();
 }
 function refreshTotals(){
-  var d = getDay(CUR);
+  var d = shownDay(getDay(CUR));
   var w = document.querySelector('.ttCard .ratioWrap');
   if (w) w.outerHTML = ratioHtml(d, true);
   var sn = document.getElementById('statNum');
@@ -1794,8 +1841,9 @@ function nav(dir){
   render();
 }
 
-/* ---------------- 시간표 칠하기 (10분/1분) ---------------- */
+/* ---------------- 시간표 칠하기 (수정 모드에서만 · 10분/1분) ---------------- */
 var painting = false, paintVal = '', lastMi = -1, ttEls = {};
+/* 잠금(보기) 상태에서는 아예 시작하지 않아 페이지 스크롤만 됨 */
 function bindGrid(){
   var g = document.getElementById('ttGrid');
   if (!g) return;
@@ -1805,6 +1853,15 @@ function bindGrid(){
     ttEls[parseInt(mms[i].getAttribute('data-mi'), 10)] = mms[i];
   }
   g.addEventListener('pointerdown', onGridDown);
+  if (!EDIT) g.addEventListener('click', onGridLockedTap);
+}
+/* 잠금 상태에서 표를 잘못 누르면 어떻게 하는지 알려 줌 */
+var lockTapAt = 0;
+function onGridLockedTap(){
+  var now = Date.now();
+  if (now - lockTapAt < 2500) return;
+  lockTapAt = now;
+  toast('지금은 잠금(보기) 상태예요', '색칠하려면 ✏️ 수정을 눌러 주세요');
 }
 /* 화면 좌표 → 칠할 1분 구간 [시작, 끝] */
 function rangeAt(e, byPoint){
@@ -1828,6 +1885,7 @@ function rangeAt(e, byPoint){
   return [mi, mi];
 }
 function onGridDown(e){
+  if (!EDIT) return;   /* 잠금 상태: 칠하기 없음, 손가락은 그대로 페이지 스크롤 */
   var cell = e.target && e.target.closest ? e.target.closest('.ttCell') : null;
   if (!cell || cell.getAttribute('data-i') === null) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1863,21 +1921,72 @@ function onGridUp(){
   document.removeEventListener('pointermove', onGridMove, false);
   document.removeEventListener('pointerup', onGridUp, false);
   document.removeEventListener('pointercancel', onGridUp, false);
-  saveNow();
+  if (!EDIT) saveNow();   /* 수정 중에는 저장 버튼을 눌러야 실제 저장 */
 }
 function paintRange(a, b, subId){
-  var d = ensureDay(CUR), t;
+  var t, i;
   if (a > b) { t = a; a = b; b = t; }
-  if (!setMinuteRange(d, a, b, subId)) return;
+  if (b < 0 || a > MINS - 1) return;
+  if (a < 0) a = 0;
+  if (b > MINS - 1) b = MINS - 1;
+  var s = subId ? subjById(subId) : null;
+  var ch = (s && s.ch) ? s.ch : '.';
+  if (EDIT && EDIT_MIN != null) {
+    var arr = EDIT_MIN.split('');
+    for (i = a; i <= b; i++) arr[i] = ch;
+    EDIT_MIN = arr.join('');
+  } else {
+    if (!setMinuteRange(ensureDay(CUR), a, b, subId)) return;
+  }
   var col = subId ? subjColor(subId) : '';
-  for (var i = a; i <= b; i++) {
+  for (i = a; i <= b; i++) {
     var el = ttEls[i];
     if (!el) continue;
     el.style.background = col;
     el.className = col ? 'ttMm on' : 'ttMm';
   }
   refreshTotals();
-  saveSoon();
+  if (!EDIT) saveSoon();
+}
+/* ---------------- 타임테이블 잠금 / 수정 / 저장 / 취소 ---------------- */
+function startEdit(){
+  if (VIEW !== 'day') return;
+  var d = ensureDay(CUR);
+  EDIT = true;
+  editDs = CUR;
+  EDIT_MIN = minOfDay(d);
+  editOrig = EDIT_MIN;
+  if (!BRUSH) BRUSH = state.subjects.length ? state.subjects[0].id : 'erase';
+  painting = false;
+  render();
+  toast('수정 모드예요', '다 칠했으면 💾 저장을 눌러 주세요');
+}
+function saveEdit(){
+  if (!EDIT) return;
+  var d = ensureDay(editDs || CUR);
+  var changed = (EDIT_MIN !== editOrig);
+  d.min = EDIT_MIN;
+  d.time = timeFromMin(d.min);
+  EDIT = false; EDIT_MIN = null; editOrig = null; editDs = '';
+  painting = false;
+  saveNow();
+  render();
+  toast(changed ? '타임테이블을 저장했어요' : '바뀐 게 없어서 그대로 잠갔어요', '이제 보기(잠금) 상태예요');
+}
+function cancelEdit(){
+  if (!EDIT) return;
+  var changed = (EDIT_MIN !== editOrig);
+  EDIT = false; EDIT_MIN = null; editOrig = null; editDs = '';
+  painting = false;
+  render();
+  toast(changed ? '수정을 취소했어요' : '그대로 두었어요', changed ? '수정 전 상태로 돌아갔어요' : '');
+}
+/* 다른 화면·날짜로 이동할 때 저장 전 초안을 버림 */
+function dropEdit(){
+  var changed = (EDIT_MIN != null && EDIT_MIN !== editOrig);
+  EDIT = false; EDIT_MIN = null; editOrig = null; editDs = '';
+  painting = false;
+  if (changed) toast('저장하지 않아 수정 내용을 되돌렸어요', '색칠하려면 다시 ✏️ 수정을 눌러 주세요');
 }
 
 /* ---------------- 팝오버 ---------------- */
@@ -2481,17 +2590,28 @@ document.addEventListener('click', function(e){
       }
       break;
     case 'clearTt':
-      askConfirm('시간표를 모두 지울까요?', '이 날 칠한 시간표가 전부 지워져요. 되돌릴 수 없어요.', '지우기', function(){
-        var dd = ensureDay(CUR);
-        clearMinutes(dd);
-        saveNow(); render();
-        toast('시간표를 지웠어요');
-      });
+      askConfirm('시간표를 모두 지울까요?',
+        EDIT ? '지금 수정 중인 표가 모두 지워져요. 💾 저장을 눌러야 실제로 반영돼요.' : '이 날 칠한 시간표가 전부 지워져요. 되돌릴 수 없어요.',
+        '지우기', function(){
+          if (EDIT) {
+            EDIT_MIN = emptyMin();
+            render();
+            toast('표를 비웠어요', '💾 저장을 눌러야 반영돼요');
+          } else {
+            var dd = ensureDay(CUR);
+            clearMinutes(dd);
+            saveNow(); render();
+            toast('시간표를 지웠어요');
+          }
+        });
       break;
     case 'paintMode':
       PMODE = parseInt(el.getAttribute('data-pm'), 10) === 1 ? 1 : 10;
       render();
       break;
+    case 'ttEdit': startEdit(); break;
+    case 'ttSave': saveEdit(); break;
+    case 'ttCancel': cancelEdit(); break;
 
     case 'addTasks':
       d = ensureDay(CUR);
