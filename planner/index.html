@@ -134,9 +134,12 @@ em{font-style:normal}
 .symSeq i{font-style:normal;font-weight:700}
 .c-done{color:#3F8A5C}.c-partial{color:#C08A2C}.c-fail{color:#C0564E}.c-later{color:#4C7CA8}
 .tasks{margin:0}
-.task{display:flex;align-items:center;height:27px;margin-bottom:3px}
+.tasksHead{display:grid;grid-template-columns:64px minmax(0,1fr) 54px 23px;grid-gap:6px;align-items:center;padding:0 0 3px;margin-bottom:3px;border-bottom:1px solid #EEE4D5}
+.tasksHead span{font-size:9px;font-weight:800;letter-spacing:.05em;color:#A5947E;line-height:1.2}
+.tasksHead .thAmt,.tasksHead .thChk{text-align:center}
+.task{display:grid;grid-template-columns:64px minmax(0,1fr) 54px 23px;grid-gap:6px;align-items:center;height:27px;margin-bottom:3px}
 .badge{
-  flex:none;width:64px;height:22px;margin-right:6px;border-radius:6px;
+  width:100%;height:22px;margin:0;border-radius:6px;
   border:1px solid rgba(80,60,40,.10);
   font-size:10.5px;font-weight:800;color:#5A4632;
   display:flex;align-items:center;justify-content:center;
@@ -145,15 +148,22 @@ em{font-style:normal}
 .badge:active{opacity:.72}
 .badge.empty{background:#F6F0E4;border:1px dashed #D5C6B0;color:#AC9A83;font-weight:700;font-size:10px}
 .taskIn{
-  flex:1;min-width:0;height:22px;border:none;border-bottom:1px solid transparent;background:none;
+  width:100%;min-width:0;height:22px;border:none;border-bottom:1px solid transparent;background:none;
   font-size:16px;line-height:20px;padding:0 3px;outline:none;color:#4A3A2C;border-radius:4px;
 }
 .taskIn::-webkit-input-placeholder{color:#C6B7A2}
 .taskIn::placeholder{color:#C6B7A2}
+.taskAmt{
+  width:100%;min-width:0;height:22px;border:none;border-bottom:1px dashed #E4D8C6;background:none;
+  font-size:16px;line-height:20px;padding:0 2px;outline:none;color:#5A4632;text-align:center;border-radius:4px;
+}
+.taskAmt::-webkit-input-placeholder{color:#C6B7A2}
+.taskAmt::placeholder{color:#C6B7A2}
 .task.isDone .taskIn{background:#FEF3C7;border-radius:4px}
 .task.isDone .taskIn::-webkit-input-placeholder{color:#C9A94A}
+.task.isDone .taskAmt{background:#FEF3C7;border-radius:4px;border-bottom-color:transparent}
 .stBtn{
-  flex:none;width:23px;height:23px;margin-left:6px;border:1.5px solid #CFC1AC;border-radius:5px;
+  width:23px;height:23px;margin:0;border:1.5px solid #CFC1AC;border-radius:5px;
   background:#FFFDF8;font-size:13px;font-weight:800;line-height:1;
   display:flex;align-items:center;justify-content:center;color:#8A7660;
 }
@@ -208,35 +218,24 @@ em{font-style:normal}
 .rdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:1px;border:1px solid rgba(80,60,40,.12)}
 .ratioTxt .rItem{margin-right:2px;white-space:nowrap}
 
-/* ---------- 부모님 응원 ---------- */
-.praiseCard{position:relative;margin-top:18px;border:1.6px dashed #E8C8C0;background:#FFFCFA;padding:12px 14px 12px}
-.praiseHead{margin-bottom:6px}
-.stamp{
-  position:absolute;right:16px;top:-13px;transform:rotate(-7deg);
-  border:2.4px solid #C9564F;border-radius:8px;padding:3px 9px 4px;
-  color:#B8453F;background:rgba(255,250,247,.96);text-align:center;
-  box-shadow:0 0 0 2px rgba(201,86,79,.13);
-}
-.stamp b{display:block;font-size:11px;letter-spacing:-.01em;line-height:1.25;max-width:146px}
-.stamp span{display:block;font-size:8px;color:#C4726B;letter-spacing:.03em;margin-top:1px}
-.stamp.none{border-style:dashed;border-color:#E6D6CF;color:#C2AEA5;box-shadow:none;background:transparent}
-.praiseQuote{font-size:17px;font-weight:800;color:#A85F55;line-height:1.35;padding:2px 0 8px;min-height:24px;word-break:break-word}
-.praiseQuote.emptyQ{font-size:11.5px;font-weight:400;color:#B4A491}
-.praiseRow{display:flex;align-items:center}
-.praiseIn{
-  flex:1;min-width:0;height:32px;border:1px solid #E3D6C4;border-radius:7px;background:#FFFDF9;
-  font-size:16px;padding:0 9px;outline:none;
-}
-.praiseIn::-webkit-input-placeholder{color:#C6B7A2}
-.praiseIn::placeholder{color:#C6B7A2}
-.praiseRow .btnPri{margin-left:7px;height:32px}
-.quickRow{display:flex;flex-wrap:wrap;margin-top:8px}
-.qBtn{
-  height:26px;padding:0 10px;margin:0 5px 5px 0;border-radius:13px;
-  border:1px solid #EAD9CF;background:#FFF8F4;color:#A96A5F;font-size:10.5px;font-weight:700;white-space:nowrap;
-}
-.qBtn:active{background:#FBE9E3}
-.qClear{color:#9A8671;border-color:#E5DAC9;background:#FFFDF9}
+/* ---------- 칭찬 도장 ---------- */
+.stampCard{margin-top:18px;border:1.6px dashed #E8C8C0;background:#FFFCFA;padding:12px 14px}
+.stampHead{display:flex;align-items:baseline;margin-bottom:6px}
+.stampDate{margin-left:auto;font-size:10px;font-weight:800;color:#A38F76;letter-spacing:.03em}
+.stampInner{display:flex;align-items:center}
+.stampBox{flex:none;width:178px;min-height:58px;display:flex;align-items:center;justify-content:center;
+  border:1px dashed #E6D6CF;border-radius:9px;background:#FFF8F5;padding:6px}
+.stampBox.on{background:#FFF3EF;border-color:#EBC4BC}
+.stampMark{transform:rotate(-5deg);border:2.4px solid #C9564F;border-radius:8px;padding:4px 10px 5px;
+  color:#B8453F;background:rgba(255,250,247,.96);text-align:center;box-shadow:0 0 0 2px rgba(201,86,79,.13)}
+.stampMark b{display:block;font-size:12px;line-height:1.25;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stampMark span{display:block;font-size:8.5px;color:#C4726B;letter-spacing:.03em;margin-top:1px}
+.stampMark.none{border-style:dashed;border-color:#E2D3CB;color:#C2AEA5;box-shadow:none;background:transparent}
+.stampMark.none span{color:#C2AEA5}
+.stampBtns{margin-left:14px;display:flex;flex-direction:column;align-items:flex-start}
+.stampBtns .btnPri{height:32px;padding:0 16px;font-size:12.5px}
+.stampBtns .btn{height:30px;padding:0 14px;font-size:12px}
+.stampNote{display:block;font-size:9.5px;color:#B4A491;margin-top:6px;line-height:1.4}
 
 .bottomLinks{margin:14px 0 2px;text-align:center}
 .linkBtn{font-size:11.5px;font-weight:800;color:#7A6249;padding:8px 12px;border-radius:8px;border:1px dashed #DCCFBB;background:#FCF8F0}
@@ -261,7 +260,6 @@ em{font-style:normal}
 .wTop{display:flex;align-items:baseline;width:100%}
 .wTop b{font-size:10.5px;font-weight:800;color:#4A3A2C;white-space:nowrap}
 .wMin{margin-left:auto;font-size:9.5px;font-weight:800;color:#8A7660;white-space:nowrap;font-family:Georgia,serif}
-.wStamp{display:block;height:12px;font-size:10px;line-height:12px;margin-top:1px}
 .miniBar{display:flex;height:4px;border-radius:2px;overflow:hidden;background:#F2EADD;margin:4px 0 5px}
 .miniBar i{display:block;height:100%}
 .wGoal{
@@ -272,22 +270,41 @@ em{font-style:normal}
 .wTasks{margin:0 0 2px}
 .wTask{display:flex;align-items:flex-start;margin-bottom:4px;font-size:10px;line-height:1.32;color:#5A4632}
 .wDot{display:block;width:6px;height:6px;border-radius:50%;margin:4px 4px 0 0;flex:none;background:#DCCFBB}
-.wTxt{flex:1;min-width:0;word-break:break-word;padding:1px 1px;border-radius:3px}
+.wBody{flex:1;min-width:0;display:block}
+.wTxt{display:block;word-break:break-word;padding:1px 1px;border-radius:3px}
+.wMeta{display:block;font-size:8px;color:#A5947E;line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mDot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:3px;vertical-align:1px}
 .wTask.isDone .wTxt{background:#FEF3C7;color:#7A6220}
 .wSt{flex:none;font-size:10px;font-weight:800;margin-left:2px;line-height:1.3}
 .st-done{color:#3F8A5C}.st-partial{color:#B5811F}.st-fail{color:#C0564E}.st-later{color:#4C7CA8}.st-none{color:#C6B7A2}
 .wTaskEmpty{font-size:9px;color:#C0B09B;margin:2px 0 4px}
-.wAdd{
-  width:100%;height:22px;border:1px dashed #DCCFBB;border-radius:5px;background:#FCF8F0;
-  font-size:11px;padding:0 4px;margin-top:4px;outline:none;color:#6B563F;
-}
-.wAdd::-webkit-input-placeholder{color:#BBAA93}
-.wAdd::placeholder{color:#BBAA93}
-.wPraise{
-  margin-top:auto;padding-top:6px;border-top:1px dashed #EEE2D3;
-  font-size:9px;line-height:1.35;color:#AE6C60;max-height:42px;overflow:hidden;word-break:break-word;
-}
-.wPraise.emptyP{color:#C6B7A2}
+.wAddWrap{margin-top:0;border:1px dashed #DCCFBB;border-radius:6px;background:#FCF8F0;padding:4px}
+.wAddLine{display:flex;align-items:center;min-width:0}
+.wAddLine+.wAddLine{margin-top:3px}
+.wSub{flex:0 1 auto;min-width:0;max-width:100%;height:20px;padding:0 6px;border:1px solid #E0D5C3;border-radius:10px;
+  background:#FFFDF9;font-size:9.5px;font-weight:800;color:#A08D76;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;display:flex;align-items:center}
+.wSub.has{color:#5A4632}
+.wSub .dotS{width:7px;height:7px;margin-right:4px}
+.wAmt{flex:none;width:44px;height:20px;margin-left:auto;border:none;border-bottom:1px solid #E4D8C6;background:none;
+  font-size:11px;text-align:right;outline:none;padding:0 2px;color:#5A4632}
+.wAmt::-webkit-input-placeholder{color:#BBAA93}
+.wAmt::placeholder{color:#BBAA93}
+.wTxtIn{flex:1;min-width:0;height:20px;border:none;background:none;font-size:11px;padding:0 2px;outline:none;color:#5A4632}
+.wTxtIn::-webkit-input-placeholder{color:#BBAA93}
+.wTxtIn::placeholder{color:#BBAA93}
+.wPlus{flex:none;width:20px;height:20px;border-radius:5px;border:1px solid #DCCFBB;background:#FFFDF9;
+  font-size:12px;font-weight:800;color:#8A6A4E;line-height:1;margin-left:3px}
+.wPlus:active{background:#F3EBDC}
+.wFoot{margin-top:auto;padding-top:5px}
+.wStampBox{display:flex;align-items:center;justify-content:center;width:100%;min-height:26px;
+  margin-top:4px;
+  border:1px dashed #E4D6C8;border-radius:6px;background:#FFFBF6;color:#C0B09B;font-size:9px;font-weight:800;
+  padding:3px 4px;margin-bottom:0}
+.wStampBox.on{border-style:solid;border-color:#EBC4BC;background:#FFF4F0;color:#B4685C}
+.wsIcon{font-size:11px;line-height:1;margin-right:3px}
+.wsTxt{white-space:nowrap}
+.wsDate{margin-left:4px;font-size:8px;font-weight:700;color:#C08279}
 
 /* ---------- 월간 ---------- */
 .mCal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-gap:5px;gap:5px}
@@ -387,6 +404,19 @@ em{font-style:normal}
 .dotS{display:block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none;border:1px solid rgba(80,60,40,.12)}
 .dotS.none{background:#FFFDF9;border:1px dashed #C6B7A2}
 .popSep{height:1px;background:#EFE4D3;margin:4px 2px}
+.pop.memPop{min-width:196px;max-width:264px}
+.memHead{display:flex;align-items:center;font-size:10px;font-weight:800;color:#8A7660;padding:2px 7px 5px;letter-spacing:.02em}
+.memHead .dotS{width:8px;height:8px;margin-right:4px}
+.memEmpty{font-size:10.5px;color:#B7A893;padding:1px 7px 6px;line-height:1.4}
+.memRow{display:flex;align-items:center}
+.memRow .popItem{flex:1;min-width:0;padding:7px 7px}
+.memTxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.memX{flex:none;width:24px;height:24px;color:#B4A491;font-size:14px;line-height:1;margin-left:1px;border-radius:5px}
+.memX:active{color:#B4685C;background:#F7EFE3}
+.memAddRow{display:flex;align-items:center;margin-top:5px}
+.memNew{flex:1;min-width:0;height:28px;border:1px solid #E3D6C4;border-radius:6px;background:#FFFDF9;font-size:16px;padding:0 7px;outline:none}
+.memNew::placeholder{color:#C6B7A2}
+.memAddBtn{flex:none;height:28px;padding:0 9px;margin-left:4px;border:1px solid #DCCFBB;border-radius:6px;background:#FFF8F0;font-size:10.5px;font-weight:800;color:#7A6249}
 
 /* ---------- 토스트 ---------- */
 .toast{
@@ -418,7 +448,9 @@ em{font-style:normal}
   .wTask{font-size:11.5px}
   .wTop b{font-size:12px}
   .wGoal{font-size:10px}
-  .wPraise{font-size:10px}
+  .wMeta{font-size:9px}
+  .wTxtIn,.wAmt{font-size:12px;height:24px}
+  .wSub{height:22px;font-size:10px}
   .statCards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .topbar{position:static;padding:2px 0 6px}
   .navGroup{order:1;flex:1 1 auto;min-width:0}
@@ -447,7 +479,11 @@ em{font-style:normal}
   .cardTitle{font-size:10px}
   .btnCopy{font-size:9.5px;padding:0 6px}
   .mGoal{display:none}
-  .wAdd{font-size:16px;height:26px}
+  .wAddWrap{padding:5px}
+  .wTxtIn,.wAmt{font-size:16px;height:26px}
+  .wAmt{width:54px}
+  .wSub{height:24px;font-size:11px}
+  .wPlus{width:24px;height:24px;font-size:14px}
   .ttGrid{grid-template-columns:24px repeat(6,minmax(0,1fr))}
   .ttHour{font-size:8px}
   .mCell{min-height:70px;padding:4px 4px 12px}
@@ -459,11 +495,13 @@ em{font-style:normal}
   .hCell{min-height:48px;padding:3px 4px}
   .hTime{font-size:9px}
   .hDate{font-size:8px}
-  .praiseQuote{font-size:15px}
-  .stamp{right:10px;top:-12px;padding:2px 7px 3px}
-  .stamp b{font-size:9.5px;max-width:112px}
-  .qBtn{font-size:10px;padding:0 8px}
+  .stampCard{padding:11px 12px}
+  .stampInner{flex-wrap:wrap}
+  .stampBox{width:100%}
+  .stampBtns{margin-left:0;margin-top:9px;width:100%;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .stampNote{margin-top:0;margin-left:8px}
   .badge{width:58px;font-size:10px}
+  .tasksHead,.task{grid-template-columns:58px minmax(0,1fr) 46px 23px;grid-gap:5px}
 }
 
 </style>
@@ -517,7 +555,17 @@ var DEF_SUBJECTS = [
   {id:'s7', name:'학원',      color:'#9AD6D0'},
   {id:'s8', name:'기타학습',  color:'#D8C7B2'}
 ];
-var QUICK = ['참 잘했어요 💕','오늘도 성실해요 ⭐','집중력 최고 🔥','내일도 화이팅 🌱','부모님 확인 완료 💗'];
+var MEM_SEED = {
+  '수학':['소마셈','교과셈','최상위S'],
+  '국어':['받아쓰기','독해','한자'],
+  '영어':['영어책','영어단어'],
+  '사회/역사':['백점백승 사회'],
+  '과학':['과학문제집'],
+  '구몬':['구몬국어','구몬수학'],
+  '학원':['영어복습'],
+  '루틴,교과 복습':['365한자','만점왕 국어','받아쓰기'],
+  '학원 복습, 숙제':['영어복습','영어단어','예설라숙제']
+};
 
 var state = null;
 var CUR = todayStr();
@@ -612,7 +660,7 @@ function defaultSubjects(){
 }
 function blankTasks(){
   var a = [];
-  for (var i = 0; i < 15; i++) a.push({sub:'', text:'', st:''});
+  for (var i = 0; i < 15; i++) a.push({sub:'', text:'', amt:'', st:''});
   return a;
 }
 function load(){
@@ -634,6 +682,25 @@ function normalize(s){
   }
   if (!subs.length) subs = defaultSubjects();
   s.subjects = assignChars(subs);
+  var hadMem = (s.mem && typeof s.mem === 'object' && !Array.isArray(s.mem)) ? s.mem : {};
+  var mem = {}, mi, mj, mk, arr, val;
+  for (mi = 0; mi < s.subjects.length; mi++) {
+    var msub = s.subjects[mi];
+    arr = hadMem.hasOwnProperty(msub.id) ? hadMem[msub.id] : null;
+    var mlist = [];
+    if (Array.isArray(arr)) {
+      for (mj = 0; mj < arr.length; mj++) {
+        val = String(arr[mj] == null ? '' : arr[mj]).replace(/^\s+|\s+$/g, '');
+        if (val && mlist.indexOf(val) < 0) mlist.push(val.slice(0, 30));
+        if (mlist.length >= 30) break;
+      }
+    } else {
+      var mseed = MEM_SEED[msub.name];
+      if (mseed) { for (mk = 0; mk < mseed.length; mk++) mlist.push(mseed[mk]); }
+    }
+    mem[msub.id] = mlist;
+  }
+  s.mem = mem;
   if (!s.days || typeof s.days !== 'object' || Object.prototype.toString.call(s.days) !== '[object Object]') s.days = {};
   var days = {}, k;
   for (k in s.days) {
@@ -660,10 +727,10 @@ function normalizeDay(d){
     for (var i = 0; i < d.tasks.length; i++) {
       var t = d.tasks[i];
       if (!t || typeof t !== 'object') continue;
-      out.tasks.push({sub:String(t.sub || ''), text:String(t.text || ''), st:String(t.st || '')});
+      out.tasks.push({sub:String(t.sub || ''), text:String(t.text || ''), amt:String(t.amt == null ? '' : t.amt).slice(0, 12), st:String(t.st || '')});
     }
   }
-  while (out.tasks.length < 15) out.tasks.push({sub:'', text:'', st:''});
+  while (out.tasks.length < 15) out.tasks.push({sub:'', text:'', amt:'', st:''});
   out.time = out.time.replace(/[^.\-0-9a-z]/g, '').slice(0, SLOTS);
   return out;
 }
@@ -712,6 +779,32 @@ function subjByCh(ch){
   return null;
 }
 function subjColor(id){ var s = subjById(id); return s ? s.color : '#E7DCCB'; }
+function memOf(subId){
+  if (!subId || !state.mem) return [];
+  var a = state.mem[subId];
+  return Array.isArray(a) ? a : [];
+}
+function seedMem(name){
+  var s = MEM_SEED[name];
+  return s ? s.slice(0) : [];
+}
+function remember(subId, text){
+  text = String(text == null ? '' : text).replace(/^\s+|\s+$/g, '').slice(0, 30);
+  if (!subId || !text) return;
+  if (!state.mem) state.mem = {};
+  var list = memOf(subId).slice(0);
+  var k = list.indexOf(text);
+  if (k >= 0) list.splice(k, 1);
+  list.unshift(text);
+  if (list.length > 30) list.length = 30;
+  state.mem[subId] = list;
+}
+function forget(subId, text){
+  var list = memOf(subId).slice(0);
+  var k = list.indexOf(text);
+  if (k >= 0) list.splice(k, 1);
+  state.mem[subId] = list;
+}
 function cellSub(d, i){
   if (!d || !d.time) return '';
   var ch = d.time.charAt(i) || '.';
@@ -855,6 +948,7 @@ function taskRowHtml(t, i){
   return '<div class="task' + (t.st === 'done' ? ' isDone' : '') + '" data-i="' + i + '">'
     + badge
     + '<input class="taskIn" data-act="taskText" data-i="' + i + '" value="' + esc(t.text) + '" placeholder="할 일 기록" autocomplete="off">'
+    + '<input class="taskAmt" data-act="taskAmt" data-i="' + i + '" value="' + esc(t.amt || '') + '" placeholder="분량" maxlength="12" autocomplete="off">'
     + '<button class="stBtn st-' + (t.st || 'none') + '" data-act="status" data-i="' + i + '" aria-label="상태 바꾸기">' + st.sym + '</button>'
     + '</div>';
 }
@@ -911,27 +1005,25 @@ function ratioHtml(d, withText){
   }
   return h + '</div>';
 }
-function praiseHtml(d){
-  var praise = d ? d.praise : '';
+function stampHtml(d){
   var stamp = d ? d.stamp : '';
   var sd = (d && d.stampDate) ? d.stampDate : CUR;
-  var h = '<section class="card praiseCard">';
-  h += '<div class="praiseHead"><h2 class="cardTitle">💗 부모님 원격 확인 &amp; 응원 한마디</h2></div>';
+  var h = '<section class="card stampCard">';
+  h += '<div class="stampHead"><h2 class="cardTitle">🌸 칭찬 도장</h2>'
+    + '<span class="stampDate">' + esc(sd) + '</span></div>';
+  h += '<div class="stampInner">';
+  h += '<div class="stampBox' + (stamp ? ' on' : '') + '">';
   h += stamp
-    ? '<div class="stamp"><b>' + esc(stamp) + '</b><span>' + esc(sd) + '</span></div>'
-    : '<div class="stamp none"><b>칭찬 도장</b><span>' + esc(CUR) + '</span></div>';
-  h += praise
-    ? '<div class="praiseQuote">“' + esc(praise) + '”</div>'
-    : '<div class="praiseQuote emptyQ">아직 응원 한마디가 없어요. 아래에서 골라 주세요.</div>';
-  h += '<div class="praiseRow">'
-    + '<input class="praiseIn" data-act="praise" value="' + esc(praise) + '" placeholder="응원 한마디를 적어 주세요" autocomplete="off">'
-    + '<button class="btnPri" data-act="savePraise">피드백 저장</button></div>';
-  h += '<div class="quickRow">';
-  for (var i = 0; i < QUICK.length; i++) {
-    h += '<button class="qBtn" data-act="quickPraise" data-q="' + esc(QUICK[i]) + '">' + esc(QUICK[i]) + '</button>';
-  }
-  h += '<button class="qBtn qClear" data-act="clearStamp">도장 지우기</button>';
-  return h + '</div></section>';
+    ? '<div class="stampMark"><b>' + esc(stamp) + '</b><span>' + esc(sd) + '</span></div>'
+    : '<div class="stampMark none"><b>칭찬 도장</b><span>아직 안 찍었어요</span></div>';
+  h += '</div>';
+  h += '<div class="stampBtns">';
+  h += stamp
+    ? '<button class="btn" data-act="stampOff">도장 지우기</button>'
+    : '<button class="btnPri" data-act="stampOn">오늘 도장 찍기</button>';
+  h += '<span class="stampNote">찍은 도장은 주간 보기 카드에도 보여요.</span>';
+  h += '</div></div></section>';
+  return h;
 }
 function dayHtml(){
   var d = getDay(CUR);
@@ -943,8 +1035,9 @@ function dayHtml(){
   h += '<section class="card tasksCard">';
   h += '<div class="cardHead"><h2 class="cardTitle">TASKS <em class="hideSm">(할 일 ' + tasks.length + '칸)</em></h2>'
     + '<button class="btn btnCopy" data-act="copyLater">미룬 일(→) 내일로 복사</button></div>';
-  h += '<p class="note">• 왼쪽 과목 배지 클릭: 과목/학원 변경 / 오른쪽 네모: 상태 변경<br>'
+  h += '<p class="note">• 과목 배지: 과목/학원 변경 · 내용 칸을 누르면 기억된 내용에서 골라요 · 분량: 2장·3쪽·30분처럼 짧게<br>'
     + '<span class="symSeq"><i>빈칸</i> → <i class="c-done">○ 완료</i> → <i class="c-partial">△ 일부</i> → <i class="c-fail">× 못함</i> → <i class="c-later">→ 미룸</i></span></p>';
+  h += '<div class="tasksHead" aria-hidden="true"><span class="thSub">과목</span><span class="thTxt">내용</span><span class="thAmt">분량</span><span class="thChk">체크</span></div>';
   h += '<div class="tasks">';
   for (var i = 0; i < tasks.length; i++) h += taskRowHtml(tasks[i], i);
   h += '</div>';
@@ -959,7 +1052,7 @@ function dayHtml(){
   h += ratioHtml(d, true);
   h += '</section>';
   h += '</div>';
-  h += praiseHtml(d);
+  h += stampHtml(d);
   h += '<div class="bottomLinks"><button class="linkBtn" data-act="goStreak">📊 쌓인 하루들을 한눈에 보기 ›</button></div>';
   return h;
 }
@@ -977,14 +1070,61 @@ function miniBarHtml(d){
   }
   return h;
 }
+var W_DRAFT = {};
+function wDraftOf(ds){
+  if (!W_DRAFT[ds]) W_DRAFT[ds] = {sub:'', amt:'', txt:''};
+  return W_DRAFT[ds];
+}
+function captureWDraft(){
+  var wraps = document.querySelectorAll('.wAddWrap');
+  for (var i = 0; i < wraps.length; i++) {
+    var ds = wraps[i].getAttribute('data-date');
+    if (!ds) continue;
+    var dr = wDraftOf(ds);
+    var ti = wraps[i].querySelector('.wTxtIn');
+    var ai = wraps[i].querySelector('.wAmt');
+    if (ti) dr.txt = ti.value || '';
+    if (ai) dr.amt = ai.value || '';
+  }
+}
+function wAddHtml(ds){
+  var dr = wDraftOf(ds);
+  var s = dr.sub ? subjById(dr.sub) : null;
+  var h = '<div class="wAddWrap" data-date="' + ds + '">';
+  h += '<div class="wAddLine">'
+    + '<button class="wSub' + (s ? ' has' : '') + '" data-act="wSubject" data-date="' + ds + '">'
+    + (s ? '<i class="dotS" style="background:' + s.color + '"></i>' : '')
+    + esc(s ? s.name : '＋ 과목') + '</button>'
+    + '<input class="wAmt" data-act="wAmt" data-date="' + ds + '" value="' + esc(dr.amt) + '" placeholder="분량" maxlength="12" autocomplete="off">'
+    + '</div>';
+  h += '<div class="wAddLine">'
+    + '<input class="wTxtIn" data-act="wTxt" data-date="' + ds + '" value="' + esc(dr.txt) + '" placeholder="내용 (+엔터)" autocomplete="off">'
+    + '<button class="wPlus" data-act="wAddGo" data-date="' + ds + '" aria-label="할 일 추가">＋</button>'
+    + '</div></div>';
+  return h;
+}
+function wSubChipHtml(ds){
+  var dr = wDraftOf(ds), s = dr.sub ? subjById(dr.sub) : null;
+  return (s ? '<i class="dotS" style="background:' + s.color + '"></i>' : '') + esc(s ? s.name : '＋ 과목');
+}
+function openWSubjectMenu(ds, anchor){
+  var h = '<div class="memHead">과목 고르기</div>';
+  for (var k = 0; k < state.subjects.length; k++) {
+    var s = state.subjects[k];
+    h += '<button class="popItem" data-act="wPickSub" data-date="' + ds + '" data-sub="' + s.id + '">'
+      + '<i class="dotS" style="background:' + s.color + '"></i>' + esc(s.name) + '</button>';
+  }
+  h += '<button class="popItem" data-act="wPickSub" data-date="' + ds + '" data-sub=""><i class="dotS none"></i>과목 없음</button>';
+  h += '<div class="popSep"></div><button class="popItem" data-act="editSubjects">⚙️ 과목/학원 편집</button>';
+  showPop(h, anchor, 'memPop');
+}
 function weekColHtml(ds){
   var d = getDay(ds), dt = parseYmd(ds);
   var min = minutesOf(d);
   var h = '<div class="wCol' + (ds === todayStr() ? ' isToday' : '') + '">';
   h += '<button class="wHead" data-act="openDay" data-date="' + ds + '">'
     + '<span class="wTop"><b>' + (dt.getMonth() + 1) + '.' + pad2(dt.getDate()) + ' (' + DOW[dt.getDay()] + ')</b>'
-    + '<span class="wMin">' + fmtShort(min) + '</span></span>'
-    + '<span class="wStamp">' + ((d && d.stamp) ? '🌸' : '') + '</span></button>';
+    + '<span class="wMin">' + fmtShort(min) + '</span></span></button>';
   h += '<div class="miniBar">' + miniBarHtml(d) + '</div>';
   h += '<div class="wGoal">' + ((d && d.goal) ? esc(d.goal) : '<span class="wGoalEmpty">목표 미입력</span>') + '</div>';
   h += '<ul class="wTasks">';
@@ -997,15 +1137,23 @@ function weekColHtml(ds){
   if (!items.length) h += '<li class="wTaskEmpty">아직 할 일이 없어요</li>';
   for (var j = 0; j < items.length; j++) {
     var t = items[j], s = t.sub ? subjById(t.sub) : null;
+    var meta = (s ? '<i class="mDot" style="background:' + s.color + '"></i>' + esc(s.name) : '')
+      + (t.amt ? ((s ? ' · ' : '') + esc(t.amt)) : '');
     h += '<li class="wTask' + (t.st === 'done' ? ' isDone' : '') + '">'
       + '<i class="wDot"' + (s ? ' style="background:' + s.color + '"' : '') + '></i>'
-      + '<span class="wTxt">' + esc(t.text) + '</span>'
+      + '<span class="wBody"><span class="wTxt">' + esc(t.text) + '</span>'
+      + (meta ? '<span class="wMeta">' + meta + '</span>' : '')
+      + '</span>'
       + '<b class="wSt st-' + (t.st || 'none') + '">' + statusInfo(t.st).sym + '</b></li>';
   }
   h += '</ul>';
-  h += '<input class="wAdd" data-act="wAdd" data-date="' + ds + '" placeholder="+ 할 일 추가 후 엔터" autocomplete="off">';
-  h += '<div class="wPraise' + ((d && d.praise) ? '' : ' emptyP') + '">'
-    + ((d && d.praise) ? ('💗 ' + esc(d.praise)) : '💗 응원 한마디') + '</div>';
+  var stamped = !!(d && d.stamp);
+  h += '<div class="wFoot">' + wAddHtml(ds);
+  h += '<button class="wStampBox' + (stamped ? ' on' : '') + '" data-act="openDay" data-date="' + ds + '" title="눌러서 일간 보기에서 칭찬 도장을 찍어요">'
+    + '<span class="wsIcon">' + (stamped ? '🌸' : '') + '</span>'
+    + '<span class="wsTxt">' + (stamped ? '칭찬 도장' : '칭찬 도장 칸') + '</span>'
+    + (stamped ? '<span class="wsDate">' + esc(shortDate(d.stampDate || ds)) + '</span>' : '')
+    + '</button></div>';
   return h + '</div>';
 }
 function weekHtml(){
@@ -1024,7 +1172,7 @@ function weekHtml(){
   h += statCard((thisWeek ? '이번 주' : '이 주') + ' 총 학습 시간', fmtLong(total));
   h += statCard('일평균 학습 시간', fmtLong(Math.round(total / 7)));
   h += statCard('주간 할 일 달성률', (tot ? Math.round(done * 100 / tot) : 0) + '% <small>(' + done + '/' + tot + ')</small>');
-  h += statCard('부모님 칭찬 도장', '🌸 ' + stamps + ' <small>/ 7일</small>');
+  h += statCard('칭찬 도장', '🌸 ' + stamps + ' <small>/ 7일</small>');
   h += '</div>';
   h += '<section class="card"><div class="cardHead"><h2 class="cardTitle">📋 주간 요일별 계획 &amp; 달성 현황 <em>(요일 제목을 누르면 일간 상세로 이동)</em></h2></div>';
   h += '<div class="weekGrid">';
@@ -1237,13 +1385,16 @@ function paintCell(cell){
 }
 
 /* ---------------- 팝오버 ---------------- */
+var POPCTX = null;
 function closePop(){
   var p = document.getElementById('pop');
-  p.classList.remove('on');
+  p.className = 'pop';
   p.innerHTML = '';
+  POPCTX = null;
 }
-function showPop(html, anchor){
+function showPop(html, anchor, cls){
   var p = document.getElementById('pop');
+  p.className = 'pop' + (cls ? ' ' + cls : '');
   p.innerHTML = html;
   p.classList.add('on');
   p.style.left = '0px'; p.style.top = '0px';
@@ -1266,6 +1417,96 @@ function openSubjectMenu(i, anchor){
   h += '<button class="popItem" data-act="pickSub" data-i="' + i + '" data-sub=""><i class="dotS none"></i>과목 없음</button>';
   h += '<div class="popSep"></div><button class="popItem" data-act="editSubjects">⚙️ 과목/학원 편집</button>';
   showPop(h, anchor);
+}
+function openMemMenu(ctx, anchor){
+  var s = ctx && ctx.sub ? subjById(ctx.sub) : null;
+  if (!s) return;
+  ctx.anchor = anchor;
+  POPCTX = ctx;
+  var list = memOf(ctx.sub);
+  var h = '<div class="memHead"><i class="dotS" style="background:' + s.color + '"></i>' + esc(s.name) + ' · 기억된 내용</div>';
+  if (!list.length) h += '<div class="memEmpty">아직 기억된 내용이 없어요. 아래에 새로 적어 보세요.</div>';
+  for (var k = 0; k < list.length; k++) {
+    h += '<div class="memRow"><button class="popItem" data-act="pickMem" data-k="' + k + '">'
+      + '<span class="memTxt">' + esc(list[k]) + '</span></button>'
+      + '<button class="memX" data-act="memDel" data-k="' + k + '" aria-label="기억 목록에서 지우기">×</button></div>';
+  }
+  h += '<div class="popSep"></div>'
+    + '<div class="memAddRow"><input class="memNew" id="memNew" data-act="memNew" placeholder="새 내용 직접 쓰기" autocomplete="off">'
+    + '<button class="memAddBtn" data-act="memAdd">추가</button></div>';
+  showPop(h, anchor, 'memPop');
+}
+function applyMemPick(val){
+  if (!POPCTX) return;
+  var ctx = POPCTX;
+  if (ctx.mode === 'week') {
+    var dr = wDraftOf(ctx.ds);
+    var wrap = document.querySelector('.wAddWrap[data-date="' + ctx.ds + '"]');
+    var amt = wrap ? (wrap.querySelector('.wAmt').value || '') : dr.amt;
+    captureWDraft();
+    dr.txt = ''; dr.amt = '';
+    wAddTask(ctx.ds, val, ctx.sub, amt);
+    remember(ctx.sub, val);
+    closePop();
+    render();
+    var ws = subjById(ctx.sub);
+    toast('할 일에 넣었어요', (ws ? ws.name + ' · ' : '') + val + (amt ? ' · ' + amt : ''));
+    return;
+  }
+  var d = ensureDay(CUR);
+  var t = d.tasks[ctx.i];
+  if (!t) { closePop(); return; }
+  t.text = val;
+  if (ctx.sub) t.sub = ctx.sub;
+  remember(ctx.sub, val);
+  saveSoon();
+  var row = document.querySelector('.task[data-i="' + ctx.i + '"]');
+  if (row) {
+    var inp = row.querySelector('.taskIn');
+    if (inp) inp.value = val;
+  }
+  closePop();
+}
+function addMemFromPop(){
+  if (!POPCTX) return;
+  var inp = document.getElementById('memNew');
+  var val = inp ? String(inp.value || '').replace(/^\s+|\s+$/g, '') : '';
+  if (!val) { if (inp) inp.focus(); return; }
+  remember(POPCTX.sub, val);
+  applyMemPick(val);
+}
+function wAddTask(ds, text, sub, amt){
+  text = String(text == null ? '' : text).replace(/^\s+|\s+$/g, '');
+  if (!text) return false;
+  var d = ensureDay(ds), slot = null;
+  for (var i = 0; i < d.tasks.length; i++) {
+    if (!d.tasks[i].text.replace(/\s/g, '')) { slot = d.tasks[i]; break; }
+  }
+  if (!slot) { slot = {sub:'', text:'', amt:'', st:''}; d.tasks.push(slot); }
+  slot.text = text;
+  slot.sub = sub || '';
+  slot.amt = String(amt == null ? '' : amt).slice(0, 12);
+  slot.st = '';
+  if (sub) remember(sub, text);
+  saveSoon();
+  return true;
+}
+function wAddFromDraft(ds){
+  var dr = wDraftOf(ds);
+  var wrap = document.querySelector('.wAddWrap[data-date="' + ds + '"]');
+  var txt = wrap ? (wrap.querySelector('.wTxtIn').value || '') : dr.txt;
+  var amt = wrap ? (wrap.querySelector('.wAmt').value || '') : dr.amt;
+  if (!String(txt).replace(/\s/g, '')) {
+    toast('내용을 먼저 적어 주세요', '과목·분량은 골라 두면 함께 저장돼요');
+    if (wrap) { var ti = wrap.querySelector('.wTxtIn'); if (ti) ti.focus(); }
+    return;
+  }
+  captureWDraft();
+  dr.txt = ''; dr.amt = '';
+  wAddTask(ds, txt, dr.sub, amt);
+  render();
+  var s = dr.sub ? subjById(dr.sub) : null;
+  toast('할 일에 넣었어요', (s ? s.name + ' · ' : '') + String(txt).replace(/^\s+|\s+$/g, '') + (amt ? ' · ' + amt : ''));
 }
 
 /* ---------------- 모달 ---------------- */
@@ -1372,6 +1613,10 @@ function saveSubjectEdits(){
     next.push({id:'s' + new Date().getTime(), name:'기타학습', color:PALETTE[11], ch:''});
   }
   state.subjects = assignChars(next);
+  if (!state.mem) state.mem = {};
+  for (i = 0; i < state.subjects.length; i++) {
+    if (!state.mem.hasOwnProperty(state.subjects[i].id)) state.mem[state.subjects[i].id] = seedMem(state.subjects[i].name);
+  }
   var k, j;
   for (k in delChars) {
     if (!delChars.hasOwnProperty(k)) continue;
@@ -1632,6 +1877,20 @@ document.addEventListener('click', function(e){
     case 'openDay': openDay(el.getAttribute('data-date')); break;
     case 'goStreak': setView('streak'); break;
 
+    case 'taskText':
+      i = parseInt(el.getAttribute('data-i'), 10);
+      d = ensureDay(CUR);
+      if (d.tasks[i] && d.tasks[i].sub) openMemMenu({mode:'day', i:i, sub:d.tasks[i].sub}, el);
+      break;
+
+    case 'wTxt':
+      var wdsT = el.getAttribute('data-date');
+      if (wdsT) {
+        var drT = wDraftOf(wdsT);
+        if (drT.sub && !String(el.value || '').replace(/\s/g, '')) openMemMenu({mode:'week', ds:wdsT, sub:drT.sub}, el);
+      }
+      break;
+
     case 'status':
       i = parseInt(el.getAttribute('data-i'), 10);
       d = ensureDay(CUR);
@@ -1649,9 +1908,62 @@ document.addEventListener('click', function(e){
     case 'pickSub':
       i = parseInt(el.getAttribute('data-i'), 10);
       d = ensureDay(CUR);
-      if (d.tasks[i]) { d.tasks[i].sub = el.getAttribute('data-sub') || ''; saveSoon(); render(); }
+      var pickSub = el.getAttribute('data-sub') || '';
+      if (d.tasks[i]) {
+        d.tasks[i].sub = pickSub;
+        saveSoon();
+        render();
+      }
       closePop();
+      if (pickSub && d.tasks[i] && !String(d.tasks[i].text || '').replace(/\s/g, '')) {
+        var newIn = document.querySelector('.task[data-i="' + i + '"] .taskIn');
+        if (newIn) openMemMenu({mode:'day', i:i, sub:pickSub}, newIn);
+      }
       break;
+
+    case 'pickMem':
+      var mk = parseInt(el.getAttribute('data-k'), 10);
+      if (POPCTX) {
+        var mlist = memOf(POPCTX.sub);
+        if (mk >= 0 && mk < mlist.length) applyMemPick(mlist[mk]);
+      }
+      break;
+
+    case 'memDel':
+      var dk = parseInt(el.getAttribute('data-k'), 10);
+      if (POPCTX) {
+        var dctx = POPCTX, dlist = memOf(dctx.sub);
+        if (dk >= 0 && dk < dlist.length) forget(dctx.sub, dlist[dk]);
+        saveSoon();
+        openMemMenu(dctx, dctx.anchor);
+      }
+      break;
+
+    case 'memAdd': addMemFromPop(); break;
+
+    case 'wSubject':
+      closePop();
+      openWSubjectMenu(el.getAttribute('data-date'), el);
+      break;
+
+    case 'wPickSub':
+      var wds = el.getAttribute('data-date');
+      var wdr = wDraftOf(wds);
+      wdr.sub = el.getAttribute('data-sub') || '';
+      captureWDraft();
+      closePop();
+      var chip = document.querySelector('.wAddWrap[data-date="' + wds + '"] .wSub');
+      if (chip) {
+        chip.className = 'wSub' + (wdr.sub ? ' has' : '');
+        chip.innerHTML = wSubChipHtml(wds);
+      }
+      if (wdr.sub) {
+        var chip2 = document.querySelector('.wAddWrap[data-date="' + wds + '"] .wSub');
+        if (chip2) openMemMenu({mode:'week', ds:wds, sub:wdr.sub}, chip2);
+      }
+      break;
+
+    case 'wAddGo': wAddFromDraft(el.getAttribute('data-date')); break;
 
     case 'editSubjects': closePop(); openSubjectEditor(); break;
     case 'brush':
@@ -1676,7 +1988,7 @@ document.addEventListener('click', function(e){
 
     case 'addTasks':
       d = ensureDay(CUR);
-      for (var k = 0; k < 3; k++) d.tasks.push({sub:'', text:'', st:''});
+      for (var k = 0; k < 3; k++) d.tasks.push({sub:'', text:'', amt:'', st:''});
       saveNow(); render();
       break;
 
@@ -1684,26 +1996,19 @@ document.addEventListener('click', function(e){
       copyLater();
       break;
 
-    case 'quickPraise':
+    case 'stampOn':
       d = ensureDay(CUR);
-      d.praise = el.getAttribute('data-q') || '';
-      d.stamp = d.praise;
+      d.stamp = '참 잘했어요 🌸';
       d.stampDate = CUR;
       saveNow(); render();
-      toast('칭찬 도장을 찍었어요', d.praise);
+      toast('칭찬 도장을 찍었어요', '주간 보기 카드에도 표시돼요');
       break;
 
-    case 'clearStamp':
+    case 'stampOff':
       d = ensureDay(CUR);
       d.stamp = ''; d.stampDate = '';
       saveNow(); render();
       toast('도장을 지웠어요');
-      break;
-
-    case 'savePraise':
-      d = ensureDay(CUR);
-      saveNow();
-      toast('응원 한마디를 저장했어요');
       break;
 
     case 'share': openShare(); break;
@@ -1776,6 +2081,20 @@ document.addEventListener('input', function(e){
     i = parseInt(el.getAttribute('data-i'), 10);
     var d = ensureDay(CUR);
     if (d.tasks[i]) { d.tasks[i].text = el.value; saveSoon(); }
+    var popT = document.getElementById('pop');
+    if (popT && popT.classList.contains('on')) closePop();
+  } else if (act === 'taskAmt') {
+    i = parseInt(el.getAttribute('data-i'), 10);
+    var da = ensureDay(CUR);
+    if (da.tasks[i]) { da.tasks[i].amt = String(el.value || '').slice(0, 12); saveSoon(); }
+  } else if (act === 'wTxt') {
+    var wdsi = el.getAttribute('data-date');
+    if (wdsi) wDraftOf(wdsi).txt = el.value || '';
+    var popW = document.getElementById('pop');
+    if (popW && popW.classList.contains('on')) closePop();
+  } else if (act === 'wAmt') {
+    var wdsa = el.getAttribute('data-date');
+    if (wdsa) wDraftOf(wdsa).amt = String(el.value || '').slice(0, 12);
   } else if (act === 'goal') {
     ensureDay(CUR).goal = el.value;
     saveSoon();
@@ -1793,28 +2112,38 @@ document.addEventListener('keydown', function(e){
   var act = el.getAttribute ? el.getAttribute('data-act') : null;
   if (!act) return;
   var enter = (e.key === 'Enter' || e.keyCode === 13);
-  if (act === 'wAdd' && enter) {
+  if (act === 'wTxt' && enter) {
     e.preventDefault();
-    var ds = el.getAttribute('data-date');
-    var txt = String(el.value || '').replace(/^\s+|\s+$/g, '');
-    if (!txt || !ds) return;
-    var d = ensureDay(ds), slot = null;
-    for (var i = 0; i < d.tasks.length; i++) {
-      if (!d.tasks[i].text.replace(/\s/g,'')) { slot = d.tasks[i]; break; }
-    }
-    if (!slot) { slot = {sub:'', text:'', st:''}; d.tasks.push(slot); }
-    slot.text = txt;
-    saveSoon();
-    render();
+    wAddFromDraft(el.getAttribute('data-date'));
+  }
+  if (act === 'memNew' && enter) {
+    e.preventDefault();
+    addMemFromPop();
   }
   if (act === 'taskText' && enter) {
     e.preventDefault();
+    var ti2 = parseInt(el.getAttribute('data-i'), 10);
+    var dt2 = ensureDay(CUR);
+    if (dt2.tasks[ti2] && dt2.tasks[ti2].sub && String(el.value || '').replace(/\s/g, '')) {
+      remember(dt2.tasks[ti2].sub, el.value);
+      saveSoon();
+    }
     el.blur();
   }
 });
 
 document.addEventListener('change', function(e){
   var el = e.target;
+  var chAct = el.getAttribute ? el.getAttribute('data-act') : null;
+  if (chAct === 'taskText') {
+    var ci = parseInt(el.getAttribute('data-i'), 10);
+    var cd = ensureDay(CUR);
+    var ctxt = String(el.value || '').replace(/^\s+|\s+$/g, '');
+    if (cd.tasks[ci] && cd.tasks[ci].sub && ctxt) {
+      remember(cd.tasks[ci].sub, ctxt);
+      saveSoon();
+    }
+  }
   if (el.id === 'dateInput') {
     if (el.value && /^\d{4}-\d{2}-\d{2}$/.test(el.value)) {
       CUR = el.value;
@@ -1843,7 +2172,12 @@ document.addEventListener('change', function(e){
   }
 });
 
-document.addEventListener('scroll', function(){ closePop(); }, true);
+document.addEventListener('scroll', function(e){
+  var st = e.target;
+  if (st && st.nodeType === 1 && st.closest && (st.closest('#pop') || st.closest('#modal'))) return;
+  if (st && st.nodeType === 1 && (st.tagName === 'INPUT' || st.tagName === 'TEXTAREA' || st.tagName === 'SELECT')) return;
+  closePop();
+}, true);
 window.addEventListener('resize', function(){ closePop(); });
 
 /* ---------------- 시작 ---------------- */
@@ -1872,9 +2206,10 @@ function copyLater(){
     for (var k = 0; k < nd.tasks.length; k++) {
       if (!nd.tasks[k].text.replace(/\s/g,'')) { slot = nd.tasks[k]; break; }
     }
-    if (!slot) { slot = {sub:'', text:'', st:''}; nd.tasks.push(slot); }
+    if (!slot) { slot = {sub:'', text:'', amt:'', st:''}; nd.tasks.push(slot); }
     slot.text = t.text;
     slot.sub = t.sub || '';
+    slot.amt = t.amt || '';
     slot.st = '';
     added++;
   }
