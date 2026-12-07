@@ -1173,7 +1173,7 @@ function loadTimerStore(){
     var l = o.last;
     T.last = {
       ds: String(l.ds || ''), sub: String(l.sub || ''), text: String(l.text || ''),
-      from: String(l.from || ''), to: String(l.to || ''), min: Number(l.min) || 0
+      from: String(l.from || ''), to: String(l.to || ''), min: Number(l.min) || 0, sec: Number(l.sec) || 0
     };
   }
 }
@@ -1186,6 +1186,10 @@ function ampmClock(d){
   return ap + ' ' + pad2(h12) + ':' + pad2(d.getMinutes());
 }
 function clockOf(ts){ return ampmClock(new Date(ts)); }
+function clockSecOf(ts){
+  var d = new Date(ts);
+  return ampmClock(d) + ':' + pad2(d.getSeconds());
+}
 function fmtElapsed(ms){
   if (!(ms > 0)) ms = 0;
   var s = Math.floor(ms / 1000);
@@ -1252,7 +1256,8 @@ function timerHtml(){
   h += '<p class="tmNote"><b>종료</b>를 누르면 오늘 일간 보기 <b>10-MIN TIMETABLE</b>에 고른 할 일의 과목 색으로 자동으로 칠해져요.</p>';
   if (!run && T.last) {
     var ls = T.last.sub ? subjById(T.last.sub) : null;
-    h += '<div class="tmLast"><b>방금 기록</b> · ' + esc(T.last.from) + '~' + esc(T.last.to) + ' (' + T.last.min + '분)'
+    h += '<div class="tmLast"><b>방금 기록</b> · ' + esc(T.last.from) + '~' + esc(T.last.to) + ' ('
+      + (T.last.sec && T.last.sec < 60 ? '1분 미만' : T.last.min + '분') + ')'
       + (ls ? ' · ' + esc(ls.name) : '') + ' · ' + esc(T.last.text)
       + '<button class="btn" data-act="openDay" data-date="' + esc(T.last.ds) + '">일간 보기에서 보기</button></div>';
   }
@@ -1319,16 +1324,17 @@ function timerStop(){
   var n = 0;
   for (var s2 = startSlot; s2 <= endSlot && n < SLOTS; s2++, n++) setCell(d, s2 % SLOTS, run.sub);
   var min = Math.max(1, Math.round((endTs - startTs) / 60000));
+  var sec = Math.round((endTs - startTs) / 1000);
   T.last = {
     ds: run.ds || todayStr(), sub: run.sub, text: run.text,
-    from: clockOf(startTs), to: clockOf(endTs), min: min
+    from: clockSecOf(startTs), to: clockSecOf(endTs), min: min, sec: sec
   };
   T.run = null;
   saveTimerStore();
   saveNow();
   render();
   var sj = subjById(run.sub);
-  toast(fmtLong(min) + ' 기록했어요', (sj ? sj.name + ' · ' : '') + '일간 보기 타임테이블 ' + n + '칸을 칠했어요');
+  toast((sec < 60 ? '1분 미만' : fmtLong(min)) + ' 기록했어요', (sj ? sj.name + ' · ' : '') + '일간 보기 타임테이블 ' + n + '칸을 칠했어요');
 }
 function tickClock(){
   var now = new Date();
