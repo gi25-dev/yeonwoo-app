@@ -196,7 +196,7 @@ img{border:0}
 .bkTitle{font-size:11.5px;font-weight:800;color:#4A3627;margin-top:6px;line-height:1.32;
   overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .bkAuth{display:block;font-size:10px;color:#9C8468;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bkHearts{display:block;font-size:9.5px;color:#C97B72;letter-spacing:.5px;margin-top:2px}
+.bkHearts{display:block;font-size:9.5px;color:#C8963A;letter-spacing:.5px;margin-top:2px}
 .bk:hover .bkCov{box-shadow:0 7px 15px rgba(84,60,36,.28)}
 .bk:active .bkCov{-webkit-transform:translateY(1px);transform:translateY(1px)}
 
@@ -366,15 +366,44 @@ img{border:0}
 .chip.red{background:#FBEAE7;border-color:#EED4CE;color:#A75A4E}
 .heartRow{display:flex;align-items:center;margin:6px 0 0}
 .heartRow .htLb{font-size:10px;font-weight:800;letter-spacing:.06em;color:#A3896A;margin-right:8px;white-space:nowrap}
-.ht{font-size:22px;line-height:1;color:#E0C7B6;padding:0 1px 0 0;margin-right:1px}
-.ht.on{color:#D26A62}
+.ht{font-size:22px;line-height:1;color:#E0D3BC;padding:0 1px 0 0;margin-right:1px}
+.ht.on{color:#D9A32E}
 .ht:active{-webkit-transform:scale(1.14);transform:scale(1.14)}
+
+/* 읽은 횟수 = 하트 */
+.rdHearts{display:inline-flex;align-items:center;vertical-align:middle;line-height:1}
+.rdHearts .rh{font-size:12px;line-height:1;color:#D26A62;margin-right:1px}
+.rdHearts .rh.off{color:#DCC9B6}
+.rdHearts .rhMore{font-size:10px;font-weight:800;color:#B0503F;margin-left:1px}
+.bkLeftMeta .rdHearts .rh{font-size:11px}
+.chip .rdHearts{margin:0 1px 0 3px}
+.readSum .rdHearts .rh{font-size:14px}
+.cntRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:2px;min-height:36px;border:1px solid #E0D2B9;border-radius:8px;background:#FFFEFB;padding:2px 4px 2px 9px}
+.cntHearts{display:flex;align-items:center;flex:1 1 auto;min-width:0;flex-wrap:wrap;padding:3px 2px 3px 0}
+.cntHearts .cntH{font-size:17px;line-height:1.1;color:#D26A62;margin:0 2px 0 0;-webkit-animation:popH .18s ease-out;animation:popH .18s ease-out}
+.cntHearts .cntHMore{font-size:10.5px;font-weight:800;color:#B0503F;margin:0 0 0 1px}
+@-webkit-keyframes popH{0%{-webkit-transform:scale(.4)}70%{-webkit-transform:scale(1.18)}100%{-webkit-transform:scale(1)}}
+@keyframes popH{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.cntStep{display:flex;align-items:center;flex:none;margin-left:6px}
+.cntBtn{width:30px;height:28px;border-radius:7px;border:1px solid #C9A063;background:#FFF6E4;font-size:15px;font-weight:800;color:#7A5326;line-height:1}
+.cntBtn:active{background:#F3E4C6}
+.cntBtn[disabled]{opacity:.35;border-color:#E0D2B9;background:#FFFDF7;color:#B7A489}
+.cntNum{font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:700;color:#8A4B1F;min-width:36px;text-align:center;letter-spacing:.01em}
 .fld{margin:10px 0 0}
 .fldLb{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:#A3896A;margin-bottom:4px}
 .inp{
   width:100%;height:36px;padding:0 10px;border:1px solid #E0D2B9;border-radius:8px;background:#FFFEFB;
   font-size:13px;color:#43342A;
+  box-sizing:border-box;min-width:0;max-width:100%;
 }
+/* iOS Safari: date 입력칸이 모달 밖으로 삐져나오지 않게 */
+input[type="date"].inp{
+  -webkit-appearance:none;appearance:none;
+  display:block;width:100%;min-width:0;max-width:100%;height:36px;
+  padding:0 9px;font-size:13px;text-align:left;
+}
+input[type="date"].inp::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type="date"].inp::-webkit-calendar-picker-indicator{margin:0}
 .inp:focus{outline:none;border-color:#C79E62;box-shadow:0 0 0 3px rgba(199,158,98,.15)}
 .txa{
   width:100%;min-height:74px;padding:8px 10px;border:1px solid #E0D2B9;border-radius:8px;background:#FFFEFB;
@@ -388,6 +417,7 @@ img{border:0}
 .rdChip .rdX{margin-left:4px;width:18px;height:18px;border-radius:50%;background:#E3EAD9;color:#6C8557;font-size:10px;line-height:18px;text-align:center;font-weight:800}
 .readAdd{display:flex;flex-wrap:wrap;align-items:center;margin-top:2px}
 .readAdd .inp{width:150px;height:32px;font-size:12px}
+.readAdd input[type="date"].inp{width:150px;height:32px;font-size:12px}
 .readAdd>*{margin-right:6px}
 .readSum{font-size:11.5px;color:#7A6247;font-weight:700;margin-top:4px}
 .readSum b{color:#8A4B1F;font-family:Georgia,serif;font-size:15px;margin:0 2px}
@@ -415,9 +445,9 @@ img{border:0}
 .sresFoot{padding:7px 8px;border-top:1px solid #F0E6D4;background:#FFFDF7;text-align:center}
 .srchMore{display:inline-block;font-size:11px;font-weight:800;color:#3D7A4E;text-decoration:none;border:1px solid #CBDCC6;background:#F3F9F0;border-radius:7px;padding:5px 10px}
 .formGrid{display:flex;flex-wrap:wrap;margin:0 -6px}
-.fg2{flex:0 0 50%;max-width:50%;padding:0 6px}
-.fg3{flex:0 0 33.33%;max-width:33.33%;padding:0 6px}
-.fg1{flex:0 0 100%;max-width:100%;padding:0 6px}
+.fg2{flex:0 0 50%;max-width:50%;min-width:0;padding:0 6px}
+.fg3{flex:0 0 33.33%;max-width:33.33%;min-width:0;padding:0 6px}
+.fg1{flex:0 0 100%;max-width:100%;min-width:0;padding:0 6px}
 .covPick{display:flex;flex-wrap:wrap;align-items:flex-start;margin:0 -6px}
 .covPrev{flex:0 0 74px;width:74px;padding:0 6px}
 .covPrevIn{position:relative;width:100%;height:0;padding-bottom:142%;border-radius:3px;overflow:hidden;background:#EFE4D0;border:1px solid #E0D2B9}
@@ -425,7 +455,9 @@ img{border:0}
 .covPrevIn .noCov{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:#A28A6B;text-align:center;line-height:1.3;padding:2px}
 .covTools{flex:1 1 auto;min-width:0;padding:0 6px}
 .covTools .btn{margin:0 5px 5px 0}
-.fileBtn{position:relative;overflow:hidden;display:inline-block}
+.covBtns{display:flex;flex-wrap:wrap;align-items:stretch;margin:0}
+.covBtns>*{margin:0 6px 5px 0}
+.fileBtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;-webkit-box-align:center;-webkit-box-pack:center;vertical-align:middle;height:29px;line-height:1;padding-top:0;padding-bottom:0}
 .fileBtn input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;font-size:40px;cursor:pointer}
 .selRow{display:flex;flex-wrap:wrap}
 .selRow .sel{height:34px;border:1px solid #E0D2B9;border-radius:8px;background:#FFFEFB;font-size:12px;padding:0 6px;max-width:100%}
@@ -986,13 +1018,13 @@ img{border:0}
   }
 
   function bookHTML(b) {
-    var r = b.rating || 0, hearts = '';
-    for (var i = 0; i < r; i++) hearts += '♥';
+    var r = b.rating || 0, stars = '';
+    for (var i = 0; i < r; i++) stars += '★';
     return '<button class="bk" data-bid="' + b.id + '">'
       + '<span class="bkCovWrap"><span class="bkCov">' + imgTag(coverOf(b), b.title, b.id, b.title, b.author) + '</span></span>'
       + '<span class="bkTitle">' + esc(b.title) + '</span>'
       + '<span class="bkAuth">' + esc(b.author || '저자 미상') + '</span>'
-      + (hearts ? '<span class="bkHearts">' + hearts + '</span>' : '')
+      + (stars ? '<span class="bkHearts">' + stars + '</span>' : '')
       + '</button>';
   }
 
@@ -1193,13 +1225,36 @@ img{border:0}
     curBook = null;
     curAdd = null;
   }
-  function heartsHTML(val, act) {
+  function starsHTML(val, act) {
     var out = '';
     for (var i = 1; i <= 5; i++) {
-      out += '<button class="ht' + (i <= val ? ' on' : '') + '" data-act="' + act + '" data-n="' + i + '" aria-label="별점 ' + i + '">'
-        + (i <= val ? '♥' : '♡') + '</button>';
+      out += '<button class="ht' + (i <= val ? ' on' : '') + '" data-act="' + act + '" data-n="' + i + '" aria-label="별점 ' + i + '점">'
+        + (i <= val ? '★' : '☆') + '</button>';
     }
     return out;
+  }
+  /* 읽은 횟수 = 하트 개수 (많을 때는 최대 show개 + 나머지 숫자) */
+  function readHeartsHTML(count, show) {
+    var n = Math.max(0, parseInt(count, 10) || 0);
+    var lim = show || 5, i, out = '';
+    var shown = Math.min(n, lim);
+    if (!shown) return '<span class="rdHearts"><span class="rh off">♡</span></span>';
+    for (i = 0; i < shown; i++) out += '<span class="rh">♥</span>';
+    if (n > lim) out += '<span class="rhMore">+' + (n - lim) + '</span>';
+    return '<span class="rdHearts">' + out + '</span>';
+  }
+  /* 읽은 횟수 입력 — 하트를 하나씩 더하고 빼는 카운터 */
+  function countHTML(n) {
+    var lim = 12, shown = Math.min(n, lim), i, out = '';
+    for (i = 0; i < shown; i++) out += '<span class="cntH">♥</span>';
+    if (n > lim) out += '<span class="cntHMore">+' + (n - lim) + '</span>';
+    return '<div class="cntRow">'
+      + '<div class="cntHearts">' + out + '</div>'
+      + '<div class="cntStep">'
+      + '<button class="cntBtn" data-act="cntMinus" aria-label="읽은 횟수 하나 줄이기"' + (n <= 1 ? ' disabled' : '') + '>−</button>'
+      + '<span class="cntNum">' + n + '회</span>'
+      + '<button class="cntBtn" data-act="cntPlus" aria-label="읽은 횟수 하나 늘리기"' + (n >= 99 ? ' disabled' : '') + '>+</button>'
+      + '</div></div>';
   }
 
   /* ---------------- 책 상세 (펼치기) ---------------- */
@@ -1221,24 +1276,24 @@ img{border:0}
     var html = '<div class="ov bookOv"><div class="bookSheet"><div class="bookScene">';
     html += '<div class="bkLeft"><div class="bkLeftCov">' + imgTag(coverOf(b), b.title, b.id, b.title, b.author) + '</div>'
       + '<div class="bkLeftMeta">' + cat.em + ' ' + cat.name + '<br>등록 ' + fmtKo(ymd(new Date(b.addedAt || nowMs())))
-      + '<br><b>' + total + '회</b> 읽었어요</div></div>';
+      + '<br>' + readHeartsHTML(total, 5) + ' <b>' + total + '회</b> 읽었어요</div></div>';
     html += '<div class="bkRight">';
     html += '<div style="display:flex;align-items:flex-start">'
       + '<div style="flex:1 1 auto;min-width:0"><div class="bkTitleBig">' + esc(b.title) + '</div>'
       + '<div class="bkAuthorBig">' + esc(b.author || '저자 미상') + '</div></div>'
       + '<button class="sheetX" data-act="closeModal">✕</button></div>';
     html += '<div class="bkChips"><span class="chip">' + cat.em + ' ' + cat.name + '</span>'
-      + '<span class="chip gold">읽은 횟수 ' + total + '회</span>'
+      + '<span class="chip gold">읽은 횟수 ' + readHeartsHTML(total, 5) + ' <b style="margin-left:2px">' + total + '회</b></span>'
       + (dates.length ? '<span class="chip">최근 ' + fmtShort(dates[0].d) + '</span>' : '')
       + (b.sample ? '<span class="chip">샘플</span>' : '') + '</div>';
-    html += '<div class="heartRow"><span class="htLb">책 별점</span>' + heartsHTML(b.rating || 0, 'rate') + '</div>';
+    html += '<div class="heartRow"><span class="htLb">책 별점</span>' + starsHTML(b.rating || 0, 'rate') + '</div>';
     html += '<div class="fld"><span class="fldLb">간단한 감상평</span>'
       + '<textarea class="txa" id="rvBox" placeholder="이 책을 읽고 어떤 생각이 들었나요?">' + esc(b.review || '') + '</textarea></div>';
     html += '<div class="fld readBox"><span class="fldLb">읽은 날짜</span><div class="readList">' + chips + '</div>'
       + '<div class="readAdd"><input type="date" class="inp" id="rdDate" value="' + todayStr() + '">'
       + '<button class="btn btnSm" data-act="addDate">날짜 추가</button>'
       + '<button class="stepBtn" data-act="readToday">오늘 한 번 더 읽었어요 +1</button></div>'
-      + '<div class="readSum">모두 <b>' + total + '</b>회 읽은 책이에요</div></div>';
+      + '<div class="readSum">모두 ' + readHeartsHTML(total, 5) + ' <b>' + total + '</b>회 읽은 책이에요</div></div>';
     html += '<div class="mActs"><button class="btn btnSm btnDanger" data-act="delBook">삭제</button>'
       + '<button class="btn btnSm" data-act="editBook">정보 수정</button>'
       + '<button class="btn btnSm" data-act="closeModal">닫기</button>'
@@ -1299,6 +1354,7 @@ img{border:0}
       cat: (b ? b.cat : (catId || 'lit')),
       cover: b ? (b.cover || '') : '',
       rating: b ? (b.rating || 0) : 0,
+      count: 1,
       results: [],
       editId: editId || null
     };
@@ -1329,7 +1385,7 @@ img{border:0}
       + '</div></div>'
       + '<div class="covTools">'
       + '<input class="inp" id="aCoverUrl" placeholder="표지 이미지 주소(URL)" style="height:32px;font-size:12px;margin-bottom:5px" value="' + (curAdd.cover && curAdd.cover.indexOf('data:') !== 0 ? esc(curAdd.cover) : '') + '">'
-      + '<div><button class="btn btnSm" data-act="useCoverUrl">URL 적용</button>'
+      + '<div class="covBtns"><button class="btn btnSm" data-act="useCoverUrl">URL 적용</button>'
       + '<span class="fileBtn btn btnSm">사진 올리기<input type="file" accept="image/*" id="aFile"></span>'
       + '<button class="btn btnSm" data-act="clearCover">표지 지우기</button></div>'
       + '<div class="tinyNote">사진은 자동으로 줄여서 저장해요 (가로 420px)</div>'
@@ -1337,14 +1393,13 @@ img{border:0}
 
     if (!b) {
       html += '<div class="formGrid" style="margin-top:9px">'
-        + '<div class="fg3"><div class="fld" style="margin-top:0"><span class="fldLb">읽은 날짜</span>'
+        + '<div class="fg2"><div class="fld" style="margin-top:0"><span class="fldLb">읽은 날짜</span>'
         + '<input class="inp" type="date" id="aDate" value="' + (dateStr || todayStr()) + '"></div></div>'
-        + '<div class="fg3"><div class="fld" style="margin-top:0"><span class="fldLb">읽은 횟수</span>'
-        + '<input class="inp" type="number" id="aCount" value="1" min="1" max="99"></div></div>'
-        + '<div class="fg3"></div></div>';
+        + '<div class="fg2"><div class="fld" style="margin-top:0"><span class="fldLb">읽은 횟수</span>'
+        + '<div class="cntBox" id="cntBox">' + countHTML(curAdd.count) + '</div></div></div></div>';
     }
     html += '<div class="fld"><span class="fldLb">책 별점</span><div class="heartRow" style="margin-top:2px">'
-      + heartsHTML(curAdd.rating, 'rateNew') + '</div></div>';
+      + starsHTML(curAdd.rating, 'rateNew') + '</div></div>';
     html += '<div class="fld"><span class="fldLb">간단한 감상평</span>'
       + '<textarea class="txa" id="aReview" placeholder="재밌었던 부분, 기억에 남는 장면">' + esc(b ? b.review : '') + '</textarea></div>';
     html += '<div class="mActs"><button class="btn" data-act="closeModal">취소</button>'
@@ -1629,8 +1684,9 @@ img{border:0}
       return;
     }
     var d = $('aDate') ? ($('aDate').value || todayStr()) : todayStr();
-    var n = $('aCount') ? (parseInt($('aCount').value, 10) || 1) : 1;
+    var n = curAdd ? (parseInt(curAdd.count, 10) || 1) : 1;
     if (n < 1) n = 1;
+    if (n > 99) n = 99;
     var nb = {
       id: uid(), title: t, author: author, cat: cat, cover: cover,
       rating: rating, review: review, reads: [{ d: d, n: n }], addedAt: nowMs()
@@ -1957,7 +2013,18 @@ img{border:0}
       var nv2 = parseInt(actEl.getAttribute('data-n'), 10) || 0;
       curAdd.rating = (curAdd.rating === nv2) ? 0 : nv2;
       var row = actEl.parentNode;
-      if (row) row.innerHTML = heartsHTML(curAdd.rating, 'rateNew');
+      if (row) row.innerHTML = starsHTML(curAdd.rating, 'rateNew');
+      return;
+    }
+    if (act === 'cntPlus' || act === 'cntMinus') {
+      if (!curAdd) return;
+      var cc = parseInt(curAdd.count, 10) || 1;
+      cc += (act === 'cntPlus' ? 1 : -1);
+      if (cc < 1) cc = 1;
+      if (cc > 99) cc = 99;
+      curAdd.count = cc;
+      var cntBox = $('cntBox');
+      if (cntBox) cntBox.innerHTML = countHTML(cc);
       return;
     }
     if (act === 'readToday') {
