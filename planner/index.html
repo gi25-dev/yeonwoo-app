@@ -134,14 +134,14 @@ em{font-style:normal}
 .symSeq i{font-style:normal;font-weight:700}
 .c-done{color:#3F8A5C}.c-partial{color:#C08A2C}.c-fail{color:#C0564E}.c-later{color:#4C7CA8}
 .tasks{margin:0}
-.tasksHead{display:grid;grid-template-columns:64px minmax(0,1fr) 54px 23px;grid-gap:6px;align-items:center;padding:0 0 3px;margin-bottom:3px;border-bottom:1px solid #EEE4D5}
+.tasksHead{display:grid;grid-template-columns:76px minmax(0,1fr) 54px 23px;grid-gap:6px;align-items:center;padding:0 0 3px;margin-bottom:3px;border-bottom:1px solid #EEE4D5}
 .tasksHead span{font-size:9px;font-weight:800;letter-spacing:.05em;color:#A5947E;line-height:1.2}
 .tasksHead .thAmt,.tasksHead .thChk{text-align:center}
-.task{display:grid;grid-template-columns:64px minmax(0,1fr) 54px 23px;grid-gap:6px;align-items:center;height:27px;margin-bottom:3px}
+.task{display:grid;grid-template-columns:76px minmax(0,1fr) 54px 23px;grid-gap:6px;align-items:center;height:27px;margin-bottom:3px}
 .badge{
   width:100%;height:22px;margin:0;border-radius:6px;
   border:1px solid rgba(80,60,40,.10);
-  font-size:10.5px;font-weight:800;color:#5A4632;
+  font-size:10px;font-weight:800;color:#5A4632;
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 3px;
 }
@@ -711,6 +711,29 @@ function normalize(s){
     days[k] = normalizeDay(d);
   }
   s.days = days;
+  if (!hadMem) hadMem = {};
+  var order = {}, dk = [], di, ti, dt2, tt2, hl;
+  for (var key0 in s.days) { if (s.days.hasOwnProperty(key0)) dk.push(key0); }
+  dk.sort();
+  for (di = dk.length - 1; di >= 0; di--) {
+    dt2 = s.days[dk[di]];
+    if (!dt2 || !dt2.tasks) continue;
+    for (ti = 0; ti < dt2.tasks.length; ti++) {
+      tt2 = dt2.tasks[ti];
+      if (!tt2.sub || !tt2.text) continue;
+      if (!order[tt2.sub]) order[tt2.sub] = [];
+      if (order[tt2.sub].indexOf(tt2.text) < 0 && order[tt2.sub].length < 30) order[tt2.sub].push(tt2.text);
+    }
+  }
+  for (mi = 0; mi < s.subjects.length; mi++) {
+    var ms2 = s.subjects[mi];
+    if (hadMem.hasOwnProperty(ms2.id)) continue;
+    hl = mem[ms2.id] || [];
+    var hist = order[ms2.id] || [];
+    if (hist.length) hl = hist.slice(0, 30);
+    mem[ms2.id] = hl;
+  }
+  s.mem = mem;
   s.v = 1;
   return s;
 }
