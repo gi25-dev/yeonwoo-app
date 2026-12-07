@@ -766,6 +766,11 @@ img{border:0}
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
   function coverOf(b) { return b && b.cover ? b.cover : svgCover(b ? b.title : '', b ? b.author : ''); }
+  window.__covLoad = function (img) {
+    if (!img) return;
+    var w = img.naturalWidth || 0;
+    if (w > 0 && w <= 2) window.__covErr(img);
+  };
   window.__covErr = function (img) {
     if (!img || img.getAttribute('data-err')) return;
     img.setAttribute('data-err', '1');
@@ -776,7 +781,7 @@ img{border:0}
   function imgTag(src, alt, bid, t, a) {
     return '<img src="' + esc(src) + '" alt="' + esc(alt || '') + '" loading="lazy" '
       + 'data-bid="' + esc(bid || '') + '" data-t="' + esc(t || '') + '" data-a="' + esc(a || '') + '" '
-      + 'onerror="window.__covErr(this)">';
+      + 'onload="window.__covLoad(this)" onerror="window.__covErr(this)">';
   }
 
   /* ---------------- 책 helpers ---------------- */
@@ -1355,7 +1360,7 @@ img{border:0}
   function setCoverPreview(src) {
     var box = $('covPrev');
     if (!box) return;
-    if (src) box.innerHTML = '<img src="' + esc(src) + '" alt="표지" onerror="window.__covErr(this)">';
+    if (src) box.innerHTML = '<img src="' + esc(src) + '" alt="표지" data-t="' + esc($('aTitle') ? $('aTitle').value : '') + '" data-a="" onload="window.__covLoad(this)" onerror="window.__covErr(this)">';
     else box.innerHTML = '<span class="noCov">표지<br>없음</span>';
   }
   function onFilePick(e) {
@@ -1428,7 +1433,7 @@ img{border:0}
           if (!thumb) {
             var ids = v.industryIdentifiers || [];
             for (var k = 0; k < ids.length; k++) {
-              if (ids[k].identifier) { thumb = 'https://covers.openlibrary.org/b/isbn/' + ids[k].identifier + '-M.jpg?default=false'; break; }
+              if (ids[k].identifier) { thumb = 'https://covers.openlibrary.org/b/isbn/' + ids[k].identifier + '-M.jpg'; break; }
             }
           }
           res.push({
@@ -1459,8 +1464,8 @@ img{border:0}
           }
           if (dup) continue;
           var cov = '';
-          if (doc.cover_i) cov = 'https://covers.openlibrary.org/b/id/' + doc.cover_i + '-M.jpg?default=false';
-          else if (doc.isbn && doc.isbn.length) cov = 'https://covers.openlibrary.org/b/isbn/' + doc.isbn[0] + '-M.jpg?default=false';
+          if (doc.cover_i) cov = 'https://covers.openlibrary.org/b/id/' + doc.cover_i + '-M.jpg';
+          else if (doc.isbn && doc.isbn.length) cov = 'https://covers.openlibrary.org/b/isbn/' + doc.isbn[0] + '-M.jpg';
           res.push({
             t: doc.title,
             a: (doc.author_name || []).join(', '),
@@ -1505,6 +1510,18 @@ img{border:0}
     if ($('aAuthor')) $('aAuthor').value = r.a;
     curAdd.cover = r.c || '';
     setCoverPreview(curAdd.cover);
+    if (curAdd.cover) {
+      var probe = new Image();
+      probe.onload = function () {
+        if (probe.naturalWidth > 0 && probe.naturalWidth <= 2 && curAdd && curAdd.cover === r.c) {
+          curAdd.cover = ''; setCoverPreview('');
+        }
+      };
+      probe.onerror = function () {
+        if (curAdd && curAdd.cover === r.c) { curAdd.cover = ''; setCoverPreview(''); }
+      };
+      probe.src = curAdd.cover;
+    }
     var list = $('sresList');
     if (list) {
       var btns = list.getElementsByClassName('sres');
