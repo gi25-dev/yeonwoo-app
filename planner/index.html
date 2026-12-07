@@ -1948,6 +1948,14 @@ function paintRange(a, b, subId){
   refreshTotals();
   if (!EDIT) saveSoon();
 }
+/* 없는 과목 문자(삭제된 과목)는 빈 칸으로 정리 */
+function sanitizeMin(s){
+  var ok = {}, i, arr;
+  for (i = 0; i < state.subjects.length; i++) ok[state.subjects[i].ch] = 1;
+  arr = padMin(s).split('');
+  for (i = 0; i < MINS; i++) if (arr[i] !== '.' && !ok[arr[i]]) arr[i] = '.';
+  return arr.join('');
+}
 /* ---------------- 타임테이블 잠금 / 수정 / 저장 / 취소 ---------------- */
 function startEdit(){
   if (VIEW !== 'day') return;
@@ -1965,7 +1973,7 @@ function saveEdit(){
   if (!EDIT) return;
   var d = ensureDay(editDs || CUR);
   var changed = (EDIT_MIN !== editOrig);
-  d.min = EDIT_MIN;
+  d.min = sanitizeMin(EDIT_MIN);
   d.time = timeFromMin(d.min);
   EDIT = false; EDIT_MIN = null; editOrig = null; editDs = '';
   painting = false;
@@ -2238,6 +2246,11 @@ function saveSubjectEdits(){
     }
   }
   if (BRUSH !== 'erase' && !subjById(BRUSH)) BRUSH = state.subjects[0].id;
+  /* 수정 중에 과목을 지웠다면 초안·원본에서도 그 색을 빈 칸으로 */
+  if (EDIT && EDIT_MIN != null) {
+    EDIT_MIN = sanitizeMin(EDIT_MIN);
+    if (editOrig != null) editOrig = sanitizeMin(editOrig);
+  }
   saveNow();
   closeModal();
   render();
