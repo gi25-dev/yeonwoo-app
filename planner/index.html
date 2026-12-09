@@ -506,6 +506,34 @@ em{font-style:normal}
 .tmLast{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:11px;padding:7px 9px;border-radius:8px;background:#F4F9F3;border:1px solid #DCE8D7;font-size:10.5px;color:#5F7A55;line-height:1.5;text-align:center}
 .tmLast b{font-weight:800;color:#44653B}
 .tmLast .btn{margin-left:8px;height:24px;font-size:10px}
+.tmGoBox{display:flex;align-items:center;margin-top:11px;min-width:0}
+.tmGo{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;height:44px;padding:0 12px;
+  border-radius:10px;border:1.5px solid #CDB491;background:#FBF3E2;text-decoration:none;
+  font-size:13.5px;font-weight:800;color:#6B4E36;letter-spacing:.01em;box-shadow:0 2px 0 rgba(150,118,80,.13)}
+.tmGo:active{background:#F5E9D2}
+.tmGoTxt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmGoArw{margin-left:6px;font-size:13px;color:#8A6A4E;flex:none}
+.tmGoSet{flex:none;width:34px;height:34px;margin-left:7px;border-radius:9px;border:1px solid #E0D4C1;
+  background:#FFFDF8;color:#9A8671;font-size:14px;line-height:1}
+.tmGoSet:active{background:#F3EBDC}
+.tmGoBox.none{display:block}
+.tmGoAdd{display:block;width:100%;height:30px;border-radius:8px;border:1px dashed #DCCFBB;background:#FCF8F0;
+  font-size:11px;font-weight:800;color:#A5947E}
+.tmGoAdd:active{background:#F6EEE0}
+/* 앱 연결 설정 창 */
+.lnkPre{display:flex;align-items:center;margin-bottom:9px;border:1px dashed #DCCFBB;border-radius:8px;background:#FBF3E2;padding:6px 8px}
+.lnkPre span{flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;color:#7A6249;line-height:1.4;word-break:break-all}
+.lnkPre .btn{flex:none;margin-left:6px;height:26px;font-size:10.5px}
+.lnkRow{border:1px solid #E7DCCB;border-radius:8px;background:#FCF8F0;padding:7px 8px;margin-bottom:7px}
+.lnkTop{display:flex;align-items:center;min-width:0}
+.lnkKw,.lnkName,.lnkUrl{height:30px;border:1px solid #E3D6C4;border-radius:6px;background:#FFFDF9;font-size:16px;padding:0 7px;outline:none;min-width:0}
+.lnkKw{flex:1 1 40%;margin-right:5px}
+.lnkName{flex:1 1 60%}
+.lnkUrl{display:block;width:100%;margin-top:5px;font-size:15px;color:#6B563F}
+.lnkX{flex:none;width:26px;height:26px;margin-left:5px;border-radius:6px;border:1px solid #EBD9CF;
+  background:#FFF7F3;color:#B4685C;font-size:14px;font-weight:800;line-height:1}
+.lnkEmpty{font-size:11px;color:#A5947E;text-align:center;padding:9px 4px;line-height:1.5}
+.lnkEmpty b{color:#7A6249}
 
 /* ---------- 반응형 ---------- */
 @media (max-width:1100px){
@@ -1421,12 +1449,145 @@ function mRowHtml(o){
     + '<span class="mSt st-' + (t.st || 'none') + '">' + statusInfo(t.st).sym + '</span>'
     + '</button>';
 }
+/* ---------------- 할 일 → 학습 앱·사이트 바로가기 ---------------- */
+var LKEY = 'yeonwoo-study-planner-links-v1';
+var DEF_LINKS = [
+  {kw:'영어단어', sub:'영어', name:"Lina's April", url:'https://gi25-dev.github.io/yeonwoo-app/april/'},
+  {kw:'영어책',   sub:'영어', name:'유튜브', url:'https://www.youtube.com/'},
+  {kw:'미교리',   sub:'영어', name:'길벗스쿨 e클래스', url:'https://eclass.gilbut.co.kr/book/streaming?GEB_IDX=GEB100000143#'},
+  {kw:'예설라',   sub:'학원 복습, 숙제', name:'예설라 AI', url:'https://apps.apple.com/kr/app/id6754583063'}
+];
+var LINKS = [];      /* 지금 쓰는 연결 목록 */
+var LNK = null;      /* 설정 창에서 고치는 중인 목록 (저장 전) */
+var LNKPRE = '';     /* 설정 창을 열 때 고른 할 일 내용 */
+
+function cloneLinks(src){
+  var a = [];
+  for (var i = 0; i < src.length; i++) {
+    a.push({kw:String(src[i].kw || ''), sub:String(src[i].sub || ''), name:String(src[i].name || ''), url:String(src[i].url || '')});
+  }
+  return a;
+}
+function trimText(s){ return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+function loadLinks(){
+  var raw = null, arr = null;
+  try { raw = localStorage.getItem(LKEY); } catch(e){ raw = null; }
+  if (raw) { try { arr = JSON.parse(raw); } catch(e){ arr = null; } }
+  if (!Array.isArray(arr)) { LINKS = cloneLinks(DEF_LINKS); return; }
+  var out = [], i, x, kw, name, url;
+  for (i = 0; i < arr.length; i++) {
+    x = arr[i];
+    if (!x || typeof x !== 'object') continue;
+    kw = trimText(x.kw).slice(0, 30);
+    name = trimText(x.name).slice(0, 24);
+    url = trimText(x.url);
+    if (!kw || !name || !/^https?:\/\//i.test(url)) continue;
+    out.push({kw:kw, sub:String(x.sub || ''), name:name, url:url});
+  }
+  LINKS = out;
+}
+function saveLinks(){
+  try { localStorage.setItem(LKEY, JSON.stringify(LINKS)); } catch(e){}
+}
+function normKey(s){ return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
+/* (과목, 내용) 정확 매칭을 먼저 보고, 없으면 내용에 '찾는 말'이 들어 있는지로 찾는다 */
+function linkForTask(t){
+  if (!t) return null;
+  var txt = normKey(t.text);
+  if (!txt) return null;
+  var s = t.sub ? subjById(t.sub) : null;
+  var subName = s ? normKey(s.name) : '';
+  var best = null, bestLen = -1, i, L, kw, kSub;
+  for (i = 0; i < LINKS.length; i++) {
+    L = LINKS[i];
+    kw = normKey(L.kw);
+    if (!kw || !/^https?:\/\//i.test(L.url)) continue;
+    kSub = normKey(L.sub);
+    if (kSub && kSub === subName && kw === txt) return L;
+    if (txt.indexOf(kw) >= 0 && kw.length > bestLen) { best = L; bestLen = kw.length; }
+  }
+  return best;
+}
+function goHtml(t){
+  var L = linkForTask(t);
+  var lbl = t ? String(t.text || '') : '';
+  if (L) {
+    return '<div class="tmGoBox">'
+      + '<a class="tmGo" href="' + esc(L.url) + '" target="_blank" rel="noopener noreferrer">'
+      + '<span class="tmGoTxt">' + esc(L.name) + '로 이동</span><span class="tmGoArw">↗</span></a>'
+      + '<button class="tmGoSet" data-act="linkEdit" data-label="' + esc(lbl) + '" aria-label="앱 연결 설정">⚙</button>'
+      + '</div>';
+  }
+  return '<div class="tmGoBox none">'
+    + '<button class="tmGoAdd" data-act="linkEdit" data-label="' + esc(lbl) + '">＋ 앱 연결하기</button></div>';
+}
+function openLinkEditor(prefill){
+  LNK = cloneLinks(LINKS);
+  LNKPRE = trimText(prefill).slice(0, 30);
+  buildLinkModal();
+}
+function buildLinkModal(){
+  var h = '<h3>🔗 앱 연결 설정 <button data-act="closeModal">닫기</button></h3>'
+    + '<p class="mNote">할 일 내용에 <b>찾는 말</b>이 들어 있으면 타이머 아래에 그 앱으로 가는 버튼이 떠요.<br>예) 할 일이 <b>영어책</b>이면 → <b>유튜브로 이동</b> 버튼</p>';
+  if (LNKPRE && !linkForTask({sub:'', text:LNKPRE})) {
+    h += '<div class="lnkPre"><span>‘' + esc(LNKPRE) + '’ 할 일에도 앱을 붙일까요?</span>'
+      + '<button class="btn" data-act="lnkPreAdd">＋ 새 연결로 넣기</button></div>';
+  }
+  h += '<div id="lnkEditor"></div>'
+    + '<button class="addSubj" data-act="lnkAdd">＋ 새 연결 추가</button>'
+    + '<div class="mActs"><button class="btn" data-act="lnkReset">기본값으로</button>'
+    + '<span style="flex:1 1 auto"></span>'
+    + '<button class="btn" data-act="closeModal">취소</button>'
+    + '<button class="btnPri" data-act="lnkSave">저장</button></div>';
+  openModal(h);
+  renderLinkEditor();
+}
+function renderLinkEditor(){
+  var box = document.getElementById('lnkEditor');
+  if (!box) return;
+  var h = '', i, L;
+  for (i = 0; i < LNK.length; i++) {
+    L = LNK[i];
+    h += '<div class="lnkRow">'
+      + '<div class="lnkTop">'
+      + '<input class="lnkKw" data-act="lnkKw" data-j="' + i + '" value="' + esc(L.kw) + '" placeholder="찾는 말 (예: 영어책)" autocapitalize="off" autocorrect="off" autocomplete="off">'
+      + '<input class="lnkName" data-act="lnkName" data-j="' + i + '" value="' + esc(L.name) + '" placeholder="버튼 이름 (예: 유튜브)" autocomplete="off">'
+      + '<button class="lnkX" data-act="lnkDel" data-j="' + i + '" aria-label="이 연결 지우기">×</button>'
+      + '</div>'
+      + '<input class="lnkUrl" data-act="lnkUrl" data-j="' + i + '" value="' + esc(L.url) + '" placeholder="https://..." inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off">'
+      + '</div>';
+  }
+  if (!LNK.length) h = '<div class="lnkEmpty">연결이 하나도 없어요 · 아래 <b>새 연결 추가</b>를 눌러 보세요</div>';
+  box.innerHTML = h;
+}
+function saveLinkEditor(){
+  var out = [], bad = false, i, L, kw, name, url;
+  for (i = 0; i < LNK.length; i++) {
+    L = LNK[i];
+    kw = trimText(L.kw); name = trimText(L.name); url = trimText(L.url);
+    if (!kw && !name && !url) continue;                     /* 다 비운 줄은 지운다 */
+    if (!kw || !name || !/^https?:\/\//i.test(url)) { bad = true; continue; }
+    out.push({kw:kw.slice(0, 30), sub:String(L.sub || ''), name:name.slice(0, 24), url:url});
+  }
+  if (bad) {
+    toast('빈칸을 채워 주세요', '찾는 말 · 버튼 이름 · 주소(https://)를 모두 적어야 해요');
+    return;
+  }
+  LINKS = out;
+  saveLinks();
+  LNK = null;
+  closeModal();
+  render();
+  toast('앱 연결을 저장했어요', out.length ? '할 일을 고르면 이동 버튼이 떠요' : '연결을 모두 지웠어요');
+}
+
 function timerHtml(){
   var run = T.run, sel = selectedTask();
   var shown = run ? {sub:run.sub, text:run.text, amt:run.amt} : (sel ? {sub:sel.sub, text:sel.text, amt:sel.amt} : null);
   var h = '<section class="card timerCard">';
   h += '<div class="cardHead"><h2 class="cardTitle">공부 타이머</h2>'
-    + '<div class="headBtns"><button class="btn" data-act="view" data-view="day">일간 보기 ›</button></div></div>';
+    + '<div class="headBtns"><button class="btn" data-act="linkEdit" title="앱 연결 설정">🔗 앱 연결</button>'
+    + '<button class="btn" data-act="view" data-view="day">일간 보기 ›</button></div></div>';
   if (shown) {
     var s = shown.sub ? subjById(shown.sub) : null;
     h += '<div class="tmSel">'
@@ -1445,6 +1606,7 @@ function timerHtml(){
     + '<button class="tmStop" data-act="timerStop"' + (run ? '' : ' disabled') + '>종료</button>'
     + '</div>';
   h += '<p class="tmNote"><b>종료</b>를 누르면 오늘 일간 보기 <b>1-MIN TIMETABLE</b>에 고른 할 일의 과목 색으로 실제 공부한 <b>1분 단위</b>만큼만 칠해져요.</p>';
+  if (shown) h += goHtml(shown);
   if (!run && T.last) {
     var ls = T.last.sub ? subjById(T.last.sub) : null;
     h += '<div class="tmLast"><b>방금 기록</b> · ' + esc(T.last.from) + '~' + esc(T.last.to) + ' ('
@@ -2133,6 +2295,8 @@ function closeModal(){
   m.classList.remove('on');
   m.innerHTML = '';
   draft = null;
+  LNK = null;
+  LNKPRE = '';
   confirmCb = null;
 }
 function askConfirm(title, msg, okLabel, cb){
@@ -2681,6 +2845,31 @@ document.addEventListener('click', function(e){
       break;
 
     case 'closeModal': closeModal(); break;
+    case 'linkEdit': openLinkEditor(el.getAttribute('data-label') || ''); break;
+    case 'lnkAdd':
+      LNK.push({kw:'', sub:'', name:'', url:''});
+      renderLinkEditor();
+      break;
+    case 'lnkDel':
+      LNK.splice(parseInt(el.getAttribute('data-j'), 10), 1);
+      renderLinkEditor();
+      break;
+    case 'lnkPreAdd':
+      LNK.push({kw:LNKPRE, sub:'', name:'', url:''});
+      LNKPRE = '';
+      buildLinkModal();
+      break;
+    case 'lnkSave': saveLinkEditor(); break;
+    case 'lnkReset':
+      askConfirm('기본 연결로 되돌릴까요?',
+        '유튜브 · Lina\'s April · 길벗스쿨 e클래스 · 예설라 AI 네 가지 기본 연결로 돌아가요.',
+        '되돌리기', function(){
+          LNK = cloneLinks(DEF_LINKS);
+          LNKPRE = '';
+          buildLinkModal();
+          toast('기본 연결로 되돌렸어요', '저장을 눌러야 반영돼요');
+        });
+      break;
     case 'confirmOk':
       var cb = confirmCb;
       confirmCb = null;
@@ -2744,6 +2933,13 @@ document.addEventListener('input', function(e){
   } else if (act === 'subjName') {
     var j = parseInt(el.getAttribute('data-j'), 10);
     if (draft && draft[j]) draft[j].name = el.value;
+  } else if (act === 'lnkKw' || act === 'lnkName' || act === 'lnkUrl') {
+    var lj = parseInt(el.getAttribute('data-j'), 10);
+    if (LNK && LNK[lj]) {
+      if (act === 'lnkKw') LNK[lj].kw = el.value;
+      else if (act === 'lnkName') LNK[lj].name = el.value;
+      else LNK[lj].url = el.value;
+    }
   }
 });
 
@@ -2866,6 +3062,7 @@ function init(){
   load();
   BRUSH = state.subjects.length ? state.subjects[0].id : 'erase';
   loadTimerStore();
+  loadLinks();
   lastDayKey = todayStr();
   render();
   setInterval(tickClock, 1000);
