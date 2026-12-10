@@ -84,6 +84,15 @@ input,select,textarea{font:inherit;color:inherit}
 .chip b{font-size:12px;color:var(--ink3);font-weight:800}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip.on b{color:#ffe9b8}
+.unitbar{flex:none;padding:0 10px 8px}
+.chip.sel{
+  width:100%;appearance:none;-webkit-appearance:none;border-radius:10px;
+  padding:7px 10px;font-size:12.5px;font-weight:700;color:var(--ink2);
+  background:#fffdf8;border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  padding-right:26px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%2374808c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px;
+}
 
 .plist{flex:1;min-height:0;overflow-y:auto;padding:2px 8px 16px;-webkit-overflow-scrolling:touch}
 .ugroup{margin-bottom:6px}
@@ -247,6 +256,8 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
   .layout{flex-direction:column}
   .side{width:auto;flex:none;max-height:112px;border-right:0;border-bottom:1px solid var(--line)}
   .filters{padding:7px 8px 4px;gap:5px}
+  .unitbar{padding:0 8px 6px;display:flex;align-items:center;gap:6px}
+  .chip.sel{width:auto;min-width:120px;font-size:11.5px;padding:5px 8px}
   .chip{font-size:11.5px;padding:4px 8px}
   .plist{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 8px 8px}
   .ugroup{display:flex;gap:6px;margin:0}
@@ -304,6 +315,11 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
         <button class="chip on" data-filter="all">전체 <b id="cntAll">0</b></button>
         <button class="chip" data-filter="todo">안 푼 문제 <b id="cntTodo">0</b></button>
         <button class="chip" data-filter="done">푼 문제 <b id="cntDone">0</b></button>
+      </div>
+      <div class="unitbar">
+        <select id="pageSel" class="chip sel" aria-label="단원 고르기">
+          <option value="all">모든 단원</option>
+        </select>
       </div>
       <div class="plist" id="plist"></div>
     </aside>
@@ -953,7 +969,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
   /* ---------------------------------------------------------- 상태 */
   const S = {
     done: {}, custom: [], exSets: {}, ink: {},
-    curId: null, view: { kind: 'orig', idx: 0 }, filter: 'all',
+    curId: null, view: { kind: 'orig', idx: 0 }, filter: 'all', pageFilter: 'all',
     tool: 'pen', color: '#23303c', width: 2.4,
     inkLoaded: false
   };
@@ -1022,7 +1038,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
       try {
         localStorage.setItem(LSKEY, JSON.stringify({
           done: S.done, custom: S.custom, exSets: S.exSets,
-          sel: S.curId, filter: S.filter
+          sel: S.curId, filter: S.filter, pageFilter: S.pageFilter
         }));
       } catch (e) { /* 저장 공간이 모자라면 조용히 넘어간다 */ }
     }, 120);
@@ -1168,6 +1184,27 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     };
   }
 
+  /* ---------------------------------------------------------- 단원 고르기 */
+  function buildUnitOptions() {
+    const sel = $('pageSel');
+    if (!sel) return;
+    const seen = {};
+    const opts = [];
+    allProblems().forEach(function (p) {
+      const key = p.unit + '|' + (p.page || '');
+      if (seen[key]) return;
+      seen[key] = 1;
+      opts.push({ key: key, label: p.unit + (p.page ? ' · ' + p.page + '쪽' : '') });
+    });
+    let html = '<option value="all">모든 단원</option>';
+    opts.forEach(function (o) {
+      html += '<option value="' + esc(o.key) + '">' + esc(o.label) + '</option>';
+    });
+    sel.innerHTML = html;
+    if (!seen[S.pageFilter]) S.pageFilter = 'all';
+    sel.value = S.pageFilter;
+  }
+
   /* ---------------------------------------------------------- 목록 */
   function renderList() {
     const all = allProblems();
@@ -1179,8 +1216,12 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     el.cntTodo.textContent = all.length - doneN;
 
     const shown = all.filter(function (p) {
-      if (S.filter === 'done') return !!S.done[p.id];
-      if (S.filter === 'todo') return !S.done[p.id];
+      if (S.filter === 'done' && !S.done[p.id]) return false;
+      if (S.filter === 'todo' && S.done[p.id]) return false;
+      if (S.pageFilter !== 'all') {
+        const key = p.unit + '|' + (p.page || '');
+        if (key !== S.pageFilter) return false;
+      }
       return true;
     });
 
@@ -1594,8 +1635,14 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
       const rest = allProblems();
       S.curId = rest[0] ? rest[0].id : null;
       S.view = { kind: 'orig', idx: 0 };
-      saveState(); renderList(); renderSheet();
+      saveState(); buildUnitOptions(); renderList(); renderSheet();
       toast('문제를 삭제했어요');
+    });
+
+    $('pageSel').addEventListener('change', function () {
+      S.pageFilter = $('pageSel').value || 'all';
+      saveState();
+      renderList();
     });
 
     $('btnAdd').addEventListener('click', openAdd);
@@ -1664,8 +1711,10 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     S.custom.push(p);
     S.curId = p.id;
     S.view = { kind: 'orig', idx: 0 };
+    S.pageFilter = 'all';
     saveState();
     el.mAdd.hidden = true;
+    buildUnitOptions();
     renderList(); renderSheet();
     toast('문제를 추가했어요');
   }
@@ -1753,6 +1802,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     S.view = { kind: 'orig', idx: 0 };
     saveState();
     Object.keys(S.ink).forEach(function (k) { inkPut(k, S.ink[k]); });
+    buildUnitOptions();
     renderList(); renderSheet();
   }
 
@@ -1814,6 +1864,8 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     S.custom = st.custom || [];
     S.exSets = st.exSets || {};
     S.filter = st.filter || 'all';
+    S.pageFilter = st.pageFilter || 'all';
+    buildUnitOptions();
     const all = allProblems();
     S.curId = (st.sel && findProblem(st.sel)) ? st.sel : (all[0] ? all[0].id : null);
 
