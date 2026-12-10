@@ -1342,9 +1342,22 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     return [x, y];
   }
 
+  /* 손바닥이 먼저 닿아 생긴 획은 지우고 펜 자국만 남긴다 */
+  function abortCur() {
+    if (!cur) return;
+    const arr = S.ink[cur.key];
+    if (arr && arr.length && arr[arr.length - 1] === cur.st) arr.pop();
+    cur = null;
+    repaint();
+  }
+
   function onDown(e) {
-    if (cur) return;
-    if (e.pointerType === 'touch' && e.isPrimary === false) return;
+    const type = e.pointerType || 'mouse';
+    if (cur) {
+      if (type === 'pen' && cur.type !== 'pen') { abortCur(); }
+      else return;
+    }
+    if (type === 'touch' && e.isPrimary === false) return;
     e.preventDefault();
     const key = currentKey();
     if (!key) return;
@@ -1358,11 +1371,11 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     const p = pos(e);
     st.d.push(p[0], p[1]);
     inkFor(key).push(st);
-    cur = { key: key, st: st };
+    cur = { key: key, st: st, type: type, id: e.pointerId };
   }
 
   function onMove(e) {
-    if (!cur) return;
+    if (!cur || e.pointerId !== cur.id) return;
     e.preventDefault();
     const st = cur.st;
     const pts = (e.getCoalescedEvents ? e.getCoalescedEvents() : null) || [e];
@@ -1395,7 +1408,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
   }
 
   function onUp(e) {
-    if (!cur) return;
+    if (!cur || e.pointerId !== cur.id) return;
     const key = cur.key;
     cur = null;
     el.btnUndo.disabled = false;
@@ -1559,7 +1572,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     el.cv.addEventListener('pointerup', onUp);
     el.cv.addEventListener('pointercancel', onUp);
     el.cv.addEventListener('pointerleave', function (e) {
-      if (e.pointerType === 'mouse' && cur) onUp(e);
+      if (e.pointerType === 'mouse' && cur && e.pointerId === cur.id) onUp(e);
     });
 
     window.addEventListener('resize', function () { fitCanvas(); });
