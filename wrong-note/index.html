@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="연우 오답노트">
+<meta name="theme-color" content="#f6f1e5">
+<meta name="format-detection" content="telephone=no">
+<title>연우 오답노트</title>
+<style>
+:root{
+  --paper:#fffdf7;
+  --cream:#f6f1e5;
+  --cream2:#efe8d9;
+  --ink:#23303c;
+  --ink2:#63707d;
+  --ink3:#8d98a3;
+  --line:#e5ddcd;
+  --line2:#efe8da;
+  --accent:#ef6c3a;
+  --accent-soft:#fdece4;
+  --blue:#2f6fe0;
+  --blue-soft:#e8f0ff;
+  --mint:#12a58a;
+  --mint-soft:#e2f6f1;
+  --red:#e04b3a;
+  --shadow:0 6px 18px rgba(72,56,36,.10), 0 1px 3px rgba(72,56,36,.07);
+  --shadow-sm:0 2px 6px rgba(72,56,36,.09);
+  --top:52px;
+  --sb:268px;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-text-size-adjust:100%;
+  font-size:16px;
+  overflow:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:active{transform:translateY(1px)}
+input,select,textarea{font:inherit;color:inherit}
+
+#app{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;overflow:hidden}
+
+/* ---------------- topbar ---------------- */
+.topbar{
+  flex:none;height:var(--top);padding:0 14px;
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#fffdf8,#f7f1e4);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.4px;margin-right:auto;white-space:nowrap}
+.brand small{font-weight:600;font-size:11.5px;color:var(--ink3);letter-spacing:0}
+.progress{
+  font-size:13px;font-weight:700;color:#8a6a12;
+  background:#fdf3d4;border:1px solid #f2e2ac;border-radius:999px;padding:5px 11px;white-space:nowrap;
+}
+.tbtn{
+  font-size:13.5px;font-weight:700;color:var(--ink2);
+  background:#fffdf8;border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;white-space:nowrap;box-shadow:var(--shadow-sm);
+}
+.tbtn.accent{color:#a63b16;border-color:#f6c8b4;background:#fff6f1}
+
+/* ---------------- layout ---------------- */
+.layout{flex:1;display:flex;min-height:0}
+
+.side{
+  flex:none;width:var(--sb);display:flex;flex-direction:column;min-height:0;
+  background:#f7f2e6;border-right:1px solid var(--line);
+}
+.filters{flex:none;display:flex;gap:6px;padding:10px 10px 8px;flex-wrap:wrap}
+.chip{
+  font-size:12.5px;font-weight:700;color:var(--ink2);background:#fffdf8;
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;display:flex;gap:5px;align-items:center;
+}
+.chip b{font-size:12px;color:var(--ink3);font-weight:800}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on b{color:#ffe9b8}
+
+.plist{flex:1;min-height:0;overflow-y:auto;padding:2px 8px 16px;-webkit-overflow-scrolling:touch}
+.ugroup{margin-bottom:6px}
+.uhead{
+  display:flex;align-items:baseline;gap:6px;padding:9px 6px 5px;
+  font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.2px;
+}
+.uhead .pg{font-weight:700;color:#b9a98c}
+.pitem{
+  width:100%;display:flex;gap:9px;align-items:flex-start;text-align:left;
+  padding:9px 10px;border-radius:12px;border:1px solid transparent;background:transparent;
+  margin-bottom:3px;
+}
+.pitem:hover{background:#fffdf8}
+.pitem .pno{
+  flex:none;font-size:12.5px;font-weight:800;color:#fff;background:#c9bda8;
+  border-radius:7px;padding:2px 6px;min-width:36px;text-align:center;margin-top:1px;
+}
+.pitem .ptxt{flex:1;min-width:0;font-size:12.5px;line-height:1.42;color:var(--ink2);
+  display:block;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pitem .pmark{flex:none;font-size:13px;line-height:1.4;width:15px;text-align:center}
+.pitem.sel{background:#fffdf8;border-color:#f0d9c6;box-shadow:var(--shadow-sm)}
+.pitem.sel .pno{background:var(--accent)}
+.pitem.done .pno{background:var(--mint)}
+.pitem.done .ptxt{color:#9aa5ae}
+
+/* ---------------- pane ---------------- */
+.pane{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;background:#f1ece0}
+
+.phead{flex:none;display:flex;align-items:flex-end;gap:14px;padding:12px 18px 10px;background:linear-gradient(180deg,#faf6ec,#f4eee1);border-bottom:1px solid var(--line)}
+.phead-l{flex:1;min-width:0}
+.pmeta{display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;letter-spacing:.2px}
+.badge.again{background:var(--accent-soft);color:#b8431c;border:1px solid #f7c9b5}
+.badge.ex{background:var(--blue-soft);color:#1f4b9e;border:1px solid #c7daff}
+.badge.mini{background:#eef1f4;color:#5d6b78;border:1px solid #dfe4ea}
+.unit{font-size:12.5px;font-weight:700;color:var(--ink3)}
+.phead h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:baseline;gap:9px;line-height:1.2}
+.phead h1 small{font-size:14px;font-weight:700;color:var(--ink2);letter-spacing:-.2px}
+.pacts{display:flex;gap:8px;flex:none}
+.wide-only{display:inline}
+.narrow-only{display:none}
+.btn{
+  font-size:14px;font-weight:800;border-radius:12px;padding:10px 16px;white-space:nowrap;
+  border:1px solid var(--line);background:#fffdf8;color:var(--ink2);box-shadow:var(--shadow-sm);
+}
+.btn.kakao{background:#fff3ea;border-color:#f6cdb4;color:#b8431c}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(35,48,60,.22)}
+.btn.primary.on{background:var(--mint);border-color:var(--mint)}
+.btn[disabled]{opacity:.45}
+
+/* tabs */
+.tabs{flex:none;display:flex;gap:6px;padding:8px 14px;overflow-x:auto;background:#f6f1e5;border-bottom:1px solid var(--line)}
+.tab{
+  flex:none;font-size:13px;font-weight:800;color:var(--ink2);background:#fffdf8;
+  border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab.again{background:#fff;border-style:dashed;color:#b8431c}
+
+/* tools */
+.tools{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fbf7ee;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tgrp{display:flex;align-items:center;gap:4px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:3px}
+.tgrp.right{margin-left:auto}
+.tool{font-size:13px;font-weight:700;color:var(--ink2);padding:6px 10px;border-radius:9px}
+.tool.on{background:var(--ink);color:#fff}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw.on{box-shadow:0 0 0 2.5px var(--ink)}
+.wbtn{font-size:12.5px;font-weight:700;color:var(--ink2);padding:6px 9px;border-radius:9px}
+.wbtn.on{background:#ece5d6;color:var(--ink)}
+.tool2{font-size:13px;font-weight:700;color:var(--ink2);padding:6px 10px;border-radius:9px}
+.tool2[disabled]{opacity:.4}
+
+/* sheet */
+.sheetarea{flex:1;min-height:0;display:flex;padding:10px 12px 12px}
+.sheet{
+  position:relative;flex:1;min-width:0;min-height:0;background:var(--paper);
+  border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+  border:1px solid #efe6d5;
+}
+.paper{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;padding:18px 22px 14px;overflow:hidden}
+.stem{font-size:20px;line-height:1.62;letter-spacing:-.3px;color:#1d2833;font-weight:600;flex:none}
+.stem b{color:var(--blue);font-weight:800}
+.stem .no{display:inline-block;font-size:15px;font-weight:800;color:#fff;background:var(--accent);border-radius:7px;padding:1px 8px;margin-right:9px;vertical-align:2px;letter-spacing:0}
+.stem .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#b8431c;background:var(--accent-soft);border:1px solid #f7c9b5;border-radius:6px;padding:2px 6px;margin-right:8px;vertical-align:3px}
+.expr{
+  flex:none;margin:14px 0 4px;display:flex;justify-content:center;
+}
+.expr .bx{
+  font-size:22px;font-weight:800;letter-spacing:1px;color:#1d2833;
+  border:1.5px solid #cdd6e0;border-radius:12px;padding:9px 22px;background:#fbfdff;
+}
+.expr .sq{display:inline-block;min-width:30px;border-bottom:2px solid var(--blue);color:var(--blue);text-align:center;margin:0 2px}
+.ansline{flex:none;margin-top:12px;font-size:18px;font-weight:700;color:#33414e;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.bl{display:inline-block;min-width:74px;height:1.35em;border-bottom:2px solid #b9c4cf;margin:0 6px;vertical-align:-3px}
+.bl.wide{min-width:120px}
+.bl.narrow{min-width:60px}
+.essay{flex:none;margin-top:12px;border:1px solid #e3e9f0;border-radius:12px;padding:8px 10px 2px;background:#fbfdff;display:flex;gap:9px}
+.essay .lab{flex:none;font-size:11.5px;font-weight:800;color:#fff;background:#a9b6c4;border-radius:5px;padding:2px 6px;height:20px}
+.essay .lines{flex:1;min-height:76px;background-image:repeating-linear-gradient(to bottom,rgba(47,111,224,.16) 0 1px,transparent 1px 26px);background-position:0 12px}
+.work{flex:1;min-height:0;margin-top:10px;border-top:1px dashed #e6ddcc;background-image:repeating-linear-gradient(to bottom,rgba(47,111,224,.10) 0 1px,transparent 1px 38px);background-position:0 6px}
+.essay + .work{margin-top:8px;border-top:0}
+canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:block}
+
+/* answer panel */
+.ap{
+  position:absolute;left:10px;right:10px;bottom:10px;z-index:30;
+  max-height:66%;display:flex;flex-direction:column;
+  background:#fffdf8;border:1px solid #efe2cf;border-radius:18px;
+  box-shadow:0 14px 40px rgba(60,45,20,.22),0 2px 8px rgba(60,45,20,.12);
+  overflow:hidden;
+  transform:translateY(0);
+  animation:apIn .18s ease-out;
+}
+@keyframes apIn{from{transform:translateY(14px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.ap-top{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #f1e8d8;background:linear-gradient(180deg,#fff9ee,#fffdf8)}
+.ap-tag{flex:none;font-size:11.5px;font-weight:800;color:#0d7a66;background:var(--mint-soft);border:1px solid #bfe8dd;border-radius:6px;padding:3px 8px}
+.ap-val{flex:1;min-width:0;font-size:17px;font-weight:800;color:#12503f;letter-spacing:-.3px}
+.ap-x{flex:none;font-size:13px;font-weight:700;color:var(--ink3);padding:5px 9px;border-radius:8px;background:#f4efe3}
+.ap-body{flex:1;min-height:0;overflow-y:auto;padding:10px 16px 6px;-webkit-overflow-scrolling:touch}
+.ap-lab{font-size:11.5px;font-weight:800;color:var(--ink3);margin:2px 0 6px}
+.ap-steps{margin:0;padding-left:20px}
+.ap-steps li{font-size:15.5px;line-height:1.75;color:#2b3946;margin-bottom:3px;letter-spacing:-.2px}
+.ap-steps li b{color:var(--blue);font-weight:800}
+.ap-foot{flex:none;display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid #f1e8d8;background:#fffdf8}
+.ap-foot .btn{flex:1;text-align:center}
+.ap-foot .btn.primary{background:var(--mint);border-color:var(--mint)}
+
+/* modal */
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(32,26,18,.42);animation:fade .14s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheetbox{width:100%;max-width:560px;max-height:88%;display:flex;flex-direction:column;background:#fffdf8;border-radius:20px;box-shadow:0 20px 60px rgba(30,22,10,.35);overflow:hidden}
+.sb-top{flex:none;display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #f1e8d8;background:linear-gradient(180deg,#fff9ee,#fffdf8)}
+.sb-top h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.4px;flex:1}
+.sb-top .x{font-size:18px;color:var(--ink3);padding:2px 8px}
+.sb-body{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 4px}
+.sb-foot{flex:none;display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid #f1e8d8}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.field input[type=text],.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:15px;
+  background:#fff;outline:none;
+}
+.field textarea{min-height:70px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8fb4f5;box-shadow:0 0 0 3px rgba(47,111,224,.12)}
+.row2{display:flex;gap:10px}
+.row2 .field{flex:1}
+.hint{font-size:12px;color:var(--ink3);line-height:1.5;margin:2px 0 10px}
+.linkbox{width:100%;height:76px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:11.5px;line-height:1.4;word-break:break-all;background:#fbf8f0;resize:none}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bkrow .btn{flex:1;min-width:150px;text-align:center;font-size:13.5px;padding:11px 12px}
+.bkstat{font-size:12.5px;color:var(--ink3);margin:0 0 14px;line-height:1.6}
+.sep{height:1px;background:var(--line);margin:16px 0}
+
+/* mobile */
+@media (max-width: 900px){
+  :root{--top:48px}
+  .brand{font-size:16px}
+  .brand small,.progress{display:none}
+  .tbtn{padding:6px 10px;font-size:12.5px}
+  .layout{flex-direction:column}
+  .side{width:auto;flex:none;max-height:112px;border-right:0;border-bottom:1px solid var(--line)}
+  .filters{padding:7px 8px 4px;gap:5px}
+  .chip{font-size:11.5px;padding:4px 8px}
+  .plist{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 8px 8px}
+  .ugroup{display:flex;gap:6px;margin:0}
+  .uhead{display:none}
+  .pitem{width:auto;flex:none;margin:0;padding:6px 9px;border:1px solid var(--line);background:#fffdf8;align-items:center;gap:6px}
+  .pitem .ptxt{display:none}
+  .pitem .pmark{width:auto}
+  .pitem .pno{min-width:34px;font-size:11.5px;margin:0}
+  .phead{padding:9px 12px 8px;align-items:center;gap:8px}
+  .phead h1{font-size:18px}
+  .phead h1 small{display:none}
+  .unit{font-size:11.5px}
+  .pacts{gap:6px}
+  .btn{padding:8px 11px;font-size:12.5px;border-radius:10px}
+  .tools{padding:6px 8px;gap:6px}
+  .tool,.wbtn,.tool2{font-size:11.5px;padding:5px 7px}
+  .sw{width:22px;height:22px}
+  .sheetarea{padding:8px 8px 10px}
+  .paper{padding:12px 13px 10px}
+  .stem{font-size:15px;line-height:1.55}
+  .stem .no{font-size:12px;padding:0 6px}
+  .ansline{font-size:14px;gap:10px;margin-top:9px}
+  .bl{min-width:54px}
+  .expr .bx{font-size:16px;padding:7px 14px}
+  .essay .lines{min-height:52px}
+  .work{margin-top:8px}
+  .ap{left:6px;right:6px;bottom:6px;max-height:74%}
+  .ap-val{font-size:15px}
+  .ap-steps li{font-size:14px;line-height:1.65}
+  .sheetbox{max-height:92%}
+}
+@media (max-width: 620px){
+  .phead{flex-wrap:wrap;align-items:flex-start}
+  .phead-l{flex:1 1 100%}
+  .pacts{width:100%;justify-content:flex-end}
+  .pacts .btn{flex:1;text-align:center}
+  .wide-only{display:none}
+  .narrow-only{display:inline}
+  .plotit{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">📝 연우 오답노트 <small>다시 풀기</small></div>
+    <div class="progress" id="progress">0 / 8 해결</div>
+    <button class="tbtn" id="btnAdd">＋ <span class="wide-only">문제 직접 추가</span><span class="narrow-only">추가</span></button>
+    <button class="tbtn" id="btnBackup">공유/백업</button>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="filters">
+        <button class="chip on" data-filter="all">전체 <b id="cntAll">0</b></button>
+        <button class="chip" data-filter="todo">안 푼 문제 <b id="cntTodo">0</b></button>
+        <button class="chip" data-filter="done">푼 문제 <b id="cntDone">0</b></button>
+      </div>
+      <div class="plist" id="plist"></div>
+    </aside>
+
+    <section class="pane" id="pane">
+      <div class="phead">
+        <div class="phead-l">
+          <div class="pmeta">
+            <span class="badge again" id="badge">다시 풀기</span>
+            <span class="unit" id="unitLine"></span>
+          </div>
+          <h1 id="pTitle">2-1 <small>두 수의 합과 차</small></h1>
+        </div>
+        <div class="pacts">
+          <button class="btn" id="btnDel" hidden style="padding:9px 11px" title="추가한 문제 삭제">🗑</button>
+          <button class="btn kakao" id="btnGen">✨ 응용문제 5개</button>
+          <button class="btn primary" id="btnAns">정답 확인</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs" hidden></div>
+
+      <div class="tools">
+        <div class="tgrp">
+          <button class="tool on" data-tool="pen">✏️ 펜</button>
+          <button class="tool" data-tool="eraser">🧽 지우개</button>
+        </div>
+        <div class="tgrp">
+          <button class="sw on" data-color="#23303c" style="background:#23303c"></button>
+          <button class="sw" data-color="#2f6fe0" style="background:#2f6fe0"></button>
+          <button class="sw" data-color="#e04b3a" style="background:#e04b3a"></button>
+          <button class="sw" data-color="#12a58a" style="background:#12a58a"></button>
+        </div>
+        <div class="tgrp">
+          <button class="wbtn on" data-width="2.4">가늘게</button>
+          <button class="wbtn" data-width="4">보통</button>
+          <button class="wbtn" data-width="7">굵게</button>
+        </div>
+        <div class="tgrp right">
+          <button class="tool2" id="btnUndo">↩ 실행 취소</button>
+          <button class="tool2" id="btnClear">전체 지우기</button>
+        </div>
+      </div>
+
+      <div class="sheetarea">
+        <div class="sheet" id="sheet">
+          <div class="paper" id="paper"></div>
+          <canvas class="ink" id="cv"></canvas>
+        </div>
+      </div>
+
+      <div class="ap" id="ap" hidden>
+        <div class="ap-top">
+          <span class="ap-tag">정답</span>
+          <span class="ap-val" id="apVal"></span>
+          <button class="ap-x" id="apClose">닫기 ✕</button>
+        </div>
+        <div class="ap-body">
+          <div class="ap-lab">풀이 과정</div>
+          <ol class="ap-steps" id="apSteps"></ol>
+        </div>
+        <div class="ap-foot">
+          <button class="btn" id="apNext" hidden>다음 응용문제 →</button>
+          <button class="btn primary" id="apDone">해결 완료 ✅</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="mAdd" hidden>
+  <div class="sheetbox">
+    <div class="sb-top">
+      <h2>문제 직접 추가</h2>
+      <button class="x" data-close="mAdd">✕</button>
+    </div>
+    <div class="sb-body">
+      <div class="field">
+        <label>제목</label>
+        <input type="text" id="fTitle" placeholder="예) 연속하는 세 수 — 다시 풀기">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>단원</label>
+          <input type="text" id="fUnit" placeholder="1. 덧셈과 뺄셈">
+        </div>
+        <div class="field">
+          <label>쪽</label>
+          <input type="text" id="fPage" placeholder="15">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>번호</label>
+          <input type="text" id="fNo" placeholder="9-1">
+        </div>
+        <div class="field">
+          <label>문제 유형 (응용문제 만들기)</label>
+          <select id="fType"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>문제</label>
+        <textarea id="fText" placeholder="문제 내용을 그대로 적어 주세요."></textarea>
+      </div>
+      <div class="field">
+        <label>정답</label>
+        <input type="text" id="fAns" placeholder="예) ㉮ 300, ㉯ 200">
+      </div>
+      <div class="field">
+        <label>풀이 (한 줄에 한 단계씩)</label>
+        <textarea id="fSteps" placeholder="예) (500 - 100) ÷ 2 = 200"></textarea>
+      </div>
+      <p class="hint">유형을 고르면 <b>✨ 응용문제 5개</b> 버튼으로 같은 유형의 문제를 새로 만들어 줍니다. 유형이 없으면 '응용문제 없음'으로 두세요.</p>
+    </div>
+    <div class="sb-foot">
+      <button class="btn" data-close="mAdd">취소</button>
+      <button class="btn primary" id="fSave">추가하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mBackup" hidden>
+  <div class="sheetbox">
+    <div class="sb-top">
+      <h2>공유 / 백업</h2>
+      <button class="x" data-close="mBackup">✕</button>
+    </div>
+    <div class="sb-body">
+      <p class="bkstat" id="bkStat">기록을 확인하는 중…</p>
+      <div class="bkrow">
+        <button class="btn" id="bkExport">⬇️ JSON 파일로 저장</button>
+        <button class="btn" id="bkImportBtn">⬆️ JSON 파일 불러오기</button>
+      </div>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+      <div class="sep"></div>
+      <p class="hint" style="margin-bottom:6px"><b>폰 ↔ 아이패드 옮기기</b> — 아래 링크를 복사해 다른 기기 주소창에 붙여 열면, 그 기기의 오답노트가 이 내용으로 바뀝니다. (필기까지 함께 저장됩니다.)</p>
+      <textarea class="linkbox" id="syncLink" readonly></textarea>
+      <div class="bkrow" style="margin-top:8px">
+        <button class="btn" id="syncCopy">📋 링크 복사</button>
+      </div>
+      <div class="sep"></div>
+      <p class="hint" style="margin-bottom:6px">추가한 문제·완료 표시·필기를 모두 지우고 처음 상태로 돌립니다.</p>
+      <div class="bkrow">
+        <button class="btn" id="bkReset" style="color:#b8431c;border-color:#f6c8b4;background:#fff6f1">모든 기록 지우기</button>
+      </div>
+    </div>
+    <div class="sb-foot">
+      <button class="btn" data-close="mBackup">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==== gen.js ==== */
+/* ============================================================
+   연우 오답노트 — 응용문제 생성기 + 검산
+   각 생성기는 params에 계산 근거를 남기고, checkGen()이 매번 검산한다.
+   ============================================================ */
+(function (global) {
+  'use strict';
+
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function won(n) { return String(n); }          // 문제집 표기처럼 쉼표 없이
+
+  /* 받침 유무로 조사 고르기 */
+  function hasJong(w) {
+    const c = w.charCodeAt(w.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function josa(w, withJ, noJ) { return w + (hasJong(w) ? withJ : noJ); }
+
+  /* 회문수(백의 자리 = 일의 자리) 90개 */
+  const PALS = (function () {
+    const r = [];
+    for (let c = 1; c <= 9; c++) for (let d = 0; d <= 9; d++) r.push(c * 101 + d * 10);
+    return r;
+  })();
+  function isPal(n) { return n >= 100 && n <= 999 && Math.floor(n / 100) === n % 10; }
+
+  /* 기준값 base에 가장 가까운 회문수를 찾는다. 동점이면 null */
+  function nearestPal(base, exclude) {
+    let best = null, bestD = Infinity, tie = false;
+    for (let i = 0; i < PALS.length; i++) {
+      const p = PALS[i];
+      if (exclude != null && p === exclude) continue;
+      const d = Math.abs(p - base);
+      if (d < bestD) { bestD = d; best = p; tie = false; }
+      else if (d === bestD && p !== best) { tie = true; }
+    }
+    return tie ? null : best;
+  }
+
+  /* ---------------- 1) 두 수의 합과 차 — 큰 수를 묻기 (2-1) ---------------- */
+  function genSumDiffBig() {
+    const B = ri(12, 72) * 10;          // ㉯
+    const D = ri(5, 28) * 10;           // 차
+    const A = B + D;                    // ㉮
+    const S = A + B;
+    const forms = [
+      '㉮는 ㉯보다 <b>' + D + '</b>만큼 더 큰 수입니다. ㉮와 ㉯의 합이 <b>' + S + '</b>일 때 ㉮와 ㉯를 각각 구해 보세요.',
+      '두 수 ㉮와 ㉯의 합은 <b>' + S + '</b>이고, ㉮는 ㉯보다 <b>' + D + '</b>만큼 큽니다. ㉮와 ㉯를 각각 구해 보세요.',
+      '㉮와 ㉯의 합이 <b>' + S + '</b>입니다. ㉮가 ㉯보다 <b>' + D + '</b>만큼 더 크다면 ㉮와 ㉯는 각각 얼마일까요?'
+    ];
+    return {
+      type: 'sumdiff-big',
+      stemHTML: pick(forms),
+      answerHTML: '㉮( <i class="bl"></i> ) &nbsp;&nbsp; ㉯( <i class="bl"></i> )',
+      answerText: '㉮ ' + won(A) + ', ㉯ ' + won(B),
+      steps: [
+        '㉯ = (' + S + ' - ' + D + ') ÷ 2 = <b>' + won(B) + '</b>',
+        '㉮ = ' + won(B) + ' + ' + D + ' = <b>' + won(A) + '</b>',
+        '확인: ' + won(A) + ' + ' + won(B) + ' = ' + S
+      ],
+      params: { a: A, b: B, d: D, s: S }
+    };
+  }
+
+  /* ---------------- 2) 두 수의 합과 차 — 작은 수 조건 (2-2) ---------------- */
+  function genSumDiffSmall() {
+    const A = ri(12, 70) * 10;          // ㉮ (작은 수)
+    const D = ri(5, 25) * 10;
+    const B = A + D;                    // ㉯
+    const S = A + B;
+    const forms = [
+      '㉮는 ㉯보다 <b>' + D + '</b>만큼 더 작은 수입니다. ㉮와 ㉯의 합이 <b>' + S + '</b>일 때 ㉮와 ㉯를 각각 구해 보세요.',
+      '㉮와 ㉯의 합이 <b>' + S + '</b>이고, ㉮는 ㉯보다 <b>' + D + '</b>만큼 작습니다. ㉮와 ㉯를 각각 구해 보세요.'
+    ];
+    return {
+      type: 'sumdiff-small',
+      stemHTML: pick(forms),
+      answerHTML: '㉮( <i class="bl"></i> ) &nbsp;&nbsp; ㉯( <i class="bl"></i> )',
+      answerText: '㉮ ' + won(A) + ', ㉯ ' + won(B),
+      steps: [
+        '㉮ = (' + S + ' - ' + D + ') ÷ 2 = <b>' + won(A) + '</b>',
+        '㉯ = ' + won(A) + ' + ' + D + ' = <b>' + won(B) + '</b>',
+        '확인: ' + won(A) + ' + ' + won(B) + ' = ' + S
+      ],
+      params: { a: A, b: B, d: D, s: S }
+    };
+  }
+
+  /* ---------------- 3) 합과 차 서술형 (2-3) ---------------- */
+  const WORD_CTX = [
+    { tpl: '어느 마을의 인구는 <b>{S}</b>명이고, 남자가 여자보다 <b>{D}</b>명 더 많습니다.', more: '남자', less: '여자', unit: '명', tail: '이 마을의' },
+    { tpl: '도서관에 있는 책이 모두 <b>{S}</b>권이고, 동화책이 위인전보다 <b>{D}</b>권 더 많습니다.', more: '동화책', less: '위인전', unit: '권', tail: '이 도서관의' },
+    { tpl: '과수원에서 사과와 배를 모두 <b>{S}</b>개 땄는데, 사과가 배보다 <b>{D}</b>개 더 많습니다.', more: '사과', less: '배', unit: '개', tail: '이 과수원의' },
+    { tpl: '어느 학교의 학생이 모두 <b>{S}</b>명이고, 남학생이 여학생보다 <b>{D}</b>명 더 많습니다.', more: '남학생', less: '여학생', unit: '명', tail: '이 학교의' },
+    { tpl: '문구점에서 공책과 지우개를 모두 <b>{S}</b>개 샀는데, 공책이 지우개보다 <b>{D}</b>개 더 많습니다.', more: '공책', less: '지우개', unit: '개', tail: '오늘 산' },
+    { tpl: '주머니에 든 구슬이 모두 <b>{S}</b>개이고, 파란 구슬이 빨간 구슬보다 <b>{D}</b>개 더 많습니다.', more: '파란 구슬', less: '빨간 구슬', unit: '개', tail: '주머니 속의' },
+    { tpl: '농장에 있는 닭과 오리가 모두 <b>{S}</b>마리이고, 닭이 오리보다 <b>{D}</b>마리 더 많습니다.', more: '닭', less: '오리', unit: '마리', tail: '이 농장의' }
+  ];
+  function genSumDiffWord() {
+    const c = pick(WORD_CTX);
+    const less = ri(40, 210);
+    const D = ri(20, 220);
+    const more = less + D;
+    const S = more + less;
+    const stem = c.tpl.replace('{S}', S).replace('{D}', D) + ' ' +
+      c.tail + ' ' + josa(c.more, '과', '와') + ' ' + c.less + '는 각각 몇 ' + c.unit + '인지 풀이 과정을 쓰고 답을 구해 보세요.';
+    return {
+      type: 'sumdiff-word',
+      essay: true,
+      stemHTML: stem,
+      answerHTML: c.more + ': <i class="bl"></i>' + c.unit + ' &nbsp;&nbsp; ' + c.less + ': <i class="bl"></i>' + c.unit,
+      answerText: c.more + ' ' + more + c.unit + ', ' + c.less + ' ' + less + c.unit,
+      steps: [
+        '두 수의 합에서 차를 빼면 작은 것의 2배가 됩니다. (' + S + ' - ' + D + ') ÷ 2 = <b>' + less + '</b> → ' + c.less + ' ' + less + c.unit,
+        c.more + ' = ' + less + ' + ' + D + ' = <b>' + more + '</b>' + c.unit,
+        '확인: ' + more + ' + ' + less + ' = ' + S
+      ],
+      params: { more: more, less: less, d: D, s: S }
+    };
+  }
+
+  /* ---------------- 4) 세 사람 — 한 명의 2배/3배 (2-4) ---------------- */
+  const NAMES = ['예린', '준서', '현빈', '지우', '서윤', '민준', '하은', '도윤', '수아', '지호', '채원', '은우', '가온', '시우'];
+  const ITEMS = [
+    { n: '우표', u: '장' }, { n: '구슬', u: '개' }, { n: '스티커', u: '장' },
+    { n: '딱지', u: '장' }, { n: '도토리', u: '개' }, { n: '카드', u: '장' }
+  ];
+  function genThreeMultiple() {
+    const nm = shuffle(NAMES).slice(0, 3);
+    const it = pick(ITEMS);
+    const a = ri(40, 180);
+    const d = ri(10, 90);
+    const k = pick([2, 2, 3]);
+    const b = a + d;
+    const c = k * b;
+    const T = a + b + c;
+    const who = [a, b, c];
+    const askedIdx = ri(0, 2);
+    const asked = nm[askedIdx];
+    const askedVal = who[askedIdx];
+    const stem = nm[0] + ', ' + nm[1] + ', ' + nm[2] + ' 세 사람이 모은 ' + it.n + '는 모두 <b>' + T + '</b>' + it.u + '입니다. ' +
+      nm[1] + '는 ' + josa(nm[0], '이', '') + '보다 <b>' + d + '</b>' + it.u + ' 더 많이 모았고, ' +
+      nm[2] + '는 ' + nm[1] + '의 <b>' + k + '</b>배만큼을 모았습니다. ' + josa(asked, '이', '가') + ' 모은 ' + it.n + '는 몇 ' + it.u + '일까요?';
+    return {
+      type: 'three-multiple',
+      stemHTML: stem,
+      answerHTML: '( <i class="bl wide"></i> )' + it.u,
+      answerText: askedVal + it.u,
+      steps: [
+        josa(nm[0], '이', '가') + ' 모은 수를 □라 하면 ' + josa(nm[1], '은', '는') + ' □+' + d + ', ' + josa(nm[2], '은', '는') + ' (□+' + d + ')×' + k + '입니다.',
+        '모두 더하면 □×' + (k + 2) + ' + ' + (d * (k + 1)) + ' = ' + T + ' 입니다.',
+        '□×' + (k + 2) + ' = ' + (T - d * (k + 1)) + ' 이므로 □ = <b>' + a + '</b> 입니다.',
+        '그래서 ' + nm[0] + ' ' + a + it.u + ', ' + nm[1] + ' ' + b + it.u + ', ' + nm[2] + ' ' + c + it.u + '입니다.',
+        '답: ' + asked + ' ' + askedVal + it.u
+      ],
+      params: { a: a, b: b, c: c, d: d, k: k, t: T, askedVal: askedVal }
+    };
+  }
+
+  /* ---------------- 5) 연속하는 세 수 (7-3) ---------------- */
+  function genConsecutive() {
+    const mid = ri(80, 520);
+    const s = mid * 3;
+    const which = pick(['big', 'big', 'small', 'middle']);
+    const ask = which === 'big' ? '가장 큰 수' : which === 'small' ? '가장 작은 수' : '가운데 수';
+    const val = which === 'big' ? mid + 1 : which === 'small' ? mid - 1 : mid;
+    const stem = '연속하는 세 수의 합이 <b>' + s + '</b>일 때 연속하는 세 수 중에서 ' + ask + '를 구하려고 합니다. 풀이 과정을 쓰고 답을 구해 보세요.';
+    return {
+      type: 'consecutive',
+      essay: true,
+      stemHTML: stem,
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: String(val),
+      steps: [
+        s + ' ÷ 3 = <b>' + mid + '</b> → 가운데 수는 ' + mid + '입니다.',
+        '연속하는 세 수는 ' + (mid - 1) + ', ' + mid + ', ' + (mid + 1) + '입니다.',
+        '그중 ' + ask + '는 <b>' + val + '</b>입니다.'
+      ],
+      params: { mid: mid, s: s, which: which, val: val }
+    };
+  }
+
+  /* ---------------- 6) 연속하는 세 짝수 (7-4) ---------------- */
+  function genConsecutiveEven() {
+    const mid = ri(70, 430) * 2;        // 가운데 짝수
+    const s = mid * 3;
+    const which = pick(['small', 'small', 'big']);
+    const ask = which === 'small' ? '가장 작은 수' : '가장 큰 수';
+    const val = which === 'small' ? mid - 2 : mid + 2;
+    const stem = '연속하는 세 짝수의 합이 <b>' + s + '</b>일 때 연속하는 세 짝수 중에서 ' + ask + '는 얼마일까요?';
+    return {
+      type: 'consecutive-even',
+      stemHTML: stem,
+      answerHTML: '( <i class="bl"></i> )',
+      answerText: String(val),
+      steps: [
+        s + ' ÷ 3 = <b>' + mid + '</b> → 가운데 짝수는 ' + mid + '입니다.',
+        '연속하는 세 짝수는 ' + (mid - 2) + ', ' + mid + ', ' + (mid + 2) + '입니다.',
+        '그중 ' + ask + '는 <b>' + val + '</b>입니다.'
+      ],
+      params: { mid: mid, s: s, which: which, val: val }
+    };
+  }
+
+  /* ---------------- 7) 회문 세 자리 수 — 두 수의 합 (8-2) ---------------- */
+  function genPalindrome2() {
+    const a = ri(215, 785);
+    const T = pick([999, 999, 1000, 990, 1001]);
+    const base = T - a;
+    const p = nearestPal(base, a);
+    if (p == null) return genPalindrome2();
+    const sum = a + p;
+    const stem = '□ 안의 수는 백의 자리 수와 일의 자리 수가 같은 세 자리 수입니다. 두 수의 합이 <b>' + T + '</b>에 가장 가까운 수가 되도록 □ 안에 알맞은 수를 구해 보세요.';
+    return {
+      type: 'palindrome2',
+      stemHTML: stem,
+      expr: a + ' + <span class="sq">□</span>',
+      answerHTML: '( <i class="bl"></i> )',
+      answerText: String(p),
+      steps: [
+        T + ' - ' + a + ' = <b>' + base + '</b>',
+        '백의 자리 수와 일의 자리 수가 같은 세 자리 수 중 ' + base + '에 가장 가까운 수는 <b>' + p + '</b>입니다.',
+        '확인: ' + a + ' + ' + p + ' = ' + sum + ' (' + T + '와의 차 ' + Math.abs(sum - T) + ')'
+      ],
+      params: { a: a, t: T, p: p }
+    };
+  }
+
+  /* ---------------- 8) 회문 세 자리 수 — 세 수의 합 (8-3) ---------------- */
+  function genPalindrome3() {
+    const a = ri(120, 520);
+    const c = ri(120, 420);
+    const T = pick([800, 800, 900, 850, 1000, 950]);
+    const base = T - (a + c);
+    if (base < 60 || base > 760) return genPalindrome3();
+    const p = nearestPal(base, null);
+    if (p == null) return genPalindrome3();
+    const sum = a + c + p;
+    const stem = '□ 안의 수는 백의 자리 수와 일의 자리 수가 같은 세 자리 수입니다. 세 수의 합이 <b>' + T + '</b>에 가장 가까운 수가 되도록 □ 안에 알맞은 수를 구해 보세요.';
+    return {
+      type: 'palindrome3',
+      stemHTML: stem,
+      expr: a + ' + <span class="sq">□</span> + ' + c,
+      answerHTML: '( <i class="bl"></i> )',
+      answerText: String(p),
+      steps: [
+        a + ' + ' + c + ' = <b>' + (a + c) + '</b>,  ' + T + ' - ' + (a + c) + ' = <b>' + base + '</b>',
+        '백의 자리 수와 일의 자리 수가 같은 세 자리 수 중 ' + base + '에 가장 가까운 수는 <b>' + p + '</b>입니다.',
+        '확인: ' + a + ' + ' + p + ' + ' + c + ' = ' + sum + ' (' + T + '와의 차 ' + Math.abs(sum - T) + ')'
+      ],
+      params: { a: a, c: c, t: T, p: p }
+    };
+  }
+
+  /* ---------------- 검산 ---------------- */
+  function checkGen(g) {
+    if (!g || !g.params) return false;
+    const p = g.params;
+    switch (g.type) {
+      case 'sumdiff-big': {
+        if (!(p.a + p.b === p.s)) return false;
+        if (!(p.a - p.b === p.d)) return false;
+        if (!(p.b > 0 && p.d > 0 && p.a > p.b)) return false;
+        if ((p.s - p.d) % 2 !== 0) return false;
+        return g.answerText === '㉮ ' + p.a + ', ㉯ ' + p.b;
+      }
+      case 'sumdiff-small': {
+        if (!(p.a + p.b === p.s)) return false;
+        if (!(p.b - p.a === p.d)) return false;
+        if (!(p.a > 0 && p.d > 0)) return false;
+        if ((p.s - p.d) % 2 !== 0) return false;
+        return g.answerText === '㉮ ' + p.a + ', ㉯ ' + p.b;
+      }
+      case 'sumdiff-word': {
+        if (!(p.more + p.less === p.s)) return false;
+        if (!(p.more - p.less === p.d)) return false;
+        if (!(p.less > 0 && p.d > 0)) return false;
+        if ((p.s - p.d) % 2 !== 0) return false;
+        if ((p.s - p.d) / 2 !== p.less) return false;
+        return /^(남자|동화책|사과|남학생|공책|파란 구슬|닭) \d+/.test(g.answerText);
+      }
+      case 'three-multiple': {
+        if (!(p.b === p.a + p.d)) return false;
+        if (!(p.c === p.k * p.b)) return false;
+        if (!(p.t === p.a + p.b + p.c)) return false;
+        if ([p.a, p.b, p.c].some(function (v) { return !Number.isInteger(v) || v <= 0; })) return false;
+        if (p.k < 2) return false;
+        if (g.answerText !== p.askedVal + '장' && g.answerText !== p.askedVal + '개') return false;
+        return true;
+      }
+      case 'consecutive': {
+        if (!(p.s === p.mid * 3)) return false;
+        if (!(p.val === (p.which === 'big' ? p.mid + 1 : p.which === 'small' ? p.mid - 1 : p.mid))) return false;
+        if (p.mid - 1 <= 0) return false;
+        if (g.answerText !== String(p.val)) return false;
+        return true;
+      }
+      case 'consecutive-even': {
+        if (p.mid % 2 !== 0) return false;
+        if (!(p.s === p.mid * 3)) return false;
+        if (p.s % 6 !== 0) return false;
+        if (!(p.val === (p.which === 'small' ? p.mid - 2 : p.mid + 2))) return false;
+        if (g.answerText !== String(p.val)) return false;
+        return true;
+      }
+      case 'palindrome2': {
+        if (!isPal(p.p)) return false;
+        if (p.p === p.a) return false;
+        if (nearestPal(p.t - p.a, p.a) !== p.p) return false;
+        if (g.answerText !== String(p.p)) return false;
+        return true;
+      }
+      case 'palindrome3': {
+        if (!isPal(p.p)) return false;
+        if (nearestPal(p.t - (p.a + p.c), null) !== p.p) return false;
+        if (g.answerText !== String(p.p)) return false;
+        return true;
+      }
+      default:
+        return false;
+    }
+  }
+
+  const GENS = {
+    'sumdiff-big': genSumDiffBig,
+    'sumdiff-small': genSumDiffSmall,
+    'sumdiff-word': genSumDiffWord,
+    'three-multiple': genThreeMultiple,
+    'consecutive': genConsecutive,
+    'consecutive-even': genConsecutiveEven,
+    'palindrome2': genPalindrome2,
+    'palindrome3': genPalindrome3
+  };
+
+  const TYPE_LABEL = {
+    'sumdiff-big': '두 수의 합과 차 (큰 수가 조건)',
+    'sumdiff-small': '두 수의 합과 차 (작은 수가 조건)',
+    'sumdiff-word': '합과 차 서술형 (두 종류의 수)',
+    'three-multiple': '세 사람 — 한 사람이 두 배·세 배',
+    'consecutive': '연속하는 세 수',
+    'consecutive-even': '연속하는 세 짝수',
+    'palindrome2': '회문 세 자리 수 — 두 수의 합',
+    'palindrome3': '회문 세 자리 수 — 세 수의 합'
+  };
+
+  /* 5문제 생성: 검산을 통과한 문제만, 서로 다른 문제로 */
+  function genSet(type, n) {
+    n = n || 5;
+    const gen = GENS[type];
+    if (!gen) return [];
+    const out = [];
+    const seen = {};
+    let guard = 0;
+    while (out.length < n && guard < 600) {
+      guard++;
+      let g;
+      try { g = gen(); } catch (e) { continue; }
+      if (!g || !checkGen(g)) continue;
+      const sig = type + '|' + JSON.stringify(g.params) + '|' + g.stemHTML;
+      if (seen[sig]) continue;
+      seen[sig] = 1;
+      out.push(g);
+    }
+    return out;
+  }
+
+  global.WNGen = {
+    GENS: GENS, TYPE_LABEL: TYPE_LABEL, genSet: genSet, checkGen: checkGen,
+    PALS: PALS, nearestPal: nearestPal, isPal: isPal
+  };
+})(window);
+
+/* ==== app.js ==== */
+/* ============================================================
+   연우 오답노트 — 앱 본체
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------- 문제 데이터 */
+  const BUILTIN = [
+    {
+      id: 'w2-1', unit: '1. 덧셈과 뺄셈', page: '15', no: '2-1',
+      title: '두 수의 합과 차', type: 'sumdiff-big', badge: 'again',
+      stem: '㉮는 ㉯보다 <b>100</b>만큼 더 큰 수입니다. ㉮와 ㉯의 합이 <b>500</b>일 때 ㉮와 ㉯를 각각 구해 보세요.',
+      answerHTML: '㉮( <i class="bl"></i> ) &nbsp;&nbsp; ㉯( <i class="bl"></i> )',
+      answerText: '㉮ 300, ㉯ 200',
+      steps: [
+        '㉯ = (500 - 100) ÷ 2 = <b>200</b>',
+        '㉮ = 200 + 100 = <b>300</b>',
+        '확인: 300 + 200 = 500'
+      ]
+    },
+    {
+      id: 'w2-2', unit: '1. 덧셈과 뺄셈', page: '15', no: '2-2',
+      title: '두 수의 합과 차', type: 'sumdiff-small', badge: 'again',
+      stem: '㉮는 ㉯보다 <b>246</b>만큼 더 작은 수입니다. ㉮와 ㉯의 합이 <b>556</b>일 때 ㉮와 ㉯를 각각 구해 보세요.',
+      answerHTML: '㉮( <i class="bl"></i> ) &nbsp;&nbsp; ㉯( <i class="bl"></i> )',
+      answerText: '㉮ 155, ㉯ 401',
+      steps: [
+        '㉮ = (556 - 246) ÷ 2 = <b>155</b>',
+        '㉯ = 155 + 246 = <b>401</b>',
+        '확인: 155 + 401 = 556'
+      ]
+    },
+    {
+      id: 'w2-3', unit: '1. 덧셈과 뺄셈', page: '15', no: '2-3',
+      title: '합과 차 서술형', type: 'sumdiff-word', badge: 'again', essay: true,
+      stem: '어느 마을의 인구는 <b>581</b>명이고, 남자가 여자보다 <b>183</b>명 더 많습니다. 이 마을의 남자와 여자는 각각 몇 명인지 풀이 과정을 쓰고 답을 구해 보세요.',
+      answerHTML: '남자: <i class="bl"></i>명 &nbsp;&nbsp; 여자: <i class="bl"></i>명',
+      answerText: '남자 382명, 여자 199명',
+      steps: [
+        '(581 - 183) ÷ 2 = <b>199</b> → 여자 199명',
+        '남자 = 199 + 183 = <b>382</b>명',
+        '확인: 382 + 199 = 581'
+      ]
+    },
+    {
+      id: 'w2-4', unit: '1. 덧셈과 뺄셈', page: '15', no: '2-4',
+      title: '세 사람이 모은 것', type: 'three-multiple', badge: 'again',
+      stem: '예린, 준서, 현빈 세 사람이 모은 우표는 모두 <b>915</b>장입니다. 준서는 예린이보다 <b>145</b>장을 더 모았고, 현빈이는 준서의 <b>2</b>배만큼을 모았습니다. 현빈이가 모은 우표는 몇 장일까요?',
+      answerHTML: '( <i class="bl wide"></i> )장',
+      answerText: '530장',
+      steps: [
+        '예린이를 □라 하면 준서는 □+145, 현빈이는 (□+145)×2입니다.',
+        '모두 더하면 □×4 + 435 = 915 입니다.',
+        '□×4 = 480 이므로 □ = <b>120</b> 입니다.',
+        '그래서 예린 120장, 준서 265장, 현빈 530장입니다.'
+      ]
+    },
+    {
+      id: 'w7-3', unit: '1. 덧셈과 뺄셈', page: '25', no: '7-3',
+      title: '연속하는 세 수', type: 'consecutive', badge: 'again', essay: true,
+      stem: '연속하는 세 수의 합이 <b>903</b>일 때 연속하는 세 수 중에서 가장 큰 수를 구하려고 합니다. 풀이 과정을 쓰고 답을 구해 보세요.',
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '302',
+      steps: [
+        '903 ÷ 3 = <b>301</b> → 가운데 수는 301입니다.',
+        '연속하는 세 수는 300, 301, 302입니다.',
+        '가장 큰 수는 <b>302</b>입니다.'
+      ]
+    },
+    {
+      id: 'w7-4', unit: '1. 덧셈과 뺄셈', page: '25', no: '7-4',
+      title: '연속하는 세 짝수', type: 'consecutive-even', badge: 'again',
+      stem: '연속하는 세 짝수의 합이 <b>1020</b>일 때 연속하는 세 짝수 중에서 가장 작은 수는 얼마일까요?',
+      answerHTML: '( <i class="bl"></i> )',
+      answerText: '338',
+      steps: [
+        '1020 ÷ 3 = <b>340</b> → 가운데 짝수는 340입니다.',
+        '연속하는 세 짝수는 338, 340, 342입니다.',
+        '가장 작은 수는 <b>338</b>입니다.'
+      ]
+    },
+    {
+      id: 'w8-2', unit: '1. 덧셈과 뺄셈', page: '27', no: '8-2',
+      title: '회문 세 자리 수', type: 'palindrome2', badge: 'again',
+      stem: '□ 안의 수는 백의 자리 수와 일의 자리 수가 같은 세 자리 수입니다. 두 수의 합이 <b>999</b>에 가장 가까운 수가 되도록 □ 안에 알맞은 수를 구해 보세요.',
+      expr: '563 + <span class="sq">□</span>',
+      answerHTML: '( <i class="bl"></i> )',
+      answerText: '434',
+      steps: [
+        '999 - 563 = <b>436</b>',
+        '백의 자리 수와 일의 자리 수가 같은 세 자리 수 중 436에 가장 가까운 수는 <b>434</b>입니다.',
+        '확인: 563 + 434 = 997 (999와의 차 2)'
+      ]
+    },
+    {
+      id: 'w8-3', unit: '1. 덧셈과 뺄셈', page: '27', no: '8-3',
+      title: '회문 세 자리 수', type: 'palindrome3', badge: 'again',
+      stem: '□ 안의 수는 백의 자리 수와 일의 자리 수가 같은 세 자리 수입니다. 세 수의 합이 <b>800</b>에 가장 가까운 수가 되도록 □ 안에 알맞은 수를 구해 보세요.',
+      expr: '354 + <span class="sq">□</span> + 268',
+      answerHTML: '( <i class="bl"></i> )',
+      answerText: '181',
+      steps: [
+        '354 + 268 = <b>622</b>,  800 - 622 = <b>178</b>',
+        '백의 자리 수와 일의 자리 수가 같은 세 자리 수 중 178에 가장 가까운 수는 <b>181</b>입니다.',
+        '확인: 354 + 181 + 268 = 803 (800과의 차 3)'
+      ]
+    }
+  ];
+
+  /* ---------------------------------------------------------- 상태 */
+  const S = {
+    done: {}, custom: [], exSets: {}, ink: {},
+    curId: null, view: { kind: 'orig', idx: 0 }, filter: 'all',
+    tool: 'pen', color: '#23303c', width: 2.4,
+    inkLoaded: false
+  };
+  const LSKEY = 'yeonwoo-wrong-note-state-v1';
+
+  /* ---------------------------------------------------------- DOM */
+  const $ = function (id) { return document.getElementById(id); };
+  const el = {
+    progress: $('progress'), plist: $('plist'),
+    cntAll: $('cntAll'), cntTodo: $('cntTodo'), cntDone: $('cntDone'),
+    pTitle: $('pTitle'), unitLine: $('unitLine'), badge: $('badge'),
+    btnGen: $('btnGen'), btnAns: $('btnAns'), btnDel: $('btnDel'),
+    tabs: $('tabs'), paper: $('paper'), sheet: $('sheet'), cv: $('cv'),
+    ap: $('ap'), apVal: $('apVal'), apSteps: $('apSteps'), apClose: $('apClose'),
+    apDone: $('apDone'), apNext: $('apNext'),
+    btnUndo: $('btnUndo'), btnClear: $('btnClear'),
+    mAdd: $('mAdd'), mBackup: $('mBackup')
+  };
+  const ctx = el.cv.getContext('2d');
+  let W = 0, H = 0;
+
+  /* ---------------------------------------------------------- 유틸 */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function plain(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function allProblems() { return BUILTIN.concat(S.custom); }
+  function findProblem(id) {
+    const all = allProblems();
+    for (let i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+  let toastTimer = null;
+  function toast(msg) {
+    let t = document.getElementById('toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toast';
+      t.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;' +
+        'background:rgba(35,48,60,.94);color:#fff;font-size:14px;font-weight:700;padding:11px 18px;' +
+        'border-radius:999px;box-shadow:0 8px 24px rgba(20,14,4,.28);max-width:86%;text-align:center;' +
+        'pointer-events:none;transition:opacity .2s;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.style.opacity = '0'; }, 1900);
+  }
+
+  /* ---------------------------------------------------------- 저장 (localStorage) */
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(LSKEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  let saveTimer = null;
+  function saveState() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(LSKEY, JSON.stringify({
+          done: S.done, custom: S.custom, exSets: S.exSets,
+          sel: S.curId, filter: S.filter
+        }));
+      } catch (e) { /* 저장 공간이 모자라면 조용히 넘어간다 */ }
+    }, 120);
+  }
+
+  /* ---------------------------------------------------------- 저장 (IndexedDB 필기) */
+  let dbPromise = null;
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function (resolve) {
+      let req;
+      try { req = indexedDB.open('yeonwoo-wrong-note-v1', 1); }
+      catch (e) { resolve(null); return; }
+      req.onupgradeneeded = function () {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('ink')) db.createObjectStore('ink');
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { resolve(null); };
+      req.onblocked = function () { resolve(null); };
+    });
+    return dbPromise;
+  }
+  function inkGetAll() {
+    return openDB().then(function (db) {
+      const out = {};
+      if (!db) {
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.indexOf('wn-ink:') === 0) {
+              try { out[k.slice(7)] = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {}
+            }
+          }
+        } catch (e) {}
+        return out;
+      }
+      return new Promise(function (resolve) {
+        try {
+          const r = db.transaction('ink', 'readonly').objectStore('ink').openCursor();
+          r.onsuccess = function () {
+            const c = r.result;
+            if (c) { out[c.key] = c.value; c.continue(); }
+            else resolve(out);
+          };
+          r.onerror = function () { resolve(out); };
+        } catch (e) { resolve(out); }
+      });
+    });
+  }
+  function inkPut(key, val) {
+    return openDB().then(function (db) {
+      if (!db) {
+        try { localStorage.setItem('wn-ink:' + key, JSON.stringify(val)); } catch (e) {}
+        return;
+      }
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction('ink', 'readwrite');
+          tx.objectStore('ink').put(val, key);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { resolve(); };
+        } catch (e) { resolve(); }
+      });
+    });
+  }
+  function inkDel(key) {
+    return openDB().then(function (db) {
+      if (!db) { try { localStorage.removeItem('wn-ink:' + key); } catch (e) {} return; }
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction('ink', 'readwrite');
+          tx.objectStore('ink').delete(key);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { resolve(); };
+        } catch (e) { resolve(); }
+      });
+    });
+  }
+  function inkClearAll() {
+    return openDB().then(function (db) {
+      if (!db) {
+        try {
+          const del = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.indexOf('wn-ink:') === 0) del.push(k);
+          }
+          del.forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
+        return;
+      }
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction('ink', 'readwrite');
+          tx.objectStore('ink').clear();
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { resolve(); };
+        } catch (e) { resolve(); }
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------- 현재 화면 계산 */
+  function curProblem() {
+    return findProblem(S.curId) || allProblems()[0] || null;
+  }
+  function currentKey() {
+    const p = curProblem();
+    if (!p) return '';
+    if (S.view.kind === 'ex') {
+      const set = S.exSets[p.id];
+      if (set) return 'p:' + p.id + ':e' + set.serial + ':' + S.view.idx;
+    }
+    return 'p:' + p.id;
+  }
+  function currentView() {
+    const p = curProblem();
+    if (!p) return null;
+    if (S.view.kind === 'ex') {
+      const set = S.exSets[p.id];
+      const it = set && set.items ? set.items[S.view.idx] : null;
+      if (it) {
+        return {
+          isEx: true, p: p, idx: S.view.idx,
+          h1: '응용 ' + (S.view.idx + 1),
+          sub: p.no + ' · ' + p.title,
+          badgeText: '응용문제', badgeClass: 'ex',
+          unitLine: p.unit + (p.page ? ' · ' + p.page + '쪽' : ''),
+          stem: it.stemHTML, expr: it.expr || '', essay: !!it.essay,
+          answerHTML: it.answerHTML, answerText: it.answerText, steps: it.steps
+        };
+      }
+    }
+    return {
+      isEx: false, p: p,
+      h1: p.no, sub: p.title,
+      badgeText: p.badge === 'custom' ? '직접 추가' : '다시 풀기',
+      badgeClass: p.badge === 'custom' ? 'mini' : 'again',
+      unitLine: p.unit + (p.page ? ' · ' + p.page + '쪽' : ''),
+      stem: p.stem, expr: p.expr || '', essay: !!p.essay,
+      answerHTML: p.answerHTML, answerText: p.answerText, steps: p.steps
+    };
+  }
+
+  /* ---------------------------------------------------------- 목록 */
+  function renderList() {
+    const all = allProblems();
+    let doneN = 0;
+    for (let i = 0; i < all.length; i++) if (S.done[all[i].id]) doneN++;
+    el.progress.textContent = doneN + ' / ' + all.length + ' 해결';
+    el.cntAll.textContent = all.length;
+    el.cntDone.textContent = doneN;
+    el.cntTodo.textContent = all.length - doneN;
+
+    const shown = all.filter(function (p) {
+      if (S.filter === 'done') return !!S.done[p.id];
+      if (S.filter === 'todo') return !S.done[p.id];
+      return true;
+    });
+
+    let html = '';
+    let lastGroup = null;
+    shown.forEach(function (p) {
+      const g = p.unit + '|' + p.page;
+      if (g !== lastGroup) {
+        if (lastGroup !== null) html += '</div>';
+        html += '<div class="ugroup"><div class="uhead">' + esc(p.unit) +
+          (p.page ? '<span class="pg">' + esc(p.page) + '쪽</span>' : '') + '</div>';
+        lastGroup = g;
+      }
+      html += '<button class="pitem' + (S.curId === p.id ? ' sel' : '') + (S.done[p.id] ? ' done' : '') +
+        '" data-id="' + esc(p.id) + '">' +
+        '<span class="pno">' + esc(p.no) + '</span>' +
+        '<span class="ptxt">' + esc(plain(p.stem)) + '</span>' +
+        '<span class="pmark">' + (S.done[p.id] ? '✅' : '') + '</span>' +
+        '</button>';
+    });
+    if (lastGroup !== null) html += '</div>';
+    if (!shown.length) html = '<div class="uhead" style="padding:18px 8px">표시할 문제가 없어요</div>';
+    el.plist.innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------- 문제 화면 */
+  function renderSheet() {
+    const v = currentView();
+    if (!v) return;
+
+    el.pTitle.innerHTML = esc(v.h1) + ' <small>' + esc(v.sub) + '</small>';
+    el.unitLine.textContent = v.unitLine;
+    el.badge.textContent = v.badgeText;
+    el.badge.className = 'badge ' + v.badgeClass;
+
+    el.paper.innerHTML =
+      '<div class="stem">' +
+        '<span class="no">' + esc(v.isEx ? String(v.idx + 1) : v.p.no) + '</span>' +
+        (v.isEx ? '<span class="tag">응용</span>' : '') +
+        v.stem +
+      '</div>' +
+      (v.expr ? '<div class="expr"><div class="bx">' + v.expr + '</div></div>' : '') +
+      (v.essay ? '<div class="essay"><span class="lab">풀이</span><div class="lines"></div></div>' : '') +
+      '<div class="ansline">' + v.answerHTML + '</div>' +
+      '<div class="work"></div>';
+
+    el.btnAns.textContent = '정답 확인';
+    el.btnAns.classList.remove('on');
+    el.ap.hidden = true;
+    el.btnGen.disabled = !v.p.type || !window.WNGen.GENS[v.p.type];
+    el.btnGen.textContent = (v.p.type && S.exSets[v.p.id] && S.view.kind === 'orig') ? '🔄 응용문제 다시' : '✨ 응용문제 5개';
+    el.btnGen.style.opacity = el.btnGen.disabled ? '.45' : '';
+    if (el.btnDel) el.btnDel.hidden = !(v.p.badge === 'custom');
+
+    renderTabs();
+    fitCanvas();
+    repaint();
+  }
+
+  function renderTabs() {
+    const p = curProblem();
+    const set = p && S.exSets[p.id];
+    if (!set || !set.items) { el.tabs.hidden = true; el.tabs.innerHTML = ''; return; }
+    el.tabs.hidden = false;
+    let html = '<button class="tab' + (S.view.kind === 'orig' ? ' on' : '') + '" data-tab="orig">원래 문제</button>';
+    set.items.forEach(function (it, i) {
+      html += '<button class="tab' + (S.view.kind === 'ex' && S.view.idx === i ? ' on' : '') +
+        '" data-tab="' + i + '">응용 ' + (i + 1) + '</button>';
+    });
+    html += '<button class="tab again" data-tab="regen">🔄 새 5개</button>';
+    el.tabs.innerHTML = html;
+  }
+
+  /* ---------------------------------------------------------- 캔버스 */
+  function fitCanvas() {
+    const r = el.sheet.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width));
+    const h = Math.max(1, Math.round(r.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    if (Math.round(r.width) === W && Math.round(r.height) === H &&
+        el.cv.width === Math.round(w * dpr)) return;
+    W = r.width; H = r.height;
+    el.cv.width = Math.round(w * dpr);
+    el.cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    repaint();
+  }
+
+  function inkFor(key) {
+    if (!S.ink[key]) S.ink[key] = [];
+    return S.ink[key];
+  }
+
+  function strokeStyle(st) {
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (st.t === 'e') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = '#000';
+      ctx.fillStyle = '#000';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = st.c;
+      ctx.fillStyle = st.c;
+    }
+    ctx.lineWidth = st.w;
+  }
+
+  function paintStroke(st) {
+    const d = st.d || [];
+    if (d.length < 2) return;
+    ctx.save();
+    strokeStyle(st);
+    const n = d.length / 2;
+    if (n === 1) {
+      ctx.beginPath();
+      ctx.arc(d[0] * W, d[1] * H, Math.max(0.8, st.w / 2), 0, Math.PI * 2);
+      ctx.fill();
+    } else if (n === 2) {
+      ctx.beginPath();
+      ctx.moveTo(d[0] * W, d[1] * H);
+      ctx.lineTo(d[2] * W, d[3] * H);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(d[0] * W, d[1] * H);
+      for (let i = 1; i < n - 1; i++) {
+        const px = d[i * 2] * W, py = d[i * 2 + 1] * H;
+        const qx = d[(i + 1) * 2] * W, qy = d[(i + 1) * 2 + 1] * H;
+        ctx.quadraticCurveTo(px, py, (px + qx) / 2, (py + qy) / 2);
+      }
+      ctx.lineTo(d[(n - 1) * 2] * W, d[(n - 1) * 2 + 1] * H);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function repaint() {
+    ctx.clearRect(0, 0, W, H);
+    const list = S.ink[currentKey()] || [];
+    for (let i = 0; i < list.length; i++) paintStroke(list[i]);
+    el.btnUndo.disabled = list.length === 0;
+    el.btnClear.disabled = list.length === 0;
+  }
+
+  let cur = null;
+  let saveTimer2 = null;
+  function scheduleInkSave(key) {
+    clearTimeout(saveTimer2);
+    saveTimer2 = setTimeout(function () { inkPut(key, S.ink[key] || []); }, 260);
+  }
+
+  function pos(e) {
+    const r = el.cv.getBoundingClientRect();
+    let x = (e.clientX - r.left) / r.width;
+    let y = (e.clientY - r.top) / r.height;
+    if (x < 0) x = 0; if (x > 1) x = 1;
+    if (y < 0) y = 0; if (y > 1) y = 1;
+    return [x, y];
+  }
+
+  function onDown(e) {
+    if (cur) return;
+    if (e.pointerType === 'touch' && e.isPrimary === false) return;
+    e.preventDefault();
+    const key = currentKey();
+    if (!key) return;
+    try { el.cv.setPointerCapture(e.pointerId); } catch (err) {}
+    const st = {
+      t: S.tool === 'eraser' ? 'e' : 'p',
+      c: S.color,
+      w: S.tool === 'eraser' ? S.width * 3.4 : S.width,
+      d: []
+    };
+    const p = pos(e);
+    st.d.push(p[0], p[1]);
+    inkFor(key).push(st);
+    cur = { key: key, st: st };
+  }
+
+  function onMove(e) {
+    if (!cur) return;
+    e.preventDefault();
+    const st = cur.st;
+    const pts = (e.getCoalescedEvents ? e.getCoalescedEvents() : null) || [e];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pos(pts[i]);
+      const d = st.d;
+      const n = d.length / 2;
+      const lx = d[d.length - 2], ly = d[d.length - 1];
+      if (Math.abs(p[0] - lx) < 0.0004 && Math.abs(p[1] - ly) < 0.0004) continue;
+      d.push(p[0], p[1]);
+      const m = n + 1;
+      ctx.save();
+      strokeStyle(st);
+      if (m === 2) {
+        ctx.beginPath();
+        ctx.moveTo(d[0] * W, d[1] * H);
+        ctx.lineTo(d[2] * W, d[3] * H);
+        ctx.stroke();
+      } else {
+        const p1x = d[(m - 2) * 2] * W, p1y = d[(m - 2) * 2 + 1] * H;
+        const p2x = d[(m - 1) * 2] * W, p2y = d[(m - 1) * 2 + 1] * H;
+        const p0x = d[(m - 3) * 2] * W, p0y = d[(m - 3) * 2 + 1] * H;
+        ctx.beginPath();
+        ctx.moveTo((p0x + p1x) / 2, (p0y + p1y) / 2);
+        ctx.quadraticCurveTo(p1x, p1y, (p1x + p2x) / 2, (p1y + p2y) / 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function onUp(e) {
+    if (!cur) return;
+    const key = cur.key;
+    cur = null;
+    el.btnUndo.disabled = false;
+    el.btnClear.disabled = false;
+    scheduleInkSave(key);
+  }
+
+  /* ---------------------------------------------------------- 정답 패널 */
+  function openAnswer() {
+    const v = currentView();
+    if (!v) return;
+    el.apVal.textContent = v.answerText;
+    el.apSteps.innerHTML = (v.steps || []).map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    el.ap.hidden = false;
+    el.btnAns.classList.add('on');
+    el.btnAns.textContent = '정답 닫기';
+    el.apDone.hidden = v.isEx;
+    el.apNext.hidden = !v.isEx;
+    if (v.isEx) {
+      el.apNext.textContent = (v.idx < 4) ? '다음 응용문제 →' : '원래 문제로 ↩';
+    } else {
+      const done = !!S.done[v.p.id];
+      el.apDone.textContent = done ? '완료 취소' : '해결 완료 ✅';
+    }
+  }
+  function closeAnswer() {
+    el.ap.hidden = true;
+    el.btnAns.classList.remove('on');
+    el.btnAns.textContent = '정답 확인';
+  }
+
+  /* ---------------------------------------------------------- 응용문제 */
+  function generateSet() {
+    const p = curProblem();
+    if (!p) return;
+    if (!p.type || !window.WNGen.GENS[p.type]) { toast('이 문제는 응용문제 유형이 없어요'); return; }
+    const items = window.WNGen.genSet(p.type, 5);
+    if (items.length < 5) { toast('문제를 만들지 못했어요. 한 번 더 눌러 주세요.'); return; }
+    const prev = S.exSets[p.id];
+    const serial = (prev && prev.serial ? prev.serial : 0) + 1;
+    if (prev) {
+      for (let i = 0; i < 8; i++) {
+        const k = 'p:' + p.id + ':e' + prev.serial + ':' + i;
+        if (S.ink[k]) { delete S.ink[k]; inkDel(k); }
+      }
+    }
+    S.exSets[p.id] = { serial: serial, type: p.type, items: items };
+    S.view = { kind: 'ex', idx: 0 };
+    saveState();
+    renderTabs(); renderSheet(); renderList();
+    toast('응용문제 5개를 만들었어요 ✨');
+  }
+
+  /* ---------------------------------------------------------- 이벤트 */
+  function bind() {
+    el.plist.addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('.pitem') : null;
+      if (!btn) return;
+      const id = btn.getAttribute('data-id');
+      if (!id) return;
+      S.curId = id;
+      S.view = { kind: 'orig', idx: 0 };
+      saveState();
+      renderList(); renderSheet();
+    });
+
+    document.querySelector('.filters').addEventListener('click', function (e) {
+      const c = e.target.closest ? e.target.closest('.chip') : null;
+      if (!c) return;
+      S.filter = c.getAttribute('data-filter');
+      [].forEach.call(document.querySelectorAll('.filters .chip'), function (x) {
+        x.classList.toggle('on', x === c);
+      });
+      saveState();
+      renderList();
+    });
+
+    el.tabs.addEventListener('click', function (e) {
+      const t = e.target.closest ? e.target.closest('.tab') : null;
+      if (!t) return;
+      const v = t.getAttribute('data-tab');
+      if (v === 'regen') { generateSet(); return; }
+      if (v === 'orig') S.view = { kind: 'orig', idx: 0 };
+      else S.view = { kind: 'ex', idx: parseInt(v, 10) || 0 };
+      renderTabs(); renderSheet();
+    });
+
+    el.btnGen.addEventListener('click', generateSet);
+
+    el.btnAns.addEventListener('click', function () {
+      if (el.ap.hidden) openAnswer(); else closeAnswer();
+    });
+    el.apClose.addEventListener('click', closeAnswer);
+
+    el.apDone.addEventListener('click', function () {
+      const v = currentView();
+      if (!v || v.isEx) return;
+      const id = v.p.id;
+      if (S.done[id]) { delete S.done[id]; }
+      else { S.done[id] = true; toast('잘했어요! 이 문제 해결 ✅'); }
+      saveState();
+      renderList();
+      const done = !!S.done[id];
+      el.apDone.textContent = done ? '완료 취소' : '해결 완료 ✅';
+    });
+
+    el.apNext.addEventListener('click', function () {
+      const v = currentView();
+      if (!v || !v.isEx) return;
+      if (v.idx < 4) { S.view = { kind: 'ex', idx: v.idx + 1 }; }
+      else { S.view = { kind: 'orig', idx: 0 }; }
+      closeAnswer();
+      renderTabs(); renderSheet();
+    });
+
+    document.querySelector('.tools').addEventListener('click', function (e) {
+      const t = e.target.closest ? e.target.closest('button') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-tool')) {
+        S.tool = t.getAttribute('data-tool');
+        [].forEach.call(document.querySelectorAll('[data-tool]'), function (x) {
+          x.classList.toggle('on', x === t);
+        });
+      } else if (t.hasAttribute('data-color')) {
+        S.color = t.getAttribute('data-color');
+        S.tool = 'pen';
+        [].forEach.call(document.querySelectorAll('[data-color]'), function (x) {
+          x.classList.toggle('on', x === t);
+        });
+        [].forEach.call(document.querySelectorAll('[data-tool]'), function (x) {
+          x.classList.toggle('on', x.getAttribute('data-tool') === 'pen');
+        });
+      } else if (t.hasAttribute('data-width')) {
+        S.width = parseFloat(t.getAttribute('data-width'));
+        [].forEach.call(document.querySelectorAll('[data-width]'), function (x) {
+          x.classList.toggle('on', x === t);
+        });
+      }
+    });
+
+    el.btnUndo.addEventListener('click', function () {
+      const key = currentKey();
+      const arr = S.ink[key];
+      if (arr && arr.length) {
+        arr.pop();
+        repaint();
+        scheduleInkSave(key);
+      }
+    });
+    el.btnClear.addEventListener('click', function () {
+      const key = currentKey();
+      if (!S.ink[key] || !S.ink[key].length) return;
+      if (!confirm('이 화면의 필기를 모두 지울까요?')) return;
+      S.ink[key] = [];
+      repaint();
+      scheduleInkSave(key);
+    });
+
+    el.cv.addEventListener('pointerdown', onDown);
+    el.cv.addEventListener('pointermove', onMove, { passive: false });
+    el.cv.addEventListener('pointerup', onUp);
+    el.cv.addEventListener('pointercancel', onUp);
+    el.cv.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse' && cur) onUp(e);
+    });
+
+    window.addEventListener('resize', function () { fitCanvas(); });
+    window.addEventListener('orientationchange', function () { setTimeout(fitCanvas, 220); });
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { fitCanvas(); }).observe(el.sheet);
+    }
+
+    if (el.btnDel) el.btnDel.addEventListener('click', function () {
+      const p = curProblem();
+      if (!p || p.badge !== 'custom') return;
+      if (!confirm('이 문제를 삭제할까요? 필기도 함께 지워져요.')) return;
+      S.custom = S.custom.filter(function (x) { return x.id !== p.id; });
+      delete S.done[p.id];
+      delete S.exSets[p.id];
+      Object.keys(S.ink).forEach(function (k) {
+        if (k.indexOf('p:' + p.id) === 0) { delete S.ink[k]; inkDel(k); }
+      });
+      const rest = allProblems();
+      S.curId = rest[0] ? rest[0].id : null;
+      S.view = { kind: 'orig', idx: 0 };
+      saveState(); renderList(); renderSheet();
+      toast('문제를 삭제했어요');
+    });
+
+    $('btnAdd').addEventListener('click', openAdd);
+    $('btnBackup').addEventListener('click', openBackup);
+    [].forEach.call(document.querySelectorAll('[data-close]'), function (b) {
+      b.addEventListener('click', function () {
+        const id = b.getAttribute('data-close');
+        $(id).hidden = true;
+      });
+    });
+    [el.mAdd, el.mBackup].forEach(function (m) {
+      m.addEventListener('click', function (e) {
+        if (e.target === m) m.hidden = true;
+      });
+    });
+
+    $('fSave').addEventListener('click', saveCustom);
+    $('bkExport').addEventListener('click', exportJSON);
+    $('bkImportBtn').addEventListener('click', function () { $('bkFile').click(); });
+    $('bkFile').addEventListener('change', importJSON);
+    $('syncCopy').addEventListener('click', copySync);
+    $('bkReset').addEventListener('click', resetAll);
+  }
+
+  /* ---------------------------------------------------------- 문제 추가 */
+  function openAdd() {
+    const sel = $('fType');
+    if (!sel.options.length) {
+      let html = '<option value="">응용문제 없음</option>';
+      Object.keys(window.WNGen.TYPE_LABEL).forEach(function (k) {
+        html += '<option value="' + k + '">' + esc(window.WNGen.TYPE_LABEL[k]) + '</option>';
+      });
+      sel.innerHTML = html;
+    }
+    $('fTitle').value = '';
+    $('fUnit').value = '';
+    $('fPage').value = '';
+    $('fNo').value = '';
+    $('fText').value = '';
+    $('fAns').value = '';
+    $('fSteps').value = '';
+    el.mAdd.hidden = false;
+    setTimeout(function () { $('fText').focus(); }, 60);
+  }
+
+  function saveCustom() {
+    const text = $('fText').value.trim();
+    const ans = $('fAns').value.trim();
+    if (!text) { alert('문제 내용을 적어 주세요.'); return; }
+    if (!ans) { alert('정답을 적어 주세요.'); return; }
+    const type = $('fType').value;
+    const p = {
+      id: 'c' + Date.now(),
+      unit: $('fUnit').value.trim() || '내가 추가한 문제',
+      page: $('fPage').value.trim(),
+      no: $('fNo').value.trim() || '추가',
+      title: $('fTitle').value.trim() || (type ? (window.WNGen.TYPE_LABEL[type] || '직접 추가') : '직접 추가한 문제'),
+      type: type || '',
+      badge: 'custom',
+      stem: esc(text).replace(/\n/g, '<br>'),
+      answerHTML: '<i class="bl wide"></i>',
+      answerText: ans,
+      steps: $('fSteps').value.split('\n').map(function (s) { return esc(s.trim()); }).filter(Boolean)
+    };
+    if (!p.steps.length) p.steps = ['정답: ' + esc(ans)];
+    S.custom.push(p);
+    S.curId = p.id;
+    S.view = { kind: 'orig', idx: 0 };
+    saveState();
+    el.mAdd.hidden = true;
+    renderList(); renderSheet();
+    toast('문제를 추가했어요');
+  }
+
+  /* ---------------------------------------------------------- 백업 */
+  function b64e(s) {
+    return btoa(unescape(encodeURIComponent(s)))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64d(s) {
+    let t = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    return decodeURIComponent(escape(atob(t)));
+  }
+  function payload(withInk) {
+    const o = {
+      app: 'yeonwoo-wrong-note', v: 1,
+      savedAt: new Date().toISOString(),
+      state: { done: S.done, custom: S.custom, exSets: S.exSets }
+    };
+    if (withInk) o.ink = S.ink;
+    return o;
+  }
+
+  /* 링크(#sync=)에는 푼 문제와 추가한 문제, 필기만 담는다 — 응용문제는 다시 뽑으면 된다 */
+  function syncPayload(withInk) {
+    const o = {
+      app: 'yeonwoo-wrong-note', v: 1,
+      savedAt: new Date().toISOString(),
+      state: { done: S.done, custom: S.custom, exSets: {} }
+    };
+    if (withInk) o.ink = S.ink;
+    return o;
+  }
+
+  function openBackup() {
+    const all = allProblems();
+    let doneN = 0;
+    for (let i = 0; i < all.length; i++) if (S.done[all[i].id]) doneN++;
+    let inkN = 0;
+    Object.keys(S.ink).forEach(function (k) { if (S.ink[k] && S.ink[k].length) inkN++; });
+    $('bkStat').textContent = '문제 ' + all.length + '개 · 푼 문제 ' + doneN + '개 · 필기 ' + inkN +
+      '쪽 · 직접 추가 ' + S.custom.length + '개';
+
+    let link = location.origin + location.pathname + '#sync=' + b64e(JSON.stringify(syncPayload(true)));
+    let note = '';
+    if (link.length > 4500) {
+      link = location.origin + location.pathname + '#sync=' + b64e(JSON.stringify(syncPayload(false)));
+      note = ' (필기는 링크가 너무 길어 담지 않았어요 — 필기까지 옮기려면 JSON 파일을 쓰세요.)';
+    }
+    $('syncLink').value = link;
+    el.mBackup.hidden = false;
+    if (note) {
+      $('syncLink').value = link;
+      toast('필기는 링크에 담지 못했어요' + note);
+    }
+  }
+
+  function exportJSON() {
+    const data = JSON.stringify(payload(true), null, 1);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    a.href = url;
+    a.download = '연우-오답노트-' + stamp + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1200);
+    toast('JSON 파일로 저장했어요');
+  }
+
+  function applyData(data) {
+    const st = data.state || {};
+    S.done = st.done || {};
+    S.custom = st.custom || [];
+    S.exSets = st.exSets || {};
+    if (data.ink && typeof data.ink === 'object') S.ink = data.ink;
+    const all = allProblems();
+    if (!findProblem(S.curId)) S.curId = all[0] ? all[0].id : null;
+    S.view = { kind: 'orig', idx: 0 };
+    saveState();
+    Object.keys(S.ink).forEach(function (k) { inkPut(k, S.ink[k]); });
+    renderList(); renderSheet();
+  }
+
+  function importJSON(e) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      let data = null;
+      try { data = JSON.parse(String(reader.result)); } catch (err) { alert('파일을 읽지 못했어요.'); return; }
+      if (!data || data.app !== 'yeonwoo-wrong-note') { alert('연우 오답노트 백업 파일이 아니에요.'); return; }
+      const n = data.state ? Object.keys(data.state.done || {}).length : 0;
+      if (!confirm('지금 이 기기의 기록을 백업 파일 내용으로 바꿀까요? (푼 문제 ' + n + '개)')) return;
+      applyData(data);
+      el.mBackup.hidden = true;
+      toast('불러왔어요');
+    };
+    reader.readAsText(f);
+    e.target.value = '';
+  }
+
+  function copySync() {
+    const box = $('syncLink');
+    box.focus();
+    box.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!ok && navigator.clipboard) {
+      navigator.clipboard.writeText(box.value).then(function () { toast('링크를 복사했어요'); },
+        function () { toast('길게 눌러 직접 복사해 주세요'); });
+      return;
+    }
+    toast(ok ? '링크를 복사했어요' : '길게 눌러 직접 복사해 주세요');
+  }
+
+  function resetAll() {
+    if (!confirm('추가한 문제·완료 표시·필기를 모두 지우고 처음 상태로 돌리시겠어요?')) return;
+    try { localStorage.removeItem(LSKEY); } catch (e) {}
+    inkClearAll().then(function () { location.reload(); });
+  }
+
+  function checkSyncHash() {
+    const h = location.hash || '';
+    if (h.indexOf('#sync=') !== 0) return;
+    let data = null;
+    try { data = JSON.parse(b64d(h.slice(6))); } catch (e) { return; }
+    if (!data || data.app !== 'yeonwoo-wrong-note') { return; }
+    const n = data.state ? Object.keys(data.state.done || {}).length : 0;
+    const extra = data.ink ? '필기까지' : '푼 문제 기록만';
+    const ok = confirm('이 링크의 오답노트 기록(' + extra + ', 푼 문제 ' + n + '개)으로 이 기기의 기록을 바꿀까요?');
+    history.replaceState(null, '', location.pathname + location.search);
+    if (ok) applyData(data);
+  }
+
+  /* ---------------------------------------------------------- 시작 */
+  function boot() {
+    const st = loadState();
+    S.done = st.done || {};
+    S.custom = st.custom || [];
+    S.exSets = st.exSets || {};
+    S.filter = st.filter || 'all';
+    const all = allProblems();
+    S.curId = (st.sel && findProblem(st.sel)) ? st.sel : (all[0] ? all[0].id : null);
+
+    [].forEach.call(document.querySelectorAll('.filters .chip'), function (x) {
+      x.classList.toggle('on', x.getAttribute('data-filter') === S.filter);
+    });
+
+    bind();
+    renderList();
+    renderSheet();
+
+    inkGetAll().then(function (ink) {
+      /* 불러오기 전에 그린 획이 있으면 함께 남긴다 */
+      const drawn = S.ink;
+      S.ink = ink || {};
+      Object.keys(drawn).forEach(function (k) { if (!S.ink[k]) S.ink[k] = drawn[k]; });
+      S.inkLoaded = true;
+      repaint();
+      checkSyncHash();
+    });
+  }
+
+  window.WN = {
+    S: S, BUILTIN: BUILTIN,
+    currentKey: currentKey, currentView: currentView,
+    genSet: function (type) { return window.WNGen.genSet(type, 5); },
+    renderSheet: renderSheet, renderList: renderList,
+    setView: function (id, kind, idx) {
+      S.curId = id; S.view = { kind: kind || 'orig', idx: idx || 0 };
+      renderList(); renderSheet();
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+</script>
+</body>
+</html>
