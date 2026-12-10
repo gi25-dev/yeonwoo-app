@@ -1451,12 +1451,16 @@ function mRowHtml(o){
 }
 /* ---------------- 할 일 → 학습 앱·사이트 바로가기 ---------------- */
 var LKEY = 'yeonwoo-study-planner-links-v1';
+var LSEEDKEY = 'yeonwoo-study-planner-links-seed-v1';   /* 새 기본 연결을 이미 한 번 끼워 넣었는지 적어 두는 곳 */
 var DEF_LINKS = [
-  {kw:'영어단어', sub:'영어', name:"Lina's April", url:'https://gi25-dev.github.io/yeonwoo-app/april/'},
-  {kw:'영어책',   sub:'영어', name:'유튜브', url:'https://www.youtube.com/'},
-  {kw:'미교리',   sub:'영어', name:'길벗스쿨 e클래스', url:'https://eclass.gilbut.co.kr/book/streaming?GEB_IDX=GEB100000143#'},
-  {kw:'예설라',   sub:'학원 복습, 숙제', name:'예설라 AI', url:'https://apps.apple.com/kr/app/id6754583063'}
+  {id:'lina',      kw:'영어단어', sub:'영어', name:"Lina's April", url:'https://gi25-dev.github.io/yeonwoo-app/april/'},
+  {id:'youtube',   kw:'영어책',   sub:'영어', name:'유튜브', url:'https://www.youtube.com/'},
+  {id:'gilbut',    kw:'미교리',   sub:'영어', name:'길벗스쿨 e클래스', url:'https://eclass.gilbut.co.kr/book/streaming?GEB_IDX=GEB100000143#'},
+  {id:'yesulra',   kw:'예설라',   sub:'학원 복습, 숙제', name:'예설라 AI', url:'https://apps.apple.com/kr/app/id6754583063'},
+  {id:'wrongnote', kw:'오답노트', sub:'수학', name:'연우 오답노트', url:'https://gi25-dev.github.io/yeonwoo-app/wrong-note/'}
 ];
+/* 이 업데이트 전판의 기본 연결 넷 — 예전에 저장해 둔 목록에는 이미 한 번 들어갔던 것으로 본다 */
+var OLD_DEF_IDS = ['lina','youtube','gilbut','yesulra'];
 var LINKS = [];      /* 지금 쓰는 연결 목록 */
 var LNK = null;      /* 설정 창에서 고치는 중인 목록 (저장 전) */
 var LNKPRE = '';     /* 설정 창을 열 때 고른 할 일 내용 */
@@ -1473,7 +1477,7 @@ function loadLinks(){
   var raw = null, arr = null;
   try { raw = localStorage.getItem(LKEY); } catch(e){ raw = null; }
   if (raw) { try { arr = JSON.parse(raw); } catch(e){ arr = null; } }
-  if (!Array.isArray(arr)) { LINKS = cloneLinks(DEF_LINKS); return; }
+  if (!Array.isArray(arr)) { LINKS = cloneLinks(DEF_LINKS); markAllDefaultsSeeded(); return; }
   var out = [], i, x, kw, name, url;
   for (i = 0; i < arr.length; i++) {
     x = arr[i];
@@ -1485,9 +1489,59 @@ function loadLinks(){
     out.push({kw:kw, sub:String(x.sub || ''), name:name, url:url});
   }
   LINKS = out;
+  mergeNewDefaults();
 }
 function saveLinks(){
   try { localStorage.setItem(LKEY, JSON.stringify(LINKS)); } catch(e){}
+}
+function normUrl(s){
+  return String(s == null ? '' : s).replace(/^https?:\/\//i, '').replace(/\/+$/, '').toLowerCase();
+}
+function sameLink(a, b){
+  return normUrl(a.url) === normUrl(b.url);
+}
+function readSeed(){
+  var raw = null, a = null, out = [], i;
+  try { raw = localStorage.getItem(LSEEDKEY); } catch(e){ raw = null; }
+  if (raw) { try { a = JSON.parse(raw); } catch(e){ a = null; } }
+  if (!Array.isArray(a)) return null;      /* null = 이 업데이트 전부터 쓰던 목록 */
+  for (i = 0; i < a.length; i++) if (typeof a[i] === 'string') out.push(a[i]);
+  return out;
+}
+function saveSeed(a){
+  try { localStorage.setItem(LSEEDKEY, JSON.stringify(a)); } catch(e){}
+}
+function markAllDefaultsSeeded(){
+  var a = readSeed() || [], i, D;
+  for (i = 0; i < DEF_LINKS.length; i++) {
+    D = DEF_LINKS[i];
+    if (a.indexOf(D.id) < 0) a.push(D.id);
+  }
+  saveSeed(a);
+}
+/* 저장된 목록에 아직 없는 새 기본 연결만 한 번 끼워 넣는다.
+   예전 목록(시드 기록 없음)에서는 기존 기본 넷을 '이미 넣음'으로만 쳐서
+   사용자가 일부러 지우거나 고쳐 둔 항목은 그대로 둔다. */
+function mergeNewDefaults(){
+  var seed = readSeed(), had = {}, changed = false, i, D;
+  if (!seed) seed = OLD_DEF_IDS.slice(0);
+  for (i = 0; i < seed.length; i++) had[seed[i]] = 1;
+  for (i = 0; i < DEF_LINKS.length; i++) {
+    D = DEF_LINKS[i];
+    if (had[D.id]) continue;
+    had[D.id] = 1; seed.push(D.id); changed = true;
+    if (!LINKS.length) continue;        /* 연결을 일부러 다 지워 둔 목록에는 끼워 넣지 않는다 */
+    if (hasSameLink(D)) continue;       /* 같은 주소·찾는 말이 이미 있으면 두 번 넣지 않는다 */
+    LINKS.push({kw:D.kw, sub:D.sub, name:D.name, url:D.url});
+  }
+  saveSeed(seed);
+  if (changed) saveLinks();
+  return changed;
+}
+function hasSameLink(D){
+  var u = normUrl(D.url), i;
+  for (i = 0; i < LINKS.length; i++) if (normUrl(LINKS[i].url) === u) return true;
+  return false;
 }
 function normKey(s){ return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase(); }
 /* (과목, 내용) 정확 매칭을 먼저 보고, 없으면 내용에 '찾는 말'이 들어 있는지로 찾는다 */
@@ -2862,7 +2916,7 @@ document.addEventListener('click', function(e){
     case 'lnkSave': saveLinkEditor(); break;
     case 'lnkReset':
       askConfirm('기본 연결로 되돌릴까요?',
-        '유튜브 · Lina\'s April · 길벗스쿨 e클래스 · 예설라 AI 네 가지 기본 연결로 돌아가요.',
+        '유튜브 · Lina\'s April · 길벗스쿨 e클래스 · 예설라 AI · 연우 오답노트 다섯 가지 기본 연결로 돌아가요.',
         '되돌리기', function(){
           LNK = cloneLinks(DEF_LINKS);
           LNKPRE = '';
