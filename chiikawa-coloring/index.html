@@ -380,7 +380,7 @@ function fitCanvas(){
 /* ══════════ 상태 ══════════ */
 var st = {
   idx: 0, tool: 'pen', color: '#ff8fb1', size: 3, stamp: 'star',
-  drawing: false, paintId: null, pending: false
+  drawing: false, openId: null, pending: false
 };
 var WA = 2.6, WB = 6.0, WC = 12, WD = 20;   // 굵기 단계 (1024 기준 반지름 아님 / 선폭)
 function brushW(){ return [0,WA,WB,WC,WD][st.size] || WB; }
@@ -411,9 +411,11 @@ function pushHist(){
 
 function restore(url, cb){
   var my = ++restoreId;
+  st.pending = true;
   var im = new Image();
   im.onload = function(){
     if(my !== restoreId) return;
+    st.pending = false;
     pctx.save();
     pctx.globalCompositeOperation = 'source-over';
     pctx.clearRect(0,0,D,D);
@@ -421,7 +423,7 @@ function restore(url, cb){
     pctx.restore();
     if(cb) cb();
   };
-  im.onerror = function(){ if(my === restoreId && cb) cb(); };
+  im.onerror = function(){ if(my === restoreId){ st.pending = false; if(cb) cb(); } };
   im.src = url;
 }
 
@@ -431,16 +433,16 @@ function updUndo(){
 }
 
 function doUndo(){
-  if(hi <= 0 || st.paintId) return;
+  if(hi <= 0 || st.pending) return;
   hi--; restore(hist[hi]); updUndo(); scheduleSave();
-  paintIdFlash('실행 취소');
+  flash('실행 취소');
 }
 function doRedo(){
-  if(hi >= hist.length-1 || st.paintId) return;
+  if(hi >= hist.length-1 || st.pending) return;
   hi++; restore(hist[hi]); updUndo(); scheduleSave();
-  paintIdFlash('다시 실행');
+  flash('다시 실행');
 }
-function paintIdFlash(t){ toast(t); }
+function flash(t){ toast(t); }
 
 /* ══════════ 토스트 ══════════ */
 var toastT = null;
@@ -528,7 +530,7 @@ function openEditor(i){
   lctx.clearRect(0,0,D,D);
   if(imgs[i]) lctx.drawImage(imgs[i], 0, 0, D, D);
 
-  st.paintId = p.id;
+  st.openId = p.id;
   fitCanvas();
   resetHist();
 
@@ -539,7 +541,7 @@ function openEditor(i){
     if(rec && rec.paint){
       var im = new Image();
       im.onload = function(){
-        if(st.paintId !== p.id) return;
+        if(st.openId !== p.id) return;
         pctx.drawImage(im, 0, 0, D, D);
         resetHist();
       };
@@ -550,7 +552,7 @@ function openEditor(i){
 
 function backToGallery(){
   saveNow();
-  st.paintId = null;
+  st.openId = null;
   $('editor').className = '';
   $('gallery').style.display = '';
   document.title = '치이카와 색칠공부 · 연우';
@@ -583,8 +585,8 @@ function makeThumb(){
 }
 function saveNow(){
   if(saveT){ clearTimeout(saveT); saveT = null; }
-  if(!st.paintId) return;
-  var idx = st.idx, id = st.paintId;
+  if(!st.openId) return;
+  var idx = st.idx, id = st.openId;
   var png = snap();
   if(isBlank()){
     // 아직 아무것도 칠하지 않음 → 기록 지우기
@@ -855,7 +857,7 @@ function doFill(fx, fy){
 
 /* ══════════ 포인터 ══════════ */
 function ptDown(e){
-  if(st.paintId === null) return;
+  if(st.openId === null) return;
   e.preventDefault();
   var p = posOf(e);
   curW = brushW();
