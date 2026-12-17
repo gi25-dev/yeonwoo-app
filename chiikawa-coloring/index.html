@@ -72,7 +72,7 @@ body.land #work{-webkit-box-orient:horizontal;flex-direction:row}
 #sheet{position:absolute;top:0;left:0;right:0;bottom:0}
 #paint,#line{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 #line{pointer-events:none}
-#paint{touch-action:none;-ms-touch-action:none}
+#paint{touch-action:none;-ms-touch-action:none;outline:none}
 
 /* ── 도구판 ── */
 #tools{-webkit-box-flex:0;flex:0 0 auto;background:#fff;border-top:1px solid #ffdcea;padding:7px 7px 9px;
@@ -174,7 +174,7 @@ body.land .tool{-webkit-box-flex:0;flex:1 1 30%;max-width:32%}
     <div id="main">
       <div id="stage">
         <div id="sheet">
-          <canvas id="paint" width="1024" height="1024" role="application" aria-label="그림 캔버스"></canvas>
+          <canvas id="paint" width="1024" height="1024" role="application" aria-label="그림 캔버스" tabindex="0"></canvas>
           <canvas id="line" width="1024" height="1024"></canvas>
         </div>
       </div>
