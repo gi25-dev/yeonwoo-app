@@ -172,7 +172,7 @@ body.land .tool{-webkit-box-flex:0;flex:1 1 30%;max-width:32%}
 
     <div id="work">
     <div id="main">
-      <div id="stage" role="group" aria-label="그림 작업대">
+      <div id="stage" role="img" aria-label="색칠 그림">
         <div id="sheet">
           <canvas id="paint" width="1024" height="1024" role="application" aria-label="그림 캔버스" tabindex="0"></canvas>
           <canvas id="line" width="1024" height="1024"></canvas>
@@ -1096,6 +1096,22 @@ function boot(){
   });
   window.addEventListener('pagehide', function(){ saveNow(); });
   window.addEventListener('blur', function(){ saveNow(); });
+}
+/* ── 임시 검증용 시뮬레이션 (sim=1) ── */
+if(/sim=1/.test(location.search)){
+  setTimeout(function(){
+    openEditor(8);
+    setTimeout(function(){
+      var r = paintCv.getBoundingClientRect();
+      function C(fx,fy){ return { clientX: r.left + r.width*fx, clientY: r.top + r.height*fy }; }
+      var seq=[];
+      for(var i=0;i<=24;i++){ seq.push(C(0.14 + 0.72*i/24, 0.5 + Math.sin(i/24*6.283)*0.17)); }
+      ptDown({preventDefault:function(){}, clientX:seq[0].clientX, clientY:seq[0].clientY, pointerId:0});
+      for(var k=1;k<seq.length;k++){ ptMove({preventDefault:function(){}, clientX:seq[k].clientX, clientY:seq[k].clientY}); }
+      ptUp({});
+      document.title = 'SIM DONE';
+    }, 900);
+  }, 600);
 }
 boot();
 </script>
