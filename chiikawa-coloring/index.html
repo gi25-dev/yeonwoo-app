@@ -174,7 +174,7 @@ body.land .tool{-webkit-box-flex:0;flex:1 1 30%;max-width:32%}
     <div id="main">
       <div id="stage">
         <div id="sheet">
-          <canvas id="paint" width="1024" height="1024"></canvas>
+          <canvas id="paint" width="1024" height="1024" role="application" aria-label="그림 캔버스"></canvas>
           <canvas id="line" width="1024" height="1024"></canvas>
         </div>
       </div>
@@ -193,10 +193,10 @@ body.land .tool{-webkit-box-flex:0;flex:1 1 30%;max-width:32%}
 
       <div class="lab">붓 굵기</div>
       <div class="row" id="sizeRow">
-        <button class="szb" data-size="1"><i style="width:6px;height:6px"></i></button>
-        <button class="szb" data-size="2"><i style="width:10px;height:10px"></i></button>
-        <button class="szb on" data-size="3"><i style="width:15px;height:15px"></i></button>
-        <button class="szb" data-size="4"><i style="width:21px;height:21px"></i></button>
+        <button class="szb" data-size="1" aria-label="얇게"><i style="width:6px;height:6px"></i></button>
+        <button class="szb" data-size="2" aria-label="보통"><i style="width:10px;height:10px"></i></button>
+        <button class="szb on" data-size="3" aria-label="굵게"><i style="width:15px;height:15px"></i></button>
+        <button class="szb" data-size="4" aria-label="아주 굵게"><i style="width:21px;height:21px"></i></button>
       </div>
 
       <div class="row" id="stampRow">
@@ -846,7 +846,6 @@ function ptDown(e){
   if(st.paintId === null) return;
   e.preventDefault();
   var p = posOf(e);
-  var scale = pctx.canvas.width / paintCv.getBoundingClientRect().width;
   curW = brushW();
 
   if(st.tool === 'fill'){
@@ -963,6 +962,7 @@ function buildPalette(){
       b.className = 'sw' + (c.toLowerCase() === st.color.toLowerCase() ? ' on' : '');
       b.style.background = c;
       b.setAttribute('data-c', c);
+      b.setAttribute('aria-label', '색 ' + c);
       b.onclick = function(){
         st.color = c;
         var all = el.getElementsByClassName('sw');
@@ -1021,6 +1021,7 @@ function initUI(){
   }
   var sp = $('stampRow').getElementsByClassName('stp');
   for(var m=0;m<sp.length;m++){
+    sp[m].setAttribute('aria-label', '도장 ' + sp[m].getAttribute('data-stamp'));
     (function(b){
       b.onclick = function(){
         st.stamp = b.getAttribute('data-stamp');
