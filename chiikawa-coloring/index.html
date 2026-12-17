@@ -100,6 +100,7 @@ body.land .tool{-webkit-box-flex:0;flex:1 1 30%;max-width:32%}
 .szb.on i{background:#e0568c}
 
 #palette{max-width:340px;margin:0 auto}
+body:not(.land) #palette{max-width:100%}
 .sw{width:26px;height:26px;margin:3px;border-radius:9px;border:2px solid #fff;
  box-shadow:0 0 0 1.5px #ecd3dd, 0 1px 2px rgba(0,0,0,.06);position:relative}
 .sw.on{box-shadow:0 0 0 3px #ff8db3,0 1px 3px rgba(0,0,0,.1)}
@@ -697,7 +698,7 @@ function dotAt(p){
 
 /* ══════════ 스탬프 ══════════ */
 function drawStamp(p){
-  var R = brushW() * 2.6 + 10;
+  var R = brushW() * 3.2 + 16;
   var ctx = pctx;
   ctx.save();
   ctx.globalCompositeOperation = 'source-over';
@@ -1098,22 +1099,6 @@ function boot(){
   });
   window.addEventListener('pagehide', function(){ saveNow(); });
   window.addEventListener('blur', function(){ saveNow(); });
-}
-/* ── 임시 검증용 시뮬레이션 (sim=1) ── */
-if(/sim=1/.test(location.search)){
-  setTimeout(function(){
-    openEditor(8);
-    setTimeout(function(){
-      var r = paintCv.getBoundingClientRect();
-      function C(fx,fy){ return { clientX: r.left + r.width*fx, clientY: r.top + r.height*fy }; }
-      var seq=[];
-      for(var i=0;i<=24;i++){ seq.push(C(0.14 + 0.72*i/24, 0.5 + Math.sin(i/24*6.283)*0.17)); }
-      ptDown({preventDefault:function(){}, clientX:seq[0].clientX, clientY:seq[0].clientY, pointerId:0});
-      for(var k=1;k<seq.length;k++){ ptMove({preventDefault:function(){}, clientX:seq[k].clientX, clientY:seq[k].clientY}); }
-      ptUp({});
-      document.title = 'SIM DONE';
-    }, 900);
-  }, 600);
 }
 boot();
 </script>
