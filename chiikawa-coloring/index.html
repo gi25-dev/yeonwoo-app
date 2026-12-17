@@ -172,7 +172,7 @@ body.land .tool{-webkit-box-flex:0;flex:1 1 30%;max-width:32%}
 
     <div id="work">
     <div id="main">
-      <div id="stage">
+      <div id="stage" role="group" aria-label="그림 작업대">
         <div id="sheet">
           <canvas id="paint" width="1024" height="1024" role="application" aria-label="그림 캔버스" tabindex="0"></canvas>
           <canvas id="line" width="1024" height="1024"></canvas>
@@ -585,9 +585,21 @@ function saveNow(){
   if(saveT){ clearTimeout(saveT); saveT = null; }
   if(!st.paintId) return;
   var idx = st.idx, id = st.paintId;
-  var rec = { id: id, paint: snap(), thumb: makeThumb(), updated: Date.now() };
+  var png = snap();
+  if(isBlank()){
+    // 아직 아무것도 칠하지 않음 → 기록 지우기
+    if(thumbs[id]){ delete thumbs[id]; store.del(id); }
+    return;
+  }
+  var rec = { id: id, paint: png, thumb: makeThumb(), updated: Date.now() };
   thumbs[id] = rec.thumb;
   store.put(rec);
+}
+
+function isBlank(){
+  var d = pctx.getImageData(0, 0, D, D).data;
+  for(var i=3;i<d.length;i+=4){ if(d[i] !== 0) return false; }
+  return true;
 }
 
 /* ══════════ 그리기 ══════════ */
