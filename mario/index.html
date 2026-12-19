@@ -311,8 +311,20 @@ function px(g, x, y, w, h, col){ g.fillStyle = col; g.fillRect(x, y, w, h); }
 
 /* ============================ audio ============================ */
 var AudioSys = (function(){
-  var ctx = null, master = null, bgmGain = null, enabled = true;
+  var ctx = null, master = null, enabled = true;
+  /* ---------- BGM: in-memory WAV + HTML5 audio element (plays even with the iOS silent switch on) ---------- */
+  var SR = 22050, BGM_VOL = 0.45;
+  var bgmEl = null, bgmTheme = '', bgmActive = false, bgmPaused = false;
+  var bgmUrls = {}, bgmDurs = {};
+
+  function setPlaybackSession(){
+    // iOS 16.4+ Safari: route audio as "playback" so the ring/silent switch does not mute the game
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e0) {}
+  }
+  setPlaybackSession();
+
   function ensure(){
+    setPlaybackSession();
     try {
       if (ctx) { if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e0) {} } return; }
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -321,9 +333,6 @@ var AudioSys = (function(){
       master = ctx.createGain();
       master.gain.value = 0.5;
       master.connect(ctx.destination);
-      bgmGain = ctx.createGain();
-      bgmGain.gain.value = 0.5;
-      bgmGain.connect(master);
       // iOS / iPadOS Safari: play one silent sample inside the first user gesture to unlock audio
       try {
         var sb = ctx.createBuffer(1, 1, 22050), ss = ctx.createBufferSource();
@@ -360,22 +369,7 @@ var AudioSys = (function(){
       src.connect(g); g.connect(master); src.start(t0);
     } catch (e) {}
   }
-  /* ---------- stage BGM: Web Audio chip-tune sequencer (no audio files) ---------- */
   function midi(m){ return 440 * Math.pow(2, (m - 69) / 12); }
-  function noteAt(freq, t, dur, type, vol){
-    if (!ctx || !enabled || !freq) return;
-    try {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type || 'square';
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(vol == null ? 0.1 : vol, t + 0.012);
-      g.gain.setValueAtTime(vol == null ? 0.1 : vol, t + dur * 0.55);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(bgmGain || master);
-      o.start(t); o.stop(t + dur + 0.04);
-    } catch (e) {}
-  }
   // 4 tracks, 64 eighth-note steps each. MIDI numbers, 0 = rest.
   var TRACKS = {
     grass: {
@@ -449,55 +443,138 @@ var AudioSys = (function(){
         46,46,46,46, 48,48,48,48,  45,45,43,43, 38,38,0,0 ] }
     }
   };
-  var music = { timer: 0, track: null, theme: '', step: 0, nextT: 0, playing: false, paused: false };
-  function schedStep(t, dur){
-    var tr = music.track; if (!tr) return;
-    var layers = [tr.lead, tr.harm, tr.bass, tr.spark];
-    for (var k = 0; k < layers.length; k++) {
-      var L = layers[k]; if (!L) continue;
-      var i = music.step % L.n.length;
-      var m = L.n[i];
-      if (m) noteAt(midi(m), t, dur * 0.9, L.t, L.v);
-    }
-  }
-  function schedTick(){
-    if (!music.playing || !ctx || !music.track) return;
-    var tr = music.track;
+  /* ---------- stage BGM: render the 64-step chip-tune loop to a PCM16 mono WAV in memory ---------- */
+  function buildWav(theme){
+    var tr = TRACKS[theme] || TRACKS.grass;
     var stepDur = 60 / tr.bpm / 2;
-    if (music.nextT < ctx.currentTime - 0.25) music.nextT = ctx.currentTime + 0.05;
-    var guard = 0;
-    while (music.nextT < ctx.currentTime + 0.14 && guard < 8) {
-      if (enabled) schedStep(music.nextT, stepDur);
-      music.nextT += stepDur;
-      music.step++;
-      guard++;
+    var loopDur = stepDur * 64;
+    var n = Math.floor(loopDur * SR);
+    var mix = new Float32Array(n);
+    var layers = [tr.lead, tr.harm, tr.bass, tr.spark];
+    var k, i, j, idx;
+    for (k = 0; k < layers.length; k++) {
+      var L = layers[k];
+      if (!L) continue;
+      var arr = L.n, wave = L.t || 'square', vol = L.v == null ? 0.1 : L.v;
+      var dur = stepDur * 0.9;
+      var len = Math.floor(dur * SR); if (len < 1) len = 1;
+      var att = Math.floor(0.012 * SR); if (att < 1) att = 1; if (att > len) att = len;
+      var sus = Math.floor(len * 0.55); if (sus < att) sus = att;
+      var seg2 = len - sus; if (seg2 < 1) seg2 = 1;
+      for (i = 0; i < arr.length; i++) {
+        var m = arr[i]; if (!m) continue;
+        var inc = midi(m) / SR, ph = 0;
+        var start = Math.floor(i * stepDur * SR);
+        var dec = Math.pow(0.0001 / vol, 1 / seg2);
+        var g = 0;
+        for (j = 0; j < len; j++) {
+          idx = start + j; if (idx >= n) idx -= n;
+          var w;
+          if (wave === 'square') w = ph < 0.5 ? 1 : -1;
+          else if (wave === 'sawtooth') w = ph * 2 - 1;
+          else w = 1 - 4 * Math.abs(ph - 0.5);
+          if (j <= att) g = vol * (j / att);
+          else if (j <= sus) g = vol;
+          else if (j === sus + 1) g = vol * dec;
+          else g *= dec;
+          mix[idx] += w * g;
+          ph += inc; if (ph >= 1) ph -= Math.floor(ph);
+        }
+      }
     }
+    var buf = new ArrayBuffer(44 + n * 2);
+    var dv = new DataView(buf);
+    function tag(off, s){ for (var q = 0; q < s.length; q++) dv.setUint8(off + q, s.charCodeAt(q)); }
+    tag(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); tag(8, 'WAVE');
+    tag(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, SR, true); dv.setUint32(28, SR * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    tag(36, 'data'); dv.setUint32(40, n * 2, true);
+    for (i = 0; i < n; i++) {
+      var s = mix[i]; if (s > 0.95) s = 0.95; else if (s < -0.95) s = -0.95;
+      dv.setInt16(44 + i * 2, Math.round(s * 32767), true);
+    }
+    return { buf: buf, dur: loopDur, samples: n };
+  }
+  function makeBgmUrl(theme){
+    var key = TRACKS[theme] ? theme : 'grass';
+    if (bgmUrls[key]) return bgmUrls[key];
+    try {
+      var w = buildWav(key);
+      var blob = new Blob([w.buf], { type: 'audio/wav' });
+      bgmUrls[key] = URL.createObjectURL(blob);
+      bgmDurs[key] = w.dur;
+    } catch (e) { bgmUrls[key] = ''; }
+    return bgmUrls[key];
+  }
+  function makeBgmEl(){
+    if (bgmEl) return bgmEl;
+    try {
+      var a = document.createElement('audio');
+      a.id = 'bgmAudio';
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', '');
+      a.setAttribute('aria-hidden', 'true');
+      a.preload = 'auto';
+      a.loop = true;
+      a.volume = BGM_VOL;
+      (document.body || document.documentElement).appendChild(a);
+      bgmEl = a;
+    } catch (e) { bgmEl = null; }
+    return bgmEl;
+  }
+  function bgmLoad(key){
+    var a = makeBgmEl();
+    if (!a) return null;
+    if (a.__theme !== key) {
+      try { a.pause(); } catch (e0) {}
+      a.src = makeBgmUrl(key);
+      a.__theme = key;
+      try { a.load(); } catch (e1) {}
+    }
+    a.volume = BGM_VOL;
+    a.loop = true;
+    return a;
+  }
+  function bgmPlay(){
+    if (!bgmEl) return;
+    try {
+      var pr = bgmEl.play();
+      if (pr && pr.then) { try { pr.then(null, function(){}); } catch (e2) {} }
+    } catch (e) {}
   }
   function musicStart(theme, fromStep){
     ensure();
-    music.theme = TRACKS[theme] ? theme : 'grass';
-    music.track = TRACKS[music.theme];
-    music.paused = false;
-    if (music.timer) { clearInterval(music.timer); music.timer = 0; }
-    if (!enabled || !ctx) { music.playing = false; return; }
-    music.step = fromStep || 0;
-    music.nextT = ctx.currentTime + 0.08;
-    music.playing = true;
-    music.timer = setInterval(schedTick, 25);
-    schedTick();
+    var key = TRACKS[theme] ? theme : 'grass';
+    bgmTheme = key; bgmActive = true; bgmPaused = false;
+    var a = bgmLoad(key);
+    if (!a) return;
+    try {
+      if (fromStep) a.currentTime = fromStep * (60 / TRACKS[key].bpm / 2);
+      else a.currentTime = 0;
+    } catch (e0) {}
+    // must be called synchronously inside the user gesture (click/tap/key) for iOS Safari
+    if (!enabled) return;
+    bgmPlay();
   }
   function musicStop(){
-    music.playing = false; music.paused = false; music.theme = ''; music.step = 0; music.track = null;
-    if (music.timer) { clearInterval(music.timer); music.timer = 0; }
+    bgmTheme = ''; bgmActive = false; bgmPaused = false;
+    if (bgmEl) {
+      try { bgmEl.pause(); } catch (e) {}
+      try { bgmEl.currentTime = 0; } catch (e1) {}
+    }
   }
   function musicPause(){
-    if (!music.playing) return;
-    music.playing = false; music.paused = true;
-    if (music.timer) { clearInterval(music.timer); music.timer = 0; }
+    if (!bgmActive) return;
+    bgmActive = false; bgmPaused = true;
+    if (bgmEl) { try { bgmEl.pause(); } catch (e) {} }
   }
   function musicResume(){
-    if (!music.theme) return;
-    musicStart(music.theme, music.step);
+    if (!bgmTheme) return;
+    bgmActive = true; bgmPaused = false;
+    ensure();
+    var a = bgmLoad(bgmTheme);
+    if (!a) return;
+    if (enabled) bgmPlay();
   }
   var sfx = {
     jump: function(){ note(330, 0, 0.16, 'square', 0.15, 760); },
@@ -536,15 +613,43 @@ var AudioSys = (function(){
     if (f) f();
   }
   return {
-    play: play, ensure: ensure, noteAt: noteAt, midi: midi,
+    play: play, ensure: ensure, midi: midi,
+    prepare: function(){
+      try { for (var k in TRACKS) if (TRACKS.hasOwnProperty(k)) makeBgmUrl(k); } catch (e) {}
+    },
     setEnabled: function(v){
       enabled = !!v;
-      if (!enabled) { if (music.playing) { music.playing = false; if (music.timer) { clearInterval(music.timer); music.timer = 0; } } }
-      else if (music.theme && !music.playing) { musicStart(music.theme, music.step); }
+      if (!enabled) {
+        if (bgmEl && bgmActive) { try { bgmEl.pause(); } catch (e0) {} }
+      } else if (bgmTheme && bgmActive) {
+        ensure();
+        var a = bgmLoad(bgmTheme);
+        if (a && enabled) bgmPlay();
+      }
     },
     isEnabled: function(){ return enabled; },
     musicStart: musicStart, musicStop: musicStop, musicPause: musicPause, musicResume: musicResume,
-    debug: function(){ return { ctx: !!ctx, state: ctx ? ctx.state : '', enabled: enabled, playing: music.playing, paused: music.paused, theme: music.theme, step: music.step, timer: !!music.timer, bpm: music.track ? music.track.bpm : 0, tracks: Object.keys(TRACKS) }; }
+    debug: function(){
+      var a = bgmEl;
+      var key = bgmTheme || 'grass';
+      var stepDur = 60 / TRACKS[key].bpm / 2;
+      var urls = [];
+      for (var k in bgmUrls) if (bgmUrls.hasOwnProperty(k) && bgmUrls[k]) urls.push(k);
+      var ses = '';
+      try { if (navigator.audioSession) ses = navigator.audioSession.type || ''; } catch (e0) {}
+      return {
+        ctx: !!ctx, state: ctx ? ctx.state : '', enabled: enabled,
+        playing: !!(bgmActive && enabled), paused: bgmPaused, theme: bgmTheme,
+        step: a ? Math.floor(a.currentTime / stepDur) : 0, timer: false,
+        bpm: TRACKS[key] ? TRACKS[key].bpm : 0, tracks: Object.keys(TRACKS),
+        audioEl: !!a, audioPaused: a ? !!a.paused : null,
+        currentTime: a ? Math.round(a.currentTime * 100) / 100 : 0,
+        duration: a && isFinite(a.duration) ? Math.round(a.duration * 100) / 100 : 0,
+        readyState: a ? a.readyState : 0, volume: a ? a.volume : 0,
+        srcKind: a && a.src ? (a.src.indexOf('blob:') === 0 ? 'blob' : 'other') : '',
+        wav: urls, session: ses, loop: a ? !!a.loop : false, durs: bgmDurs
+      };
+    }
   };
 })();
 
@@ -3486,6 +3591,8 @@ window.addEventListener('orientationchange', function(){ setTimeout(onResize, 12
 
 /* ============================ boot ============================ */
 refreshSoundBtn();
+// pre-render the 4 stage songs to in-memory WAV blobs so the first tap can start <audio> instantly
+setTimeout(function(){ AudioSys.prepare(); }, 30);
 onResize();
 initLevel(0, -1);
 state = 'title';
