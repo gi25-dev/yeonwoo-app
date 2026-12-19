@@ -40,18 +40,21 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
 
 /* ---------- touch pad ---------- */
-#pad{flex:0 0 auto;display:none;align-items:center;justify-content:space-between;height:96px;padding:0 18px;background:linear-gradient(#151b40,#0e1230);border-top:2px solid #0b0f2c;touch-action:none;position:relative;z-index:3}
+#pad{flex:0 0 auto;display:none;align-items:center;justify-content:space-between;height:132px;padding:0 32px;gap:16px;background:linear-gradient(#182048,#0e1230);border-top:3px solid #0b0f2c;touch-action:none;position:relative;z-index:3}
 html.touch #pad{display:flex}
-.padL,.padR{display:flex;align-items:center;gap:14px}
-.tbtn{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;touch-action:none;-webkit-user-select:none;user-select:none;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.38);box-shadow:0 3px 0 rgba(0,0,0,.35)}
-.tbtn svg{width:30px;height:30px;display:block;fill:#fff}
-.tbtn.dir{width:66px;height:66px}
-.tbtn.jump{width:78px;height:78px;font-size:18px;background:rgba(255,190,60,.25);border-color:rgba(255,210,90,.75)}
-.tbtn.fire{width:58px;height:58px;font-size:14px;background:rgba(255,90,60,.3);border-color:rgba(255,140,90,.8);visibility:hidden}
+.padL,.padR{display:flex;align-items:center}
+.padL{gap:24px}
+.padR{gap:20px}
+.tbtn{position:relative;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;touch-action:none;-webkit-user-select:none;user-select:none;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.42);box-shadow:0 5px 0 rgba(0,0,0,.38),0 0 0 5px rgba(255,255,255,.05)}
+.tbtn::before{content:"";position:absolute;top:-9px;left:-9px;right:-9px;bottom:-9px;border-radius:50%}
+.tbtn svg{width:40px;height:40px;display:block;fill:#fff;pointer-events:none}
+.tbtn.dir{width:86px;height:86px}
+.tbtn.jump{width:100px;height:100px;font-size:24px;background:rgba(255,190,60,.28);border-color:rgba(255,210,90,.85)}
+.tbtn.fire{width:80px;height:80px;font-size:18px;background:rgba(255,90,60,.32);border-color:rgba(255,140,90,.85);visibility:hidden}
 body.hasfire .tbtn.fire{visibility:visible}
-.tbtn.on{background:rgba(255,255,255,.4);transform:scale(.94);box-shadow:0 0 0 rgba(0,0,0,.35)}
-.tbtn.jump.on{background:rgba(255,200,70,.55)}
-.tbtn.fire.on{background:rgba(255,110,70,.6)}
+.tbtn.on{background:rgba(255,255,255,.42);transform:scale(.94);box-shadow:0 0 0 rgba(0,0,0,.35)}
+.tbtn.jump.on{background:rgba(255,200,70,.58)}
+.tbtn.fire.on{background:rgba(255,110,70,.62)}
 
 /* ---------- overlay & panels ---------- */
 #overlay{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(8,11,32,.72);z-index:4;overflow:hidden}
@@ -107,10 +110,32 @@ body.hasfire .tbtn.fire{visibility:visible}
   .stName{font-size:12px}
   .clrTitle{font-size:22px}
   .statRow{font-size:14px;padding:6px 0}
-  html.touch #pad{height:112px;padding:0 14px}
-  .tbtn.dir{width:70px;height:70px}
-  .tbtn.jump{width:84px;height:84px}
-  .tbtn.fire{width:62px;height:62px}
+  html.touch #pad{height:124px;padding:0 14px}
+  .tbtn::before{top:-8px;left:-8px;right:-8px;bottom:-8px}
+  .padL{gap:18px}
+  .padR{gap:16px}
+  .tbtn svg{width:34px;height:34px}
+  .tbtn.dir{width:72px;height:72px}
+  .tbtn.jump{width:86px;height:86px;font-size:22px}
+  .tbtn.fire{width:66px;height:66px;font-size:16px}
+}
+@media (max-width:350px){
+  html.touch #pad{padding:0 8px}
+  .padL{gap:12px}
+  .padR{gap:12px}
+  .tbtn svg{width:30px;height:30px}
+  .tbtn.dir{width:66px;height:66px}
+  .tbtn.jump{width:78px;height:78px;font-size:20px}
+  .tbtn.fire{width:58px;height:58px;font-size:14px}
+}
+@media (max-height:430px){
+  html.touch #pad{height:106px;padding:0 22px}
+  .padL{gap:18px}
+  .padR{gap:16px}
+  .tbtn svg{width:32px;height:32px}
+  .tbtn.dir{width:68px;height:68px}
+  .tbtn.jump{width:82px;height:82px;font-size:20px}
+  .tbtn.fire{width:62px;height:62px;font-size:15px}
 }
 @media (max-width:520px){
   .stages{flex-direction:column}
@@ -169,6 +194,7 @@ body.hasfire .tbtn.fire{visibility:visible}
           <div><b>PC 키보드</b> ← → 또는 A D 이동 · Space / ↑ / W 점프 · Z / Shift 불꽃 · P 일시정지</div>
           <div><b>태블릿·폰</b> 왼쪽 ◀ ▶ 로 이동, 오른쪽 <b>점프</b> 버튼! 불꽃을 먹으면 <b>불꽃</b> 버튼이 생겨요.</div>
           <div><b>꿀팁</b> 적을 위에서 밟으면 점수! 거북이 등껍질은 차서 굴리세요. ? 블록은 아래에서 머리로 치고, 큰 상태에서는 벽돌이 깨져요.</div>
+          <div><b>몬스터</b> 날개 거북이는 밟으면 날개가 사라지고, 파이프의 뻐끔플라워는 파이프 옆에 있으면 안 나와요. 불꽃으로 처치!</div>
         </div>
       </div>
 
@@ -243,11 +269,12 @@ body.hasfire .tbtn.fire{visibility:visible}
 if (('ontouchstart' in window) || (navigator.maxTouchPoints > 0)) {
   document.documentElement.className += ' touch';
 }
-var STAGES_DATA = [{"id": "1-1", "name": "푸른 초원", "theme": "grass", "time": 300, "w": 212, "start": 2, "checkpoint": 98, "flag": 190, "castle": 195, "rows": ["                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                          ooo                                                                                                                       ", "        ooo   ?   B?BMB         B?Bc             B?BB                 ooo       BFB?B               ?BM        S  S                         B?B?B                     BcB?B          S                              ", "                                        []                  []                            SSS                 SS  SS   ooo          []                   ooo     ooo                SS                              ", "                            []          {}                  {}                                               SSS  SSS               {}                                             SSS                              ", "                            {}          {}                  {}                                              SSSS  SSSS              {}                                            SSSS                              ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 21, "y": 13}, {"t": "goomba", "x": 24, "y": 13}, {"t": "goomba", "x": 34, "y": 13}, {"t": "goomba", "x": 45, "y": 13}, {"t": "goomba", "x": 47, "y": 13}, {"t": "koopa", "x": 56, "y": 13}, {"t": "goomba", "x": 78, "y": 13}, {"t": "goomba", "x": 81, "y": 13}, {"t": "koopa", "x": 86, "y": 13}, {"t": "goomba", "x": 105, "y": 13}, {"t": "goomba", "x": 106, "y": 13}, {"t": "goomba", "x": 125, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "koopa", "x": 137, "y": 13}, {"t": "goomba", "x": 147, "y": 13}, {"t": "goomba", "x": 151, "y": 13}, {"t": "koopa", "x": 157, "y": 13}, {"t": "goomba", "x": 167, "y": 13}, {"t": "goomba", "x": 171, "y": 13}, {"t": "koopa", "x": 175, "y": 13}], "platforms": []}, {"id": "1-2", "name": "별빛 동굴", "theme": "cave", "time": 320, "w": 196, "start": 2, "checkpoint": 80, "flag": 183, "castle": 188, "rows": ["RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "      RR       R        RR           R            RR                R             RR           R            RR            RR                RR               R            RR            RR          ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                  oooo                                                                                                                                              ", "                                    oo       oooo                                                       ?M?                                                                                         ", "        F ? ooo B?BcB         ooo                 SSSS   M    ooo     B?BcB                    ooo                           B?B?B oooo                ooooo B?BMB             S                    ", "                                    []       SSSS                                     []                                 []                                                   SS                    ", "                                    {}                                                {}      SS                         {}         SS                                       SSS                    ", "                                    {}                                                {}                                 {}                                                 SSSS                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 19, "y": 13}, {"t": "goomba", "x": 22, "y": 13}, {"t": "koopa", "x": 26, "y": 13}, {"t": "goomba", "x": 41, "y": 13}, {"t": "goomba", "x": 44, "y": 13}, {"t": "koopa", "x": 55, "y": 13}, {"t": "goomba", "x": 74, "y": 13}, {"t": "goomba", "x": 77, "y": 13}, {"t": "koopa", "x": 82, "y": 13}, {"t": "goomba", "x": 89, "y": 13}, {"t": "goomba", "x": 91, "y": 13}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 117, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "goomba", "x": 139, "y": 13}, {"t": "goomba", "x": 142, "y": 13}, {"t": "koopa", "x": 147, "y": 13}, {"t": "goomba", "x": 165, "y": 13}, {"t": "goomba", "x": 168, "y": 13}], "platforms": [{"x": 29, "y": 11, "w": 2, "ax": "x", "amp": 2.5, "speed": 1.1}, {"x": 61, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.4}, {"x": 97, "y": 10, "w": 2, "ax": "x", "amp": 1.5, "speed": 1.1}]}, {"id": "1-3", "name": "성 앞 하늘다리", "theme": "sky", "time": 320, "w": 208, "start": 2, "checkpoint": 68, "flag": 180, "castle": 185, "rows": ["                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                     oooo                                     oo                                       ooo                                                                      ", "                   ooo         ooo     M ooo                      F      oo                   DD            B?BcB         ooooo                       M  oo           ooo    S                                  ", "                        DDDD                         DDDD                                 DD                                           DDD                                  SS                                  ", "           DDDDDD  DDD                       DDDDDD                         DDDDDDDD  DD                           []    DDDDDDDD  DD                       DDDDDDDD       SSS                                  ", "                                                                                                                   {}                                                     SSSS                                  ", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL"], "enemies": [{"t": "goomba", "x": 42, "y": 13}, {"t": "koopa", "x": 47, "y": 11}, {"t": "goomba", "x": 71, "y": 13}, {"t": "goomba", "x": 79, "y": 11}, {"t": "koopa", "x": 82, "y": 11}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 118, "y": 13}, {"t": "goomba", "x": 124, "y": 11}, {"t": "koopa", "x": 127, "y": 11}, {"t": "goomba", "x": 152, "y": 13}, {"t": "goomba", "x": 158, "y": 11}, {"t": "koopa", "x": 161, "y": 11}, {"t": "goomba", "x": 176, "y": 13}], "platforms": [{"x": 30, "y": 11, "w": 3, "ax": "x", "amp": 2, "speed": 1.2}, {"x": 59, "y": 10, "w": 2, "ax": "y", "amp": 2, "speed": 1.1}, {"x": 98, "y": 10, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.3}, {"x": 140, "y": 11, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.5}]}];
+var STAGES_DATA = [{"id": "1-1", "name": "푸른 초원", "theme": "grass", "time": 300, "w": 212, "start": 2, "checkpoint": 98, "flag": 190, "castle": 195, "rows": ["                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                          ooo                                                                                                                       ", "        ooo   ?   B?BMB         B?Bc             B?BB                 ooo       BFB?B               ?BM        S  S                         B?B?B                     BcB?B          S                              ", "                                        []                  []                            SSS                 SS  SS   ooo          []                   ooo     ooo                SS                              ", "                            []          {}                  {}                                               SSS  SSS               {}                                             SSS                              ", "                            {}          {}                  {}                                              SSSS  SSSS              {}                                            SSSS                              ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 21, "y": 13}, {"t": "goomba", "x": 24, "y": 13}, {"t": "goomba", "x": 34, "y": 13}, {"t": "piranha", "x": 40, "y": 10}, {"t": "goomba", "x": 45, "y": 13}, {"t": "goomba", "x": 47, "y": 13}, {"t": "koopa", "x": 56, "y": 13}, {"t": "goomba", "x": 78, "y": 13}, {"t": "goomba", "x": 81, "y": 13}, {"t": "koopa", "x": 86, "y": 13}, {"t": "goomba", "x": 105, "y": 13}, {"t": "goomba", "x": 106, "y": 13}, {"t": "goomba", "x": 125, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "piranha", "x": 132, "y": 10}, {"t": "koopa", "x": 137, "y": 13}, {"t": "para", "x": 145, "y": 13, "red": false}, {"t": "goomba", "x": 147, "y": 13}, {"t": "goomba", "x": 151, "y": 13}, {"t": "koopa", "x": 157, "y": 13}, {"t": "goomba", "x": 167, "y": 13}, {"t": "goomba", "x": 171, "y": 13}, {"t": "koopa", "x": 175, "y": 13}], "platforms": []}, {"id": "1-2", "name": "별빛 동굴", "theme": "cave", "time": 320, "w": 196, "start": 2, "checkpoint": 80, "flag": 183, "castle": 188, "rows": ["RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "      RR       R        RR           R            RR                R             RR           R            RR            RR                RR               R            RR            RR          ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                  oooo                                                                                                                                              ", "                                    oo       oooo                                                       ?M?                                                                                         ", "        F ? ooo B?BcB         ooo                 SSSS   M    ooo     B?BcB                    ooo                           B?B?B oooo                ooooo B?BMB             S                    ", "                                    []       SSSS                                     []                                 []                                                   SS                    ", "                                    {}                                                {}      SS                         {}         SS                                       SSS                    ", "                                    {}                                                {}                                 {}                                                 SSSS                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 19, "y": 13}, {"t": "goomba", "x": 22, "y": 13}, {"t": "koopa", "x": 26, "y": 13}, {"t": "goomba", "x": 41, "y": 13}, {"t": "goomba", "x": 44, "y": 13}, {"t": "koopa", "x": 55, "y": 13}, {"t": "para", "x": 68, "y": 13, "red": false}, {"t": "goomba", "x": 74, "y": 13}, {"t": "goomba", "x": 77, "y": 13}, {"t": "koopa", "x": 82, "y": 13, "red": true}, {"t": "piranha", "x": 86, "y": 10}, {"t": "goomba", "x": 89, "y": 13}, {"t": "goomba", "x": 91, "y": 13}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 117, "y": 13, "red": true}, {"t": "piranha", "x": 121, "y": 10}, {"t": "goomba", "x": 128, "y": 13}, {"t": "goomba", "x": 139, "y": 13}, {"t": "goomba", "x": 142, "y": 13}, {"t": "para", "x": 137, "y": 13, "red": false}, {"t": "koopa", "x": 147, "y": 13}, {"t": "goomba", "x": 165, "y": 13}, {"t": "goomba", "x": 168, "y": 13}], "platforms": [{"x": 29, "y": 11, "w": 2, "ax": "x", "amp": 2.5, "speed": 1.1}, {"x": 61, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.4}, {"x": 97, "y": 10, "w": 2, "ax": "x", "amp": 1.5, "speed": 1.1}]}, {"id": "1-3", "name": "성 앞 하늘다리", "theme": "sky", "time": 320, "w": 208, "start": 2, "checkpoint": 68, "flag": 180, "castle": 185, "rows": ["                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                     oooo                                     oo                                       ooo                                                                      ", "                   ooo         ooo     M ooo                      F      oo                   DD            B?BcB         ooooo                       M  oo           ooo    S                                  ", "                        DDDD                         DDDD                                 DD                                           DDD                                  SS                                  ", "           DDDDDD  DDD                       DDDDDD                         DDDDDDDD  DD                           []    DDDDDDDD  DD                       DDDDDDDD       SSS                                  ", "                                                                                                                   {}                                                     SSSS                                  ", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL"], "enemies": [{"t": "goomba", "x": 42, "y": 13}, {"t": "koopa", "x": 47, "y": 11, "red": true}, {"t": "goomba", "x": 71, "y": 13}, {"t": "goomba", "x": 79, "y": 11}, {"t": "koopa", "x": 82, "y": 11}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "piranha", "x": 115, "y": 11}, {"t": "koopa", "x": 118, "y": 13}, {"t": "goomba", "x": 124, "y": 11}, {"t": "koopa", "x": 127, "y": 11, "red": true}, {"t": "goomba", "x": 152, "y": 13}, {"t": "goomba", "x": 158, "y": 11}, {"t": "koopa", "x": 161, "y": 11}, {"t": "para", "x": 168, "y": 13, "red": true}, {"t": "goomba", "x": 176, "y": 13}], "platforms": [{"x": 30, "y": 11, "w": 3, "ax": "x", "amp": 2, "speed": 1.2}, {"x": 59, "y": 10, "w": 2, "ax": "y", "amp": 2, "speed": 1.1}, {"x": 98, "y": 10, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.3}, {"x": 140, "y": 11, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.5}]}];
 
 var TILE = 16, ROWS = 15, WORLD_H = 240;
 var GRAV = 640, JUMP_V = -275, JUMP_CUT = -140, MAX_FALL = 310, MAX_RUN = 116, ACC = 640, AIR_ACC = 430, FRIC = 900;
 var ENEMY_SPEED = 30, SHELL_SPEED = 215;
+var PARA_HOP = -186, PIR_H = 20, PIR_RISE = 54, PIR_DOWN = 62;
 var BUMP_DUR = 0.18;
 var STORE_KEY = 'yeonwoo-mario-v1';
 var FLOOR_Y = 13 * TILE;
@@ -557,39 +584,39 @@ var BIG_JUMP = [
 ];
 var GOOMBA_A = [
 '................',
-'.....GGGGGG.....',
-'....GGGGGGGG....',
-'...GGKKGGKKGG...',
-'..GGGKWGGWKGGG..',
-'..GGGKKGGKKGGG..',
-'..GGGGGGGGGGGG..',
-'..GGGGGGGGGGGG..',
-'...GGGGGGGGGG...',
-'...GGGGGGGGGG...',
-'..GGGGGGGGGGGG..',
-'.GGGGGGGGGGGGGG.',
-'GGGGGGGGGGGGGGGG',
-'DDDDGGGGGGGGDDDD',
-'DDDD........DDDD',
-'................'
+'.....OOOOOO.....',
+'...OOLLLLLLOO...',
+'..OLLGGGGGGGGO..',
+'.OLLGGGGGGGGGGO.',
+'OGKKKGGGGGGKKKGO',
+'OGGGKKKGGKKKGGGO',
+'OGGGWWWGGWWWGGGO',
+'OGGGWPWGGWPWGGGO',
+'OGGGWWWGGWWWGGGO',
+'OGGGGGGGGGGGGGGO',
+'.OGGGGGGGGGGGGO.',
+'.OTTTTTTTTTTTTO.',
+'..OTTTTTTTTTTO..',
+'..BBBB....BBBB..',
+'.BBBBB....BBBBB.'
 ];
 var GOOMBA_B = [
 '................',
-'.....GGGGGG.....',
-'....GGGGGGGG....',
-'...GGKKGGKKGG...',
-'..GGGKWGGWKGGG..',
-'..GGGKKGGKKGGG..',
-'..GGGGGGGGGGGG..',
-'..GGGGGGGGGGGG..',
-'...GGGGGGGGGG...',
-'...GGGGGGGGGG...',
-'..GGGGGGGGGGGG..',
-'.GGGGGGGGGGGGGG.',
-'GGGGGGGGGGGGGGGG',
-'.DDDDGGGGGGDDDD.',
-'.DDDD......DDDD.',
-'................'
+'.....OOOOOO.....',
+'...OOLLLLLLOO...',
+'..OLLGGGGGGGGO..',
+'.OLLGGGGGGGGGGO.',
+'OGKKKGGGGGGKKKGO',
+'OGGGKKKGGKKKGGGO',
+'OGGGWWWGGWWWGGGO',
+'OGGGWPWGGWPWGGGO',
+'OGGGWWWGGWWWGGGO',
+'OGGGGGGGGGGGGGGO',
+'.OGGGGGGGGGGGGO.',
+'.OTTTTTTTTTTTTO.',
+'..OTTTTTTTTTTO..',
+'...BBBB..BBBB...',
+'..BBBBB..BBBBB..'
 ];
 var GOOMBA_FLAT = [
 '................',
@@ -600,68 +627,228 @@ var GOOMBA_FLAT = [
 '................',
 '................',
 '................',
-'................',
-'..GGGGGGGGGGGG..',
-'.GGGGGGGGGGGGGG.',
-'GGGGGGGGGGGGGGGG',
-'GGKKGGGGGGGGKKGG',
-'DDDDGGGGGGGGDDDD',
-'DDDD........DDDD',
-'................'
+'..OOOOOOOOOOOO..',
+'.OLLGGGGGGGGGGO.',
+'OGGKKGGGGGGKKGGO',
+'OGGWWGGGGGGWWGGO',
+'OTTTTTTTTTTTTTTO',
+'.OTTTTTTTTTTTTO.',
+'BBBBBBBBBBBBBBBB',
+'.BBBBBBBBBBBBBB.'
 ];
 var KOOPA_A = [
-'.......YYYY.....',
-'......YYYYYY....',
-'......YKKYYY....',
-'......YKWYYY....',
-'......YYYYYY....',
-'.......YYYYY....',
-'....GGGGGGGG....',
-'...GGGGWWGGGG...',
-'..GGGGWGGWGGGG..',
-'..GGGWWGGWWGGG..',
-'..GGGGGGGGGGGG..',
-'..GGGWGGGGWGGG..',
-'...GGGGGGGGGG...',
-'....GGGGGGGG....',
-'.....YYYYYY.....',
-'....YYYYYYYY....',
-'...YYY....YYY...',
-'...OOO....OOO...'
+'................',
+'.....OOOOOO.....',
+'...OOYYYYYYOO...',
+'..OYYYYYYYYYYO..',
+'..OWKWYWKWYYYO..',
+'..OWKWYWKWYYYO..',
+'..OWWWYWWWYYYO..',
+'CFFFYYYYYYYYYO..',
+'.CFFFOOOOOOOO...',
+'...OOOGGGGGGO...',
+'..OOGGGGGGGGOO..',
+'.OGGLLGGGGLLGGO.',
+'.OGLGGDDDDGGLGO.',
+'.OGGGDDGGDDGGGGO',
+'.OGGGDGGGGDGGGGO',
+'..OGGGDDDDGGGO..',
+'...OOGGGGGGOO...',
+'....OOOOOOOO....',
+'...OFFO..OFFO...',
+'..OFFFO..OFFFO..',
+'..OOOOO..OOOOO..',
+'................'
 ];
 var KOOPA_B = [
-'.......YYYY.....',
-'......YYYYYY....',
-'......YKKYYY....',
-'......YKWYYY....',
-'......YYYYYY....',
-'.......YYYYY....',
-'....GGGGGGGG....',
-'...GGGGWWGGGG...',
-'..GGGGWGGWGGGG..',
-'..GGGWWGGWWGGG..',
-'..GGGGGGGGGGGG..',
-'..GGGWGGGGWGGG..',
-'...GGGGGGGGGG...',
-'....GGGGGGGG....',
-'.....YYYYYY.....',
-'....YYYYYYYY....',
-'....YYY..YYY....',
-'....OOO..OOO....'
+'................',
+'.....OOOOOO.....',
+'...OOYYYYYYOO...',
+'..OYYYYYYYYYYO..',
+'..OWKWYWKWYYYO..',
+'..OWKWYWKWYYYO..',
+'..OWWWYWWWYYYO..',
+'CFFFYYYYYYYYYO..',
+'.CFFFOOOOOOOO...',
+'...OOOGGGGGGO...',
+'..OOGGGGGGGGOO..',
+'.OGGLLGGGGLLGGO.',
+'.OGLGGDDDDGGLGO.',
+'.OGGGDDGGDDGGGGO',
+'.OGGGDGGGGDGGGGO',
+'..OGGGDDDDGGGO..',
+'...OOGGGGGGOO...',
+'....OOOOOOOO....',
+'....OFFO..OFFO..',
+'...OFFFO..OFFFO.',
+'...OOOOO..OOOOO.',
+'................'
 ];
 var SHELL = [
 '................',
-'....GGGGGGGG....',
-'..GGGGWGGWGGGG..',
-'.GGGGWGGGGWGGGG.',
-'.GGGWGGGGGGWGGG.',
-'.GGGGGGGGGGGGGG.',
-'.GGWGGGGGGGGWGG.',
-'.GGGGGGGGGGGGGG.',
-'..GGGWGGGGWGGG..',
-'...GGGGGGGGGG...',
-'....YYYYYYYY....',
-'.....YYYYYY.....'
+'....OOOOOOOO....',
+'..OOGGGGGGGGOO..',
+'.OGGLLGGGGLLGGO.',
+'.OGLGGDDDDGGLGO.',
+'OGGGGDDGGDDGGGGO',
+'OGGGDDGGGGDDGGGO',
+'OGGGDDGGGGDDGGGO',
+'OGGGGDDGGDDGGGGO',
+'.OGLGGDDDDGGLGO.',
+'.OGGLLGGGGLLGGO.',
+'..OOGGGGGGGGOO..',
+'..OVVVVVVVVVVO..',
+'...OOOOOOOOOO...',
+'................',
+'................'
+];
+var PIRANHA = [
+'....OOOOOOOO....',
+'..OORRRRRRRROO..',
+'.ORRRWWRRRWWRRO.',
+'.ORRWWWRRRWWWRRO',
+'ORRRWWRRRRRWWRRO',
+'ORRRRRRRWWRRRRRR',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'OOKWKWKWWKWKWKWW',
+'OOKKWKWWKKWKWKWO',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'.ORRRRRWWWRRRRO.',
+'.ORRRRRWWRRRRRO.',
+'..OORRRRRRRROO..',
+'....OOOOOOOO....',
+'......OGGO......',
+'.....OGGGO......',
+'..OOOGGGGOOO....',
+'.OGGGGGGGGGGO...',
+'..OGGGGGGGGO....',
+'...OGGGOOGGGO...',
+'....OGGO.OGGO...',
+'.....OO...OO....'
+];
+var PIRANHA2 = [
+'....OOOOOOOO....',
+'..OORRRRRRRROO..',
+'.ORRRWWRRRWWRRO.',
+'.ORRWWWRRRWWWRRO',
+'ORRRWWRRRRRWWRRO',
+'ORRRRRRRWWRRRRRR',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'OOOOKWKWKWKWKWOO',
+'OOOOKKWKWKWKWWOO',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'.ORRRRRWWWRRRRO.',
+'.ORRRRRWWRRRRRO.',
+'..OORRRRRRRROO..',
+'....OOOOOOOO....',
+'......OGGO......',
+'.....OGGGO......',
+'..OOOGGGGOOO....',
+'.OGGGGGGGGGGO...',
+'..OGGGGGGGGO....',
+'...OGGGOOGGGO...',
+'....OGGO.OGGO...',
+'.....OO...OO....'
+];
+var WING_A = [
+'...OOOO...',
+'..OWWWSO..',
+'.OWWWWSSO.',
+'OWWWWSSWO.',
+'OWWWSSWWO.',
+'.OWWSSWO..',
+'..OWSWO...',
+'...OWO....',
+'....O.....',
+'..........'
+];
+var WING_B = [
+'..........',
+'....OO....',
+'...OWWOO..',
+'..OWWWWSO.',
+'.OWWWWSSO.',
+'.OWWWSSWO.',
+'..OWSSO...',
+'...OOO....',
+'..........',
+'..........'
+];
+var PIRANHA = [
+'....OOOOOOOO....',
+'..OORRRRRRRROO..',
+'.ORRRWWRRRWWRRO.',
+'.ORRWWWRRRWWWRRO',
+'ORRRWWRRRRRWWRRO',
+'ORRRRRRRWWRRRRRR',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'OOKWKWKWWKWKWKWW',
+'OOKKWKWWKKWKWKWO',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'.ORRRRRWWWRRRRO.',
+'.ORRRRRWWRRRRRO.',
+'..OORRRRRRRROO..',
+'....OOOOOOOO....',
+'......OGGO......',
+'.....OGGGO......',
+'..OOOGGGGOOO....',
+'.OGGGGGGGGGGO...',
+'..OGGGGGGGGO....',
+'...OGGGOOGGGO...',
+'....OGGO.OGGO...',
+'.....OO...OO....'
+];
+var PIRANHA2 = [
+'....OOOOOOOO....',
+'..OORRRRRRRROO..',
+'.ORRRWWRRRWWRRO.',
+'.ORRWWWRRRWWWRRO',
+'ORRRWWRRRRRWWRRO',
+'ORRRRRRRWWRRRRRR',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'OOOOKWKWKWKWKWOO',
+'OOOOKKWKWKWKWWOO',
+'OOOOOOOOOOOOOOOO',
+'OWWWWWWWWWWWWWWO',
+'.ORRRRRWWWRRRRO.',
+'.ORRRRRWWRRRRRO.',
+'..OORRRRRRRROO..',
+'....OOOOOOOO....',
+'......OGGO......',
+'.....OGGGO......',
+'..OOOGGGGOOO....',
+'.OGGGGGGGGGGO...',
+'..OGGGGGGGGO....',
+'...OGGGOOGGGO...',
+'....OGGO.OGGO...',
+'.....OO...OO....'
+];
+var WING_A = [
+'..OO....',
+'.OWWO...',
+'OWWWWO..',
+'OWWWWWO.',
+'.OWWWWO.',
+'..OWWO..',
+'...OO...',
+'........'
+];
+var WING_B = [
+'........',
+'..OO....',
+'.OWWO...',
+'.OWWWO..',
+'..OWWO..',
+'...OO...',
+'........',
+'........'
 ];
 var MUSHROOM = [
 '.....RRRRRR.....',
@@ -714,8 +901,11 @@ function makeSprite(rows, pal){
 var SPR = (function(){
   var M = { R:'#e33125', S:'#f8c08c', H:'#5a3210', B:'#2b5bd7', Y:'#f7d046', W:'#ffffff', K:'#1a1a26' };
   var MF = { R:'#ffffff', S:'#f8c08c', H:'#5a3210', B:'#e33125', Y:'#f7d046', W:'#ffffff', K:'#1a1a26' };
-  var GP = { G:'#a35f2c', D:'#5e3212', W:'#ffffff', K:'#1a1009' };
-  var KP = { G:'#3fae42', Y:'#f7cf58', W:'#ffffff', K:'#17250f', O:'#e88a2a' };
+  var GP = { G:'#c87934', L:'#f0a85c', O:'#3d1f0c', K:'#2a1207', W:'#ffffff', P:'#1a0d06', T:'#f8d49a', B:'#5a2c12' };
+  var KP = { O:'#3d1f0c', Y:'#f8d95c', W:'#ffffff', K:'#2a1207', G:'#28a83e', L:'#6be06e', D:'#12682a', F:'#e58a2a', C:'#f08a24', V:'#fff2a8' };
+  var KR = { O:'#3d1f0c', Y:'#f8d95c', W:'#ffffff', K:'#2a1207', G:'#e03a2a', L:'#ff8a70', D:'#8a1a12', F:'#e58a2a', C:'#f08a24', V:'#fff2a8' };
+  var PP = { O:'#2a0f0c', R:'#e33424', W:'#ffffff', K:'#2a0f0c', G:'#3aa83c' };
+  var WP = { O:'#2a3350', W:'#ffffff', S:'#cfe0ff' };
   var MP = { R:'#e33125', W:'#ffffff', S:'#f6d7a8', K:'#3a1d08' };
   var FP = { R:'#e84a3a', W:'#ffffff', O:'#ff9c2a', Y:'#ffe066', G:'#3aa83c', g:'#1f7c26' };
   var FP2 = { R:'#ff7a2a', W:'#fff3c4', O:'#ffd447', Y:'#fff6c8', G:'#4fc94a', g:'#2a8f2e' };
@@ -729,6 +919,9 @@ var SPR = (function(){
     big: set(bigRows, M), bigFire: set(bigRows, MF),
     goombaA: makeSprite(GOOMBA_A, GP), goombaB: makeSprite(GOOMBA_B, GP), goombaFlat: makeSprite(GOOMBA_FLAT, GP),
     koopaA: makeSprite(KOOPA_A, KP), koopaB: makeSprite(KOOPA_B, KP), shell: makeSprite(SHELL, KP),
+    koopaRedA: makeSprite(KOOPA_A, KR), koopaRedB: makeSprite(KOOPA_B, KR), shellRed: makeSprite(SHELL, KR),
+    wingA: makeSprite(WING_A, WP), wingB: makeSprite(WING_B, WP),
+    piranha: makeSprite(PIRANHA, PP), piranha2: makeSprite(PIRANHA2, PP),
     mush: makeSprite(MUSHROOM, MP), flowerA: makeSprite(FLOWER, FP), flowerB: makeSprite(FLOWER, FP2)
   };
 })();
@@ -938,11 +1131,21 @@ function drawCheckpointStatic(g, col, gy){
 
 /* ============================ level init ============================ */
 function mkEnemy(spec, idx){
+  if (spec.t === 'piranha') {
+    return {
+      t: 'piranha', px: spec.x * TILE + TILE, pipeTop: spec.y * TILE,
+      x: spec.x * TILE + 10, y: spec.y * TILE, w: 12, h: 16,
+      vx: 0, vy: 0, dir: 1, speed: 0, state: 'hidden', timer: 0.55 + (idx % 3) * 0.4, p: 0,
+      grace: 0, onGround: false, active: true, dead: false, hitWall: 0, anim: idx * 0.37, wing: false, red: false
+    };
+  }
+  var isPara = spec.t === 'para';
   var h = spec.t === 'goomba' ? 12 : 16, w = 12;
   return {
-    t: spec.t, x: spec.x * TILE + 2, y: spec.y * TILE - h, w: w, h: h,
-    vx: 0, vy: 0, dir: (idx % 2 === 0) ? -1 : -1, speed: spec.t === 'goomba' ? ENEMY_SPEED : ENEMY_SPEED - 2,
-    state: 'walk', timer: 0, grace: 0, onGround: false, active: false, dead: false, hitWall: 0, anim: idx * 0.37
+    t: isPara ? 'koopa' : spec.t, x: spec.x * TILE + 2, y: spec.y * TILE - h, w: w, h: h,
+    vx: 0, vy: 0, dir: -1, speed: spec.t === 'goomba' ? ENEMY_SPEED : ENEMY_SPEED - 2,
+    state: 'walk', timer: 0, grace: 0, onGround: false, active: false, dead: false, hitWall: 0, anim: idx * 0.37,
+    wing: isPara, red: !!spec.red
   };
 }
 function initLevel(stageIdx, checkpointCol){
@@ -1316,6 +1519,11 @@ function collideEnemies(){
   for (var i = 0; i < enemies.length; i++) {
     var e = enemies[i];
     if (e.dead || !e.active || e.state === 'squash' || e.state === 'flip') continue;
+    if (e.t === 'piranha') {
+      if (e.state === 'hidden' || e.p < 7) continue;
+      if (aabb(p, e)) hurtPlayer(e);
+      continue;
+    }
     if (!aabb(p, e)) continue;
     var stomp = p.vy > 0 && p.prevBottom <= e.y + 7;
     if (stomp) {
@@ -1325,8 +1533,13 @@ function collideEnemies(){
         stompBounce(); addScore(100, e.x + 6, e.y - 2); AudioSys.play('stomp');
       } else if (e.t === 'koopa') {
         if (e.state === 'walk') {
-          e.state = 'shell'; e.h = 12; e.y = e.y + 4; e.vx = 0; e.dir = 0;
-          stompBounce(); addScore(100, e.x + 6, e.y - 2); AudioSys.play('stomp');
+          if (e.wing) {
+            e.wing = false; e.vy = 20;
+            stompBounce(); addScore(100, e.x + 6, e.y - 2); AudioSys.play('stomp'); puff(e.x + 6, e.y + 4);
+          } else {
+            e.state = 'shell'; e.h = 12; e.y = e.y + 4; e.vx = 0; e.dir = 0;
+            stompBounce(); addScore(100, e.x + 6, e.y - 2); AudioSys.play('stomp');
+          }
         } else if (e.state === 'shellmove') {
           e.state = 'shell'; e.vx = 0;
           stompBounce(); addScore(100, e.x + 6, e.y - 2); AudioSys.play('stomp');
@@ -1435,10 +1648,47 @@ function updateFlag(dt){
     if (clearT > 1.1) finishClear();
   }
 }
+function piranhaNear(e){
+  var p = player;
+  if (!p) return false;
+  var inX = p.x + p.w > e.px - 26 && p.x < e.px + 26;
+  var inY = (p.y + p.h) > e.pipeTop - 44 && p.y < e.pipeTop + 74;
+  return inX && inY;
+}
+function updatePiranha(e, dt){
+  if (e.dead) return;
+  if (e.state === 'flip') {
+    e.vy += GRAV * dt; e.y += e.vy * dt; e.x += e.vx * dt;
+    if (e.y > WORLD_H + 40) e.dead = true;
+    return;
+  }
+  if (e.x < cam.x - 220) return;
+  if (e.grace > 0) e.grace -= dt;
+  e.anim += dt;
+  if (e.state === 'hidden') {
+    e.p = 0;
+    if (e.timer > 0) { e.timer -= dt; return; }
+    if (piranhaNear(e)) { e.timer = 0.12; return; }
+    e.state = 'rise'; e.timer = 0;
+  } else if (e.state === 'rise') {
+    e.p += PIR_RISE * dt;
+    if (e.p >= PIR_H) { e.p = PIR_H; e.state = 'up'; e.timer = 1.45; }
+  } else if (e.state === 'up') {
+    e.p = PIR_H;
+    e.timer -= dt;
+    if (e.timer <= 0) e.state = 'down';
+  } else if (e.state === 'down') {
+    e.p -= PIR_DOWN * dt;
+    if (e.p <= 0) { e.p = 0; e.state = 'hidden'; e.timer = 1.25 + (Math.floor(e.anim * 3) % 4) * 0.2; }
+  }
+  e.x = e.px - 6; e.w = 12; e.h = 16;
+  e.y = e.pipeTop - e.p;
+}
 function updateEnemies(dt){
   for (var i = 0; i < enemies.length; i++) {
     var e = enemies[i];
     if (e.dead) continue;
+    if (e.t === 'piranha') { updatePiranha(e, dt); continue; }
     if (e.state === 'squash') { e.timer -= dt; if (e.timer <= 0) e.dead = true; continue; }
     if (e.state === 'flip') {
       e.vy += GRAV * dt; e.y += e.vy * dt; e.x += e.vx * dt;
@@ -1470,13 +1720,14 @@ function updateEnemies(dt){
       var tb = Math.floor((e.y + e.h + 2) / TILE);
       var ch = tileAt(Math.floor(fx / TILE), tb);
       if (!isSolid(ch) && ch !== 'D') { e.dir = -e.dir; e.vx = 0; }
+      if (e.wing && e.hitWall === 0) { e.vy = PARA_HOP; e.onGround = false; }
     }
     if (e.y > WORLD_H + 40) { e.dead = true; continue; }
     if (tileAt(Math.floor((e.x + e.w / 2) / TILE), Math.floor((e.y + e.h - 1) / TILE)) === 'L') { e.dead = true; continue; }
     if (e.state === 'shellmove') {
       for (var j = 0; j < enemies.length; j++) {
         var o = enemies[j];
-        if (o === e || o.dead || !o.active || o.state === 'squash' || o.state === 'flip') continue;
+        if (o === e || o.dead || !o.active || o.state === 'squash' || o.state === 'flip' || o.t === 'piranha') continue;
         if (aabb(e, o)) {
           o.state = 'flip'; o.vy = -180; o.vx = e.dir * 40;
           addScore(200, o.x + 6, o.y - 4); AudioSys.play('kick'); puff(o.x + 6, o.y + 4);
@@ -1539,6 +1790,7 @@ function updateFireballs(dt){
     for (var j = 0; j < enemies.length; j++) {
       var e = enemies[j];
       if (e.dead || !e.active || e.state === 'squash' || e.state === 'flip') continue;
+      if (e.t === 'piranha' && (e.state === 'hidden' || e.p < 7)) continue;
       if (aabb(f, e)) {
         e.state = 'flip'; e.vy = -180; e.vx = signOf(f.vx) * 40;
         addScore(200, e.x + 6, e.y - 4); AudioSys.play('kick'); puff(e.x + 6, e.y + 4);
@@ -1789,34 +2041,75 @@ function drawItems(g, camX){
     }
   }
 }
+function blitSpr(g, spr, x, y, flipX, flipY, rot){
+  if (rot) {
+    g.save();
+    g.translate(x + spr.width / 2, y + spr.height / 2);
+    g.rotate(rot);
+    g.drawImage(spr, -spr.width / 2, -spr.height / 2);
+    g.restore();
+  } else if (flipX || flipY) {
+    g.save();
+    g.translate(x + (flipX ? spr.width : 0), y + (flipY ? spr.height : 0));
+    g.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+    g.drawImage(spr, 0, 0);
+    g.restore();
+  } else {
+    g.drawImage(spr, x, y);
+  }
+}
 function drawEnemies(g, camX){
   for (var i = 0; i < enemies.length; i++) {
     var e = enemies[i];
     if (e.dead || !e.active) continue;
+    if (e.t === 'piranha') {
+      if (e.state === 'hidden' || e.p <= 0) continue;
+      var sprP = (Math.floor(now * 6) % 2) ? SPR.piranha2 : SPR.piranha;
+      var pxp = Math.round(e.px - 8), pyp = Math.round(e.pipeTop - e.p);
+      if (e.state === 'flip') {
+        blitSpr(g, sprP, Math.round(e.x) - 2, Math.round(e.y), false, true);
+      } else {
+        g.save();
+        g.beginPath();
+        g.rect(pxp - 6, pyp - 4, 28, (e.pipeTop + 5) - (pyp - 4));
+        g.clip();
+        g.drawImage(sprP, pxp, pyp);
+        g.restore();
+      }
+      continue;
+    }
     if (e.x + e.w < camX - 24 || e.x > camX + viewW + 24) continue;
     if (e.t === 'goomba') {
       var spr;
       if (e.state === 'squash') spr = SPR.goombaFlat;
-      else spr = (Math.floor(e.anim * 6) % 2) ? SPR.goombaB : SPR.goombaA;
+      else spr = (Math.floor(e.anim * 7) % 2) ? SPR.goombaB : SPR.goombaA;
       var sx = Math.round(e.x) - 2, sy = Math.round(e.y) + e.h - spr.height;
-      if (e.state === 'flip') {
-        g.save(); g.translate(sx, sy + spr.height); g.scale(1, -1); g.drawImage(spr, 0, 0); g.restore();
-      } else g.drawImage(spr, sx, sy);
-    } else {
-      var sp2;
-      if (e.state === 'walk') sp2 = (Math.floor(e.anim * 6) % 2) ? SPR.koopaB : SPR.koopaA;
-      else sp2 = SPR.shell;
-      var sx2 = Math.round(e.x) - 2, sy2 = Math.round(e.y) + e.h - sp2.height;
-      if (e.state === 'flip') {
-        g.save(); g.translate(sx2, sy2 + sp2.height); g.scale(1, -1); g.drawImage(sp2, 0, 0); g.restore();
-      } else if (e.state === 'shellmove') {
-        var flip = (Math.floor(now * 16) % 2) === 1;
-        if (flip) { g.save(); g.translate(sx2 + sp2.width, sy2); g.scale(-1, 1); g.drawImage(sp2, 0, 0); g.restore(); }
-        else g.drawImage(sp2, sx2, sy2);
-      } else {
-        if (e.dir > 0) { g.save(); g.translate(sx2 + sp2.width, sy2); g.scale(-1, 1); g.drawImage(sp2, 0, 0); g.restore(); }
-        else g.drawImage(sp2, sx2, sy2);
+      if (e.state === 'flip') blitSpr(g, spr, sx, sy, false, true);
+      else blitSpr(g, spr, sx, sy, false, false);
+      continue;
+    }
+    var walkA = e.red ? SPR.koopaRedA : SPR.koopaA;
+    var walkB = e.red ? SPR.koopaRedB : SPR.koopaB;
+    var shl = e.red ? SPR.shellRed : SPR.shell;
+    if (e.state === 'walk') {
+      var ksp = (Math.floor(e.anim * 7) % 2) ? walkB : walkA;
+      var sxk = Math.round(e.x) - 2, syk = Math.round(e.y) + e.h - ksp.height;
+      if (e.wing) {
+        var wingFlip = (Math.floor(e.anim * 16) % 2) === 1;
+        var wf = wingFlip ? SPR.wingB : SPR.wingA;
+        var wy = syk + 3 + (wingFlip ? 1 : 0);
+        blitSpr(g, wf, sxk - 8, wy, false, false);
+        blitSpr(g, wf, sxk + ksp.width - 2, wy, true, false);
       }
+      blitSpr(g, ksp, sxk, syk, e.dir > 0, false);
+    } else if (e.state === 'shellmove') {
+      var sxs = Math.round(e.x) - 2, sys = Math.round(e.y) + e.h - shl.height;
+      var spin = (Math.floor(now * 14) % 4) * Math.PI / 2;
+      blitSpr(g, shl, sxs, sys, false, false, spin);
+    } else {
+      var sxs2 = Math.round(e.x) - 2, sys2 = Math.round(e.y) + e.h - shl.height;
+      if (e.state === 'flip') blitSpr(g, shl, sxs2, sys2, false, true);
+      else blitSpr(g, shl, sxs2, sys2, false, false);
     }
   }
 }
