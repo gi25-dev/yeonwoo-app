@@ -52,9 +52,11 @@ html.touch #pad{display:flex}
 .tbtn.jump{width:100px;height:100px;font-size:24px;background:rgba(255,190,60,.28);border-color:rgba(255,210,90,.85)}
 .tbtn.fire{width:80px;height:80px;font-size:18px;background:rgba(255,90,60,.32);border-color:rgba(255,140,90,.85);visibility:hidden}
 body.hasfire .tbtn.fire{visibility:visible}
+.tbtn.pound{width:80px;height:80px;font-size:18px;background:rgba(70,150,255,.30);border-color:rgba(120,190,255,.85)}
 .tbtn.on{background:rgba(255,255,255,.42);transform:scale(.94);box-shadow:0 0 0 rgba(0,0,0,.35)}
 .tbtn.jump.on{background:rgba(255,200,70,.58)}
 .tbtn.fire.on{background:rgba(255,110,70,.62)}
+.tbtn.pound.on{background:rgba(110,180,255,.62)}
 
 /* ---------- overlay & panels ---------- */
 #overlay{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(8,11,32,.72);z-index:4;overflow:hidden}
@@ -69,6 +71,8 @@ body.hasfire .tbtn.fire{visibility:visible}
 .stageCard{flex:1 1 0;min-width:0;padding:10px 6px;border-radius:13px;background:#2a3472;border:2px solid #3a48a0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff}
 .stageCard.sel{border-color:#ffd447;background:#3b48a8;box-shadow:0 0 0 2px rgba(255,212,71,.25)}
 .stageCard:active{transform:translateY(1px)}
+.stageCard.bossCard{background:#3a1d44;border-color:#7a3f8a}
+.stageCard.bossCard.sel{border-color:#ffd447;background:#4d2860}
 .stNum{font-size:18px;font-weight:900;font-family:"Courier New",Courier,monospace;color:#ffd447;line-height:1.1}
 .stName{font-size:13px;font-weight:800;line-height:1.2}
 .stMeta{font-size:10px;color:#b9c6ff;font-weight:700;line-height:1.2}
@@ -110,32 +114,46 @@ body.hasfire .tbtn.fire{visibility:visible}
   .stName{font-size:12px}
   .clrTitle{font-size:22px}
   .statRow{font-size:14px;padding:6px 0}
-  html.touch #pad{height:124px;padding:0 14px}
-  .tbtn::before{top:-8px;left:-8px;right:-8px;bottom:-8px}
-  .padL{gap:18px}
-  .padR{gap:16px}
-  .tbtn svg{width:34px;height:34px}
-  .tbtn.dir{width:72px;height:72px}
-  .tbtn.jump{width:86px;height:86px;font-size:22px}
-  .tbtn.fire{width:66px;height:66px;font-size:16px}
+  html.touch #pad{height:124px;padding:0 12px}
+  .tbtn::before{top:-5px;left:-5px;right:-5px;bottom:-5px}
+  .padL{gap:12px}
+  .padR{gap:10px}
+  .tbtn svg{width:32px;height:32px}
+  .tbtn.dir{width:62px;height:62px}
+  .tbtn.jump{width:82px;height:82px;font-size:21px}
+  .tbtn.fire{width:54px;height:54px;font-size:14px}
+  .tbtn.pound{width:60px;height:60px;font-size:15px}
+}
+@media (max-width:380px){
+  html.touch #pad{padding:0 8px}
+  .tbtn::before{top:-4px;left:-4px;right:-4px;bottom:-4px}
+  .padL{gap:10px}
+  .padR{gap:8px}
+  .tbtn svg{width:28px;height:28px}
+  .tbtn.dir{width:58px;height:58px}
+  .tbtn.jump{width:74px;height:74px;font-size:19px}
+  .tbtn.fire{width:48px;height:48px;font-size:13px}
+  .tbtn.pound{width:54px;height:54px;font-size:14px}
 }
 @media (max-width:350px){
-  html.touch #pad{padding:0 8px}
-  .padL{gap:12px}
-  .padR{gap:12px}
-  .tbtn svg{width:30px;height:30px}
-  .tbtn.dir{width:66px;height:66px}
-  .tbtn.jump{width:78px;height:78px;font-size:20px}
-  .tbtn.fire{width:58px;height:58px;font-size:14px}
+  .tbtn::before{top:-3px;left:-3px;right:-3px;bottom:-3px}
+  .padL{gap:8px}
+  .padR{gap:6px}
+  .tbtn.dir{width:54px;height:54px}
+  .tbtn.jump{width:70px;height:70px;font-size:18px}
+  .tbtn.fire{width:46px;height:46px;font-size:13px}
+  .tbtn.pound{width:50px;height:50px;font-size:13px}
 }
 @media (max-height:430px){
-  html.touch #pad{height:106px;padding:0 22px}
-  .padL{gap:18px}
-  .padR{gap:16px}
-  .tbtn svg{width:32px;height:32px}
-  .tbtn.dir{width:68px;height:68px}
-  .tbtn.jump{width:82px;height:82px;font-size:20px}
-  .tbtn.fire{width:62px;height:62px;font-size:15px}
+  html.touch #pad{height:106px;padding:0 16px}
+  .tbtn::before{top:-5px;left:-5px;right:-5px;bottom:-5px}
+  .padL{gap:14px}
+  .padR{gap:12px}
+  .tbtn svg{width:30px;height:30px}
+  .tbtn.dir{width:64px;height:64px}
+  .tbtn.jump{width:80px;height:80px;font-size:20px}
+  .tbtn.fire{width:54px;height:54px;font-size:14px}
+  .tbtn.pound{width:60px;height:60px;font-size:15px}
 }
 @media (max-width:520px){
   .stages{flex-direction:column}
@@ -188,13 +206,15 @@ body.hasfire .tbtn.fire{visibility:visible}
           <button class="stageCard sel" data-i="0" type="button"><span class="stNum">1-1</span><span class="stName">푸른 초원</span><span class="stMeta" id="stMeta0">도전!</span></button>
           <button class="stageCard" data-i="1" type="button"><span class="stNum">1-2</span><span class="stName">별빛 동굴</span><span class="stMeta" id="stMeta1">도전!</span></button>
           <button class="stageCard" data-i="2" type="button"><span class="stNum">1-3</span><span class="stName">성 앞 하늘다리</span><span class="stMeta" id="stMeta2">도전!</span></button>
+          <button class="stageCard bossCard" data-i="3" type="button"><span class="stNum">1-4</span><span class="stName">쿠파성</span><span class="stMeta" id="stMeta3">도전!</span></button>
         </div>
         <button class="bigBtn" id="btnStart" type="button">게임 시작</button>
         <div class="guide">
-          <div><b>PC 키보드</b> ← → 또는 A D 이동 · Space / ↑ / W 점프 · Z / Shift 불꽃 · P 일시정지</div>
-          <div><b>태블릿·폰</b> 왼쪽 ◀ ▶ 로 이동, 오른쪽 <b>점프</b> 버튼! 불꽃을 먹으면 <b>불꽃</b> 버튼이 생겨요.</div>
-          <div><b>꿀팁</b> 적을 위에서 밟으면 점수! 거북이 등껍질은 차서 굴리세요. ? 블록은 아래에서 머리로 치고, 큰 상태에서는 벽돌이 깨져요.</div>
-          <div><b>몬스터</b> 날개 거북이는 밟으면 날개가 사라지고, 파이프의 뻐끔플라워는 파이프 옆에 있으면 안 나와요. 불꽃으로 처치!</div>
+          <div><b>PC 키보드</b> ← → 또는 A D 이동 · Space / ↑ / W 점프 · ↓ / S 공중에서 <b>찧기</b> · Z / Shift 불꽃 · P 일시정지</div>
+          <div><b>태블릿·폰</b> 왼쪽 ◀ ▶ 이동, 오른쪽 <b>점프</b>·<b>찧기</b> 버튼! 불꽃을 먹으면 <b>불꽃</b> 버튼이 생겨요.</div>
+          <div><b>찧기</b> 공중에서 ↓(찧기)를 누르면 잠깐 회전한 뒤 쾅! 아래의 ? 블록·벽돌을 위에서 찧어 깨고, 아래에 있는 적은 한 번에 처치해요. ? 블록이나 관 위에 올라가서 찧어 보세요!</div>
+          <div><b>꿀팁</b> 적을 위에서 밟으면 점수! 거북이 등껍질은 차서 굴리세요. 큰 상태에서는 벽돌이 깨져요.</div>
+          <div><b>몬스터</b> <b>가시돌이</b>는 밟거나 찧으면 아파요 — 불꽃이나 굴린 등껍질로 처치! <b>마귀</b>는 마법 탄을 쏘고, 밟기·찧기·불꽃으로 처치! 날개 거북이는 밟으면 날개가 사라져요. 뻐끔플라워는 파이프 옆에 있으면 안 나와요.</div>
         </div>
       </div>
 
@@ -223,7 +243,7 @@ body.hasfire .tbtn.fire{visibility:visible}
           </svg>
         </div>
         <div class="statBox">
-          <div class="statRow"><span>깃대 보너스</span><span id="clrFlag">+0</span></div>
+          <div class="statRow"><span id="clrFlagLab">깃대 보너스</span><span id="clrFlag">+0</span></div>
           <div class="statRow"><span>시간 보너스</span><span id="clrTime">+0</span></div>
           <div class="statRow"><span>총점</span><span id="clrScore">0</span></div>
           <div class="statRow"><span>최고 점수</span><span id="clrBest">0</span></div>
@@ -258,6 +278,7 @@ body.hasfire .tbtn.fire{visibility:visible}
     </div>
     <div class="padR">
       <button class="tbtn fire" id="btnFire" type="button" aria-label="불꽃">불꽃</button>
+      <button class="tbtn pound" id="btnPound" type="button" aria-label="찧기">찧기</button>
       <button class="tbtn jump" id="btnJump" type="button" aria-label="점프">점프</button>
     </div>
   </div>
@@ -269,12 +290,14 @@ body.hasfire .tbtn.fire{visibility:visible}
 if (('ontouchstart' in window) || (navigator.maxTouchPoints > 0)) {
   document.documentElement.className += ' touch';
 }
-var STAGES_DATA = [{"id": "1-1", "name": "푸른 초원", "theme": "grass", "time": 300, "w": 212, "start": 2, "checkpoint": 98, "flag": 190, "castle": 195, "rows": ["                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                          ooo                                                                                                                       ", "        ooo   ?   B?BMB         B?Bc             B?BB                 ooo       BFB?B               ?BM        S  S                         B?B?B                     BcB?B          S                              ", "                                        []                  []                            SSS                 SS  SS   ooo          []                   ooo     ooo                SS                              ", "                            []          {}                  {}                                               SSS  SSS               {}                                             SSS                              ", "                            {}          {}                  {}                                              SSSS  SSSS              {}                                            SSSS                              ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 21, "y": 13}, {"t": "goomba", "x": 24, "y": 13}, {"t": "goomba", "x": 34, "y": 13}, {"t": "piranha", "x": 40, "y": 10}, {"t": "goomba", "x": 45, "y": 13}, {"t": "goomba", "x": 47, "y": 13}, {"t": "koopa", "x": 56, "y": 13}, {"t": "goomba", "x": 78, "y": 13}, {"t": "goomba", "x": 81, "y": 13}, {"t": "koopa", "x": 86, "y": 13}, {"t": "goomba", "x": 105, "y": 13}, {"t": "goomba", "x": 106, "y": 13}, {"t": "goomba", "x": 125, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "piranha", "x": 132, "y": 10}, {"t": "koopa", "x": 137, "y": 13}, {"t": "para", "x": 145, "y": 13, "red": false}, {"t": "goomba", "x": 147, "y": 13}, {"t": "goomba", "x": 151, "y": 13}, {"t": "koopa", "x": 157, "y": 13}, {"t": "goomba", "x": 167, "y": 13}, {"t": "goomba", "x": 171, "y": 13}, {"t": "koopa", "x": 175, "y": 13}], "platforms": []}, {"id": "1-2", "name": "별빛 동굴", "theme": "cave", "time": 320, "w": 196, "start": 2, "checkpoint": 80, "flag": 183, "castle": 188, "rows": ["RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "      RR       R        RR           R            RR                R             RR           R            RR            RR                RR               R            RR            RR          ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                  oooo                                                                                                                                              ", "                                    oo       oooo                                                       ?M?                                                                                         ", "        F ? ooo B?BcB         ooo                 SSSS   M    ooo     B?BcB                    ooo                           B?B?B oooo                ooooo B?BMB             S                    ", "                                    []       SSSS                                     []                                 []                                                   SS                    ", "                                    {}                                                {}      SS                         {}         SS                                       SSS                    ", "                                    {}                                                {}                                 {}                                                 SSSS                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 19, "y": 13}, {"t": "goomba", "x": 22, "y": 13}, {"t": "koopa", "x": 26, "y": 13}, {"t": "goomba", "x": 41, "y": 13}, {"t": "goomba", "x": 44, "y": 13}, {"t": "koopa", "x": 55, "y": 13}, {"t": "para", "x": 68, "y": 13, "red": false}, {"t": "goomba", "x": 74, "y": 13}, {"t": "goomba", "x": 77, "y": 13}, {"t": "koopa", "x": 82, "y": 13, "red": true}, {"t": "piranha", "x": 86, "y": 10}, {"t": "goomba", "x": 89, "y": 13}, {"t": "goomba", "x": 91, "y": 13}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 117, "y": 13, "red": true}, {"t": "piranha", "x": 121, "y": 10}, {"t": "goomba", "x": 128, "y": 13}, {"t": "goomba", "x": 139, "y": 13}, {"t": "goomba", "x": 142, "y": 13}, {"t": "para", "x": 137, "y": 13, "red": false}, {"t": "koopa", "x": 147, "y": 13}, {"t": "goomba", "x": 165, "y": 13}, {"t": "goomba", "x": 168, "y": 13}], "platforms": [{"x": 29, "y": 11, "w": 2, "ax": "x", "amp": 2.5, "speed": 1.1}, {"x": 61, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.4}, {"x": 97, "y": 10, "w": 2, "ax": "x", "amp": 1.5, "speed": 1.1}]}, {"id": "1-3", "name": "성 앞 하늘다리", "theme": "sky", "time": 320, "w": 208, "start": 2, "checkpoint": 68, "flag": 180, "castle": 185, "rows": ["                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                     oooo                                     oo                                       ooo                                                                      ", "                   ooo         ooo     M ooo                      F      oo                   DD            B?BcB         ooooo                       M  oo           ooo    S                                  ", "                        DDDD                         DDDD                                 DD                                           DDD                                  SS                                  ", "           DDDDDD  DDD                       DDDDDD                         DDDDDDDD  DD                           []    DDDDDDDD  DD                       DDDDDDDD       SSS                                  ", "                                                                                                                   {}                                                     SSSS                                  ", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL"], "enemies": [{"t": "goomba", "x": 42, "y": 13}, {"t": "koopa", "x": 47, "y": 11, "red": true}, {"t": "goomba", "x": 71, "y": 13}, {"t": "goomba", "x": 79, "y": 11}, {"t": "koopa", "x": 82, "y": 11}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "piranha", "x": 115, "y": 11}, {"t": "koopa", "x": 118, "y": 13}, {"t": "goomba", "x": 124, "y": 11}, {"t": "koopa", "x": 127, "y": 11, "red": true}, {"t": "goomba", "x": 152, "y": 13}, {"t": "goomba", "x": 158, "y": 11}, {"t": "koopa", "x": 161, "y": 11}, {"t": "para", "x": 168, "y": 13, "red": true}, {"t": "goomba", "x": 176, "y": 13}], "platforms": [{"x": 30, "y": 11, "w": 3, "ax": "x", "amp": 2, "speed": 1.2}, {"x": 59, "y": 10, "w": 2, "ax": "y", "amp": 2, "speed": 1.1}, {"x": 98, "y": 10, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.3}, {"x": 140, "y": 11, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.5}]}];
+var STAGES_DATA = [{"id": "1-1", "name": "푸른 초원", "theme": "grass", "time": 300, "w": 212, "start": 2, "checkpoint": 98, "flag": 190, "castle": 195, "rows": ["                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "        ooo                                                           ooo                 o?o                  S  S                                                                  S                              ", "            ? ?   B?BMB         B?Bc             B?BB                           BFB?B     SSS       ?BM       SS  SS   ooo                  B?B?B        ooo     ooo  BcB?B         SS                              ", "     ?B                  ?B []        ? []            ?     []             ??           ?       ?B     ?     SSS  SSS      ?        [] ?              ?                      B?    SSS  ??                          ", "                            {}          {}                  {}                                              SSSS  SSSS              {}                                            SSSS                              ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 21, "y": 13}, {"t": "goomba", "x": 24, "y": 13}, {"t": "goomba", "x": 34, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "goomba", "x": 45, "y": 13}, {"t": "goomba", "x": 47, "y": 13}, {"t": "koopa", "x": 56, "y": 13}, {"t": "goomba", "x": 78, "y": 13}, {"t": "goomba", "x": 81, "y": 13}, {"t": "koopa", "x": 86, "y": 13}, {"t": "goomba", "x": 105, "y": 13}, {"t": "goomba", "x": 106, "y": 13}, {"t": "goomba", "x": 125, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "piranha", "x": 132, "y": 11}, {"t": "koopa", "x": 137, "y": 13}, {"t": "para", "x": 145, "y": 13, "red": false}, {"t": "goomba", "x": 147, "y": 13}, {"t": "goomba", "x": 151, "y": 13}, {"t": "spiny", "x": 154, "y": 13}, {"t": "koopa", "x": 157, "y": 13}, {"t": "goomba", "x": 167, "y": 13}, {"t": "goomba", "x": 171, "y": 13}, {"t": "koopa", "x": 175, "y": 13}], "platforms": []}, {"id": "1-2", "name": "별빛 동굴", "theme": "cave", "time": 320, "w": 196, "start": 2, "checkpoint": 80, "flag": 183, "castle": 188, "rows": ["RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "      RR       R        RR           R            RR                R             RR           R            RR            RR                RR               R            RR            RR          ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                  oo?                                                                                                                                               ", "            ooo               ooo            oooo SSSS        ooo                              ooo      ?M?                        oooo                ooooo                   S                    ", "        F ?     B?BcB               oo       SSSS        M            B?BcB                                                  B?B?B                           B?BMB            SS                    ", "     ??                           ? []                     ?       ?        ? B       []      SS     MSS                 [] ?       SS  ?       ?                  ?         SSS                    ", "                                    {}                                                {}                                 {}                                                 SSSS                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 19, "y": 13}, {"t": "goomba", "x": 22, "y": 13}, {"t": "spiny", "x": 24, "y": 13}, {"t": "koopa", "x": 26, "y": 13}, {"t": "piranha", "x": 36, "y": 11}, {"t": "goomba", "x": 41, "y": 13}, {"t": "goomba", "x": 44, "y": 13}, {"t": "spiny", "x": 48, "y": 13}, {"t": "koopa", "x": 55, "y": 13}, {"t": "para", "x": 68, "y": 13, "red": false}, {"t": "goomba", "x": 74, "y": 13}, {"t": "goomba", "x": 77, "y": 13}, {"t": "spiny", "x": 79, "y": 13}, {"t": "koopa", "x": 82, "y": 13, "red": true}, {"t": "piranha", "x": 86, "y": 11}, {"t": "goomba", "x": 89, "y": 13}, {"t": "spiny", "x": 91, "y": 13}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 117, "y": 13, "red": true}, {"t": "piranha", "x": 121, "y": 11}, {"t": "goomba", "x": 128, "y": 13}, {"t": "goomba", "x": 139, "y": 13}, {"t": "goomba", "x": 142, "y": 13}, {"t": "para", "x": 137, "y": 13, "red": false}, {"t": "koopa", "x": 147, "y": 13}, {"t": "spiny", "x": 149, "y": 13}, {"t": "goomba", "x": 165, "y": 13}, {"t": "goomba", "x": 168, "y": 13}, {"t": "spiny", "x": 170, "y": 13}], "platforms": [{"x": 29, "y": 11, "w": 2, "ax": "x", "amp": 2.5, "speed": 1.1}, {"x": 61, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.4}, {"x": 97, "y": 10, "w": 2, "ax": "x", "amp": 1.5, "speed": 1.1}]}, {"id": "1-3", "name": "성 앞 하늘다리", "theme": "sky", "time": 320, "w": 208, "start": 2, "checkpoint": 68, "flag": 180, "castle": 185, "rows": ["                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                     oooo                                     oo                                       ooo                                                                      ", "                   ooo         ooo       ooo                             oo                   DD                          ooooo                          oo           ooo    S                                  ", "                        DDDD            M            DDDD         F                       DD                B?BcB                      DDD            M                     SS                                  ", "    ?      DDDDDD  DDD               ?       DDDDDD                  ??     DDDDDDDD  DD                   ?      ?[]    DDDDDDDD  DD                ?      DDDDDDDD       SSS ?                                ", "                                                                                                                   {}                                                     SSSS                                  ", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL"], "enemies": [{"t": "spiny", "x": 38, "y": 13}, {"t": "goomba", "x": 42, "y": 13}, {"t": "koopa", "x": 47, "y": 11, "red": true}, {"t": "goomba", "x": 71, "y": 13}, {"t": "goomba", "x": 79, "y": 11}, {"t": "koopa", "x": 82, "y": 11}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "piranha", "x": 115, "y": 11}, {"t": "spiny", "x": 117, "y": 13}, {"t": "koopa", "x": 119, "y": 13}, {"t": "goomba", "x": 124, "y": 11}, {"t": "koopa", "x": 127, "y": 11, "red": true}, {"t": "spiny", "x": 148, "y": 13}, {"t": "goomba", "x": 152, "y": 13}, {"t": "goomba", "x": 158, "y": 11}, {"t": "koopa", "x": 161, "y": 11}, {"t": "para", "x": 168, "y": 13, "red": true}, {"t": "magi", "x": 172, "y": 7, "amp": 20}, {"t": "goomba", "x": 176, "y": 13}, {"t": "spiny", "x": 178, "y": 13}], "platforms": [{"x": 30, "y": 11, "w": 3, "ax": "x", "amp": 2, "speed": 1.2}, {"x": 59, "y": 10, "w": 2, "ax": "y", "amp": 2, "speed": 1.1}, {"x": 98, "y": 10, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.3}, {"x": 140, "y": 11, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.5}]}, {"id": "1-4", "name": "쿠파성", "theme": "castle", "time": 400, "w": 230, "start": 2, "checkpoint": 122, "flag": 229, "castle": 226, "rows": ["                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "       ooo                      oooo                                    oooo                                    oooo   oo                                                                                                             ", "           ?  B?BMB                              B?B?B                            S S             B?BFB                      B?BMB                                                                                                    ", "    ??                ?B              ? []  ?B M                ?                SS SS    []  ??         ?                           ??    []   [] ?   ==============================================                                 ", "                                        {}                                      SSS SSS   {}                                               {}   {}                                                                                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 17, "y": 13}, {"t": "goomba", "x": 20, "y": 13}, {"t": "spiny", "x": 26, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "goomba", "x": 55, "y": 13}, {"t": "spiny", "x": 58, "y": 13}, {"t": "koopa", "x": 62, "y": 13}, {"t": "magi", "x": 66, "y": 8, "amp": 20}, {"t": "spiny", "x": 88, "y": 13}, {"t": "piranha", "x": 90, "y": 11}, {"t": "goomba", "x": 96, "y": 13}, {"t": "magi", "x": 101, "y": 6, "amp": 26}, {"t": "spiny", "x": 104, "y": 13}, {"t": "koopa", "x": 107, "y": 13}, {"t": "goomba", "x": 126, "y": 13}, {"t": "spiny", "x": 131, "y": 13}, {"t": "magi", "x": 136, "y": 7, "amp": 22}, {"t": "piranha", "x": 139, "y": 11}, {"t": "koopa", "x": 142, "y": 13}, {"t": "piranha", "x": 144, "y": 11}, {"t": "spiny", "x": 146, "y": 13}, {"t": "goomba", "x": 149, "y": 13}], "platforms": [{"x": 31, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.2}, {"x": 71, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.3}, {"x": 111, "y": 11, "w": 2, "ax": "x", "amp": 2.4, "speed": 1.2}], "boss": {"x": 174, "y": 11, "hp": 5}, "axe": 199, "bridge": [151, 196, 11]}];
 
 var TILE = 16, ROWS = 15, WORLD_H = 240;
-var GRAV = 640, JUMP_V = -275, JUMP_CUT = -140, MAX_FALL = 310, MAX_RUN = 116, ACC = 640, AIR_ACC = 430, FRIC = 900;
+var GRAV = 640, JUMP_V = -275, JUMP_CUT = -215, MAX_FALL = 310, MAX_RUN = 116, ACC = 640, AIR_ACC = 430, FRIC = 900;
 var ENEMY_SPEED = 30, SHELL_SPEED = 215;
 var PARA_HOP = -186, PIR_H = 20, PIR_RISE = 54, PIR_DOWN = 62;
+var POUND_HANG = 0.2, POUND_V = 470, POUND_GRAV = 1300, POUND_MAX = 580, POUND_R = 34;
+var MAGI_BOLT = 88, BOSS_HP = 5;
 var BUMP_DUR = 0.18;
 var STORE_KEY = 'yeonwoo-mario-v1';
 var FLOOR_Y = 13 * TILE;
@@ -347,7 +370,15 @@ var AudioSys = (function(){
     gameover: function(){ var ns = [392, 330, 262, 196]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.22, 0.3, 'triangle', 0.18); },
     oneup: function(){ var ns = [784, 988, 1175, 1568]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.08, 0.12, 'square', 0.13); },
     checkpoint: function(){ note(659, 0, 0.1, 'square', 0.13); note(880, 0.1, 0.14, 'square', 0.13); note(1319, 0.2, 0.18, 'square', 0.13); },
-    start: function(){ note(523, 0, 0.1, 'square', 0.13); note(784, 0.1, 0.1, 'square', 0.13); note(1047, 0.2, 0.18, 'square', 0.13); }
+    start: function(){ note(523, 0, 0.1, 'square', 0.13); note(784, 0.1, 0.1, 'square', 0.13); note(1047, 0.2, 0.18, 'square', 0.13); },
+    poundSpin: function(){ note(640, 0, 0.18, 'square', 0.11, 300); noise(0, 0.12, 0.07); },
+    poundHit: function(){ note(110, 0, 0.22, 'square', 0.26, 40); noise(0, 0.24, 0.34); note(64, 0.02, 0.28, 'triangle', 0.26, 30); },
+    bossHit: function(){ note(190, 0, 0.16, 'sawtooth', 0.18, 70); noise(0, 0.14, 0.2); },
+    bossLand: function(){ note(72, 0, 0.24, 'square', 0.24, 34); noise(0, 0.16, 0.22); },
+    bossFire: function(){ noise(0, 0.3, 0.16); note(220, 0, 0.3, 'sawtooth', 0.1, 90); },
+    magic: function(){ note(880, 0, 0.09, 'triangle', 0.12, 1320); note(1046, 0.09, 0.14, 'triangle', 0.1, 1568); },
+    axe: function(){ noise(0, 0.26, 0.3); note(150, 0, 0.3, 'square', 0.2, 52); note(660, 0.06, 0.2, 'square', 0.13, 990); },
+    bossFall: function(){ note(420, 0, 0.5, 'sawtooth', 0.18, 60); noise(0.18, 0.4, 0.3); }
   };
   function play(name){
     if (!enabled) return;
@@ -379,12 +410,13 @@ var selectedStage = 0;
 var run = { score: 0, coins: 0, lives: 3, stageIdx: 0, checkpoint: -1 };
 var level = null, staticCv = null, sctx = null;
 var player = null;
-var bumps = {}, items = [], fireballs = [], particles = [], pops = [], platforms = [], enemies = [];
+var bumps = {}, items = [], fireballs = [], particles = [], pops = [], platforms = [], enemies = [], bolts = [];
+var boss = null, axe = null, collapse = null, bossClearT = 0, shakeT = 0;
 var flagDrop = 0, flagStartY = 0, flagBonus = 0, clearPhase = '', clearT = 0, deathT = 0, timeAcc = 0, timeVal = 300, poleCX = 0;
 var checkpointX = -1, checkpointHit = false, cpY = 0;
 var fireCd = 0, clearConfetti = false;
 var T = null, bgCv = null, bgClouds = [], bgStars = [];
-var input = { left: false, right: false, jump: false, jumpQueued: 0, fire: false };
+var input = { left: false, right: false, jump: false, jumpQueued: 0, fire: false, pound: false, poundQueued: 0 };
 
 /* ============================ storage ============================ */
 function loadSave(){
@@ -887,6 +919,129 @@ var FLOWER = [
 '................'
 ];
 
+/* --- spiny (가시돌이) --- */
+var SPINY_A = [
+'................',
+'....W..WW..W....',
+'...WWWWWWWWWW...',
+'..SWWWWWWWWWWS..',
+'.OODDDDDDDDDDOO.',
+'.ORRRRRRRRRRRRO.',
+'ORRLRRRLLRRRLRRO',
+'ORRRRRRRRRRRRRRO',
+'ORRLRRRRRRRLRRRO',
+'.ORRRRRRRRRRRRO.',
+'.OODDDDDDDDDDOO.',
+'..OYYYYYYYYYYO..',
+'..YYYKYYYYKYYY..',
+'..YYYYYYYYYYYY..',
+'...FF......FF...',
+'..FFFF....FFFF..'
+];
+var SPINY_B = [
+'................',
+'....W..WW..W....',
+'...WWWWWWWWWW...',
+'..SWWWWWWWWWWS..',
+'.OODDDDDDDDDDOO.',
+'.ORRRRRRRRRRRRO.',
+'ORRLRRRLLRRRLRRO',
+'ORRRRRRRRRRRRRRO',
+'ORRLRRRRRRRLRRRO',
+'.ORRRRRRRRRRRRO.',
+'.OODDDDDDDDDDOO.',
+'..OYYYYYYYYYYO..',
+'..YYYKYYYYKYYY..',
+'..YYYYYYYYYYYY..',
+'...FF.....FFFF..',
+'..FFFF.....FFF..'
+];
+/* --- magikoopa (마귀) --- */
+var MAGI_A = [
+'.......BB.......',
+'......BBBB......',
+'.....BBLBBB.....',
+'....BBBLBBBB....',
+'...BBBBBBBBBB...',
+'...BBBBBLBBBB...',
+'.GGGGGGGGGGGGGG.',
+'..BBSSSSSSSSBB..',
+'..BKKWWSSWWKKB..',
+'...SSSSSSSSSS...',
+'....SSSSSSSS....',
+'...BBBBBBBBBB...',
+'..BBBBGYYGBBBB..',
+'..BBBGYYYYGBBB..',
+'..BBBBBBBBBBBB..',
+'...BB......BB...'
+];
+var MAGI_B = [
+'........BB......',
+'.......BBBB.....',
+'......BBLBBB....',
+'.....BBBLBBBB...',
+'....BBBBBBBBBB..',
+'...BBBBBLBBBBB..',
+'..GGGGGGGGGGGGG.',
+'..BBSSSSSSSSBB..',
+'..BKKSSSSSSKKB..',
+'...SSSKKKKSSS...',
+'....SSSSSSSS....',
+'...BBBBBBBBBB...',
+'..BBBBGYYGBBBB..',
+'..BBBGYYYYGBBB..',
+'..BBBBBBBBBBBB..',
+'..BBB........BBB'
+];
+/* --- bowser (쿠파) 24x26 --- */
+var BOWSER = [
+'.....W..........W.......',
+'....WWW........WWW......',
+'....WWWW......WWWW......',
+'...HHHHHHHHHHHHHHHH.....',
+'..HHHHHHHHHHHHHHHHHHH...',
+'..HHGGGGGGGGGGGGGGHHH...',
+'..HGGGGGGGGGGGGGGGGHH...',
+'..GGGGEEEGGGGEEEGGGG....',
+'..GGGGEEKGGGGEEKGGGG....',
+'..GGGGGGGGGGGGGGGGGGG...',
+'..GGGGGGGGGGGGGGGGGGG...',
+'..GGMMMMMMMMMMMMMGGG....',
+'..GGMTTMTTMTTMTTMGGG....',
+'..GGMMTTMMTTMMTTMGGG....',
+'..GGMMMMMMMMMMMMMGGG....',
+'...GGGGGGGGGGGGGGGGG....',
+'..SSSSSSGGGGGYYGGGGG....',
+'.SSWWSSSSGGGYYYYYGGG....',
+'SSWWWWSSSSGYYYYYYYGG....',
+'SSSWWWWSSSSYYYYYYYYG....',
+'SSSSWWSSSSSYYYYYYYYYG...',
+'.SSSSSSSSSSYYYYYYYYYY...',
+'..SSSSSSSSSYYYYYYYYYY...',
+'...GGGGGGGGGGGGGGGGG....',
+'...GGGGG....GGGGGGG.....',
+'..GGGGGG....GGGGGGGG....'
+];
+/* --- axe switch --- */
+var AXE = [
+'....WWWWWW....',
+'...WWSSSSWW...',
+'..WWSSSSSSW...',
+'.WWSSSSSSSW...',
+'WWSSSSSWWWSW..',
+'WWSSSSW...WSW.',
+'WWSSSSW...WSW.',
+'.WWSSSSSWWWSW.',
+'..WWSSSSSSW...',
+'...WWSSSSW....',
+'....WWWWW.RR..',
+'..........RR..',
+'..........RR..',
+'..........RR..',
+'..........rr..',
+'..........rr..'
+];
+
 function makeSprite(rows, pal){
   var c = mkCv(rows[0].length, rows.length), g = c.getContext('2d');
   for (var y = 0; y < rows.length; y++) {
@@ -909,6 +1064,10 @@ var SPR = (function(){
   var MP = { R:'#e33125', W:'#ffffff', S:'#f6d7a8', K:'#3a1d08' };
   var FP = { R:'#e84a3a', W:'#ffffff', O:'#ff9c2a', Y:'#ffe066', G:'#3aa83c', g:'#1f7c26' };
   var FP2 = { R:'#ff7a2a', W:'#fff3c4', O:'#ffd447', Y:'#fff6c8', G:'#4fc94a', g:'#2a8f2e' };
+  var SP = { R:'#e2482a', D:'#8c2412', L:'#ff8a5c', W:'#f6f8ff', S:'#b9c6dc', Y:'#f8d98a', K:'#2a1208', F:'#f2a030', O:'#5a1a08' };
+  var MG = { B:'#2c58dc', L:'#7aa8ff', W:'#ffffff', S:'#f8d8b0', K:'#1a1a26', G:'#ffd447', Y:'#ffe066', R:'#b07a3c' };
+  var BS = { G:'#3fae3c', H:'#e2341e', E:'#ffffff', K:'#1a1a1a', M:'#7a1010', T:'#fff8e0', S:'#1e6a28', W:'#fff4d8', Y:'#f8d64a' };
+  var AX = { W:'#dfe4f0', S:'#8a94ac', R:'#8a5a2a', r:'#5a3616' };
   function set(rowsList, pal){
     return { idle: makeSprite(rowsList[0], pal), walkA: makeSprite(rowsList[1], pal), walkB: makeSprite(rowsList[2], pal), jump: makeSprite(rowsList[3], pal) };
   }
@@ -922,7 +1081,10 @@ var SPR = (function(){
     koopaRedA: makeSprite(KOOPA_A, KR), koopaRedB: makeSprite(KOOPA_B, KR), shellRed: makeSprite(SHELL, KR),
     wingA: makeSprite(WING_A, WP), wingB: makeSprite(WING_B, WP),
     piranha: makeSprite(PIRANHA, PP), piranha2: makeSprite(PIRANHA2, PP),
-    mush: makeSprite(MUSHROOM, MP), flowerA: makeSprite(FLOWER, FP), flowerB: makeSprite(FLOWER, FP2)
+    mush: makeSprite(MUSHROOM, MP), flowerA: makeSprite(FLOWER, FP), flowerB: makeSprite(FLOWER, FP2),
+    spinyA: makeSprite(SPINY_A, SP), spinyB: makeSprite(SPINY_B, SP),
+    magiA: makeSprite(MAGI_A, MG), magiB: makeSprite(MAGI_B, MG),
+    bowser: makeSprite(BOWSER, BS), axe: makeSprite(AXE, AX)
   };
 })();
 
@@ -943,13 +1105,21 @@ function buildTiles(theme){
           pipe:'#2a9aa8', pipeL:'#74dbe2', pipeD:'#145c68',
           used:'#5c6192', usedL:'#8a90c4', usedD:'#3a3e68',
           plat:'#ffffff', platShade:'#cfe6ff', platEdge:'#9cc4ee' };
-  } else {
+  } else if (theme === 'sky') {
     P = { dirt:'#6f5878', dirtD:'#4c3a56', dirtL:'#8d7196', grass:'#c9a0d6', grassD:'#7c5a8a', grassL:'#e6c8ee',
           stone:'#c9a6d6', stoneL:'#f0d8f8', stoneD:'#8a6a9a', stoneE:'#5e4468',
           brick:'#c0685a', brickL:'#f0a898', brickD:'#7a3a40', mortar:'#5a2428',
           pipe:'#a04ad0', pipeL:'#dc9cf4', pipeD:'#5e2480',
           used:'#a8827a', usedL:'#d0aaa0', usedD:'#70524e',
           plat:'#ffffff', platShade:'#ffe3f2', platEdge:'#e8a8cc' };
+  } else {
+    /* castle (쿠파성) */
+    P = { dirt:'#443c5e', dirtD:'#2a2440', dirtL:'#625882', grass:'#8f84b8', grassD:'#4e4470', grassL:'#c0b4e4',
+          stone:'#746c98', stoneL:'#a89ed4', stoneD:'#48406a', stoneE:'#2a2442',
+          brick:'#8a4c78', brickL:'#c48ab0', brickD:'#52284a', mortar:'#2e1430',
+          pipe:'#8c3ec0', pipeL:'#d090f4', pipeD:'#4a1c70',
+          used:'#6c6088', usedL:'#9a8ec0', usedD:'#423a5e',
+          plat:'#ffe8d8', platShade:'#e0b0a8', platEdge:'#a06070' };
   }
   var t = {};
   // ---- ground fill
@@ -1039,11 +1209,18 @@ function buildTiles(theme){
   px(plg, 0, 8, 16, 3, P.platShade); px(plg, 2, 11, 12, 2, P.platEdge);
   px(plg, 1, 1, 3, 2, '#ffffff');
   t.plat = pl;
+  // ---- bridge plank (=)
+  var br = mkCv(16, 16), brg = br.getContext('2d');
+  px(brg, 0, 3, 16, 10, '#7a4a22'); px(brg, 0, 3, 16, 2, '#c48a4a'); px(brg, 0, 11, 16, 2, '#4a2a10');
+  px(brg, 5, 5, 1, 6, '#5a3416'); px(brg, 11, 5, 1, 6, '#5a3416');
+  px(brg, 2, 6, 1, 2, '#9a6a34'); px(brg, 8, 8, 1, 2, '#9a6a34'); px(brg, 13, 6, 1, 2, '#9a6a34');
+  px(brg, 0, 13, 2, 3, '#3a2210'); px(brg, 14, 13, 2, 3, '#3a2210');
+  t.bridge = br;
   return t;
 }
 
 /* ============================ level helpers ============================ */
-var SOLID_CHARS = 'XSRBc?MFQ[]{}';
+var SOLID_CHARS = 'XSRBc?MFQ[]{}=';
 function isSolid(ch){ return ch !== ' ' && SOLID_CHARS.indexOf(ch) >= 0; }
 function isOneWay(ch){ return ch === 'D'; }
 function tileAt(tx, ty){
@@ -1070,6 +1247,7 @@ function paintTile(g, ch, tx, ty, px0, py0){
   else if (ch === 'S') g.drawImage(T.stone, px0, py0);
   else if (ch === 'R') g.drawImage(ty === 2 ? T.rockEdge : T.rock, px0, py0);
   else if (ch === 'Q') g.drawImage(T.used, px0, py0);
+  else if (ch === '=') g.drawImage(T.bridge, px0, py0);
   else if (ch === 'D') g.drawImage(T.plat, px0, py0);
   else if (ch === '[') g.drawImage(T.pipeTL, px0, py0);
   else if (ch === ']') g.drawImage(T.pipeTR, px0, py0);
@@ -1139,11 +1317,18 @@ function mkEnemy(spec, idx){
       grace: 0, onGround: false, active: true, dead: false, hitWall: 0, anim: idx * 0.37, wing: false, red: false
     };
   }
+  if (spec.t === 'magi') {
+    return {
+      t: 'magi', x: spec.x * TILE + 2, y: spec.y * TILE, x0: spec.x * TILE + 2, y0: spec.y * TILE, w: 12, h: 16,
+      vx: 0, vy: 0, dir: -1, speed: 16, state: 'walk', timer: 0, fireT: 1.1 + (idx % 3) * 0.5, grace: 0, onGround: false,
+      active: false, dead: false, hitWall: 0, anim: idx * 0.37, wing: false, red: false, amp: spec.amp == null ? 22 : spec.amp, t0: idx * 0.9, flash: 0
+    };
+  }
   var isPara = spec.t === 'para';
-  var h = spec.t === 'goomba' ? 12 : 16, w = 12;
+  var h = spec.t === 'goomba' ? 12 : (spec.t === 'spiny' ? 13 : 16), w = 12;
   return {
     t: isPara ? 'koopa' : spec.t, x: spec.x * TILE + 2, y: spec.y * TILE - h, w: w, h: h,
-    vx: 0, vy: 0, dir: -1, speed: spec.t === 'goomba' ? ENEMY_SPEED : ENEMY_SPEED - 2,
+    vx: 0, vy: 0, dir: -1, speed: spec.t === 'goomba' ? ENEMY_SPEED : (spec.t === 'spiny' ? ENEMY_SPEED + 4 : ENEMY_SPEED - 2),
     state: 'walk', timer: 0, grace: 0, onGround: false, active: false, dead: false, hitWall: 0, anim: idx * 0.37,
     wing: isPara, red: !!spec.red
   };
@@ -1157,8 +1342,10 @@ function initLevel(stageIdx, checkpointCol){
   sctx = staticCv.getContext('2d');
   bumps = {};
   for (var ty = 0; ty < ROWS; ty++) for (var tx = 0; tx < st.w; tx++) drawTileTo(sctx, tx, ty);
-  drawCastle(sctx, st.castle * TILE, groundRowAt(st.castle + 2) * TILE);
-  drawFlagPoleStatic(sctx, st.flag, groundRowAt(st.flag) * TILE);
+  if (!st.boss) {
+    drawCastle(sctx, st.castle * TILE, groundRowAt(st.castle + 2) * TILE);
+    drawFlagPoleStatic(sctx, st.flag, groundRowAt(st.flag) * TILE);
+  }
   if (st.checkpoint != null) drawCheckpointStatic(sctx, st.checkpoint, groundRowAt(st.checkpoint) * TILE);
 
   enemies = [];
@@ -1168,14 +1355,25 @@ function initLevel(stageIdx, checkpointCol){
     var p = st.platforms[j];
     platforms.push({ x0: p.x * TILE, y0: p.y * TILE, w: p.w * TILE, h: 8, ax: p.ax, amp: p.amp * TILE, speed: p.speed * TILE, t: 0, x: p.x * TILE, y: p.y * TILE, dx: 0, dy: 0 });
   }
-  items = []; fireballs = []; particles = []; pops = [];
+  items = []; fireballs = []; particles = []; pops = []; bolts = [];
+  boss = null; axe = null; collapse = null; bossClearT = 0; shakeT = 0;
+  if (st.boss) {
+    var bs = st.boss;
+    boss = { x: bs.x * TILE, y: bs.y * TILE - 26, w: 22, h: 26, baseY: bs.y * TILE - 26, dir: -1, hp: bs.hp || BOSS_HP, maxHp: bs.hp || BOSS_HP,
+             vy: 0, onGround: true, jumpT: 1.8, fireT: 1.3, breath: 0, anim: 0, flash: 0, state: 'fight', x0: bs.x * TILE, x1: bs.x * TILE, y0: bs.y * TILE };
+    boss.x0 = (st.bridge[0] + 2) * TILE; boss.x1 = (st.bridge[1] - 1) * TILE - boss.w;
+    if (boss.x < boss.x0) boss.x = boss.x0; if (boss.x > boss.x1) boss.x = boss.x1;
+    axe = { tx: st.axe, x: st.axe * TILE + 1, y: groundRowAt(st.axe) * TILE - 16, w: 14, h: 16, taken: false, t: 0 };
+    collapse = { active: false, t: 0, x0: st.bridge[0], x1: st.bridge[1], row: st.bridge[2], next: st.bridge[0] };
+  }
   checkpointX = checkpointCol;
   checkpointHit = checkpointCol >= 0;
   cpY = st.checkpoint != null ? groundRowAt(st.checkpoint) * TILE : 0;
 
   var startCol = checkpointCol >= 0 ? checkpointCol : st.start;
   var gy = groundRowAt(startCol);
-  player = { x: startCol * TILE + 2, y: gy * TILE - 14, w: 11, h: 14, vx: 0, vy: 0, face: 1, onGround: false, plat: null, size: 0, inv: 1.0, animT: 0, jumping: false, coyote: 0, hitWall: 0, prevBottom: 0 };
+  input.poundQueued = 0; input.pound = false;
+  player = { x: startCol * TILE + 2, y: gy * TILE - 14, w: 11, h: 14, vx: 0, vy: 0, face: 1, onGround: false, plat: null, size: 0, inv: 1.0, animT: 0, jumping: false, coyote: 0, hitWall: 0, prevBottom: 0, pound: 0, poundT: 0 };
   flagDrop = 0; flagStartY = player.y; flagBonus = 0; clearPhase = ''; clearT = 0; deathT = 0; fireCd = 0;
   timeVal = st.time; timeAcc = 0;
   clearConfetti = false;
@@ -1243,6 +1441,7 @@ function updateParticles(dt){
     p.life -= dt;
     if (p.life <= 0) { particles.splice(i, 1); continue; }
     if (p.type === 'debris') p.vy += 520 * dt;
+    else if (p.type === 'plank') p.vy += 420 * dt;
     else if (p.type === 'spark') p.vx *= 0.94, p.vy *= 0.94;
     p.x += p.vx * dt; p.y += p.vy * dt;
   }
@@ -1406,6 +1605,7 @@ function kickShell(e){
 function hurtPlayer(e){
   var p = player;
   if (p.inv > 0) return;
+  p.pound = 0; p.poundT = 0;
   if (p.size > 0) {
     var bottom = p.y + p.h;
     p.size = 0; p.w = 11; p.h = 14; p.y = bottom - p.h;
@@ -1425,10 +1625,65 @@ function tryFire(){
   fireballs.push({ x: player.x + (player.face > 0 ? player.w - 2 : -6), y: player.y + 8, w: 8, h: 8, vx: player.face * 230, vy: 40, life: 2.4, dead: false });
   AudioSys.play('fire');
 }
+function startPound(){
+  var p = player;
+  if (p.pound !== 0) return;
+  p.pound = 1; p.poundT = 0; p.vx = 0; p.vy = 0; p.jumping = false; p.onGround = false; p.plat = null;
+  input.poundQueued = 0;
+  AudioSys.play('poundSpin');
+  puff(p.x + p.w / 2, p.y + p.h);
+}
+function poundKill(e){
+  if (e.dead || e.state === 'squash' || e.state === 'flip') return;
+  var pts = e.t === 'magi' ? 300 : 200;
+  e.state = 'flip'; e.vy = -210; e.vx = 0; e.grace = 0;
+  addScore(pts, e.x + 6, e.y - 4); AudioSys.play('stomp'); puff(e.x + 6, e.y + 4);
+}
+function poundBlock(tx, ty){
+  var ch = tileAt(tx, ty);
+  if (ch === '?') { setTile(tx, ty, 'Q'); startBump(tx, ty); coinPop(tx, ty); }
+  else if (ch === 'c') { setTile(tx, ty, 'Q'); startBump(tx, ty); coinPop(tx, ty); }
+  else if (ch === 'F') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, 'flower'); }
+  else if (ch === 'M') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, player.size === 0 ? 'mush' : 'flower'); }
+  else if (ch === 'B') {
+    if (player.size > 0) { setTile(tx, ty, ' '); debris(tx, ty); addScore(50); AudioSys.play('brick'); killEnemiesOn(tx, ty); }
+    else { startBump(tx, ty); AudioSys.play('bump'); killEnemiesOn(tx, ty); }
+  }
+}
+function poundLand(){
+  var p = player;
+  p.pound = 0; p.poundT = 0;
+  shakeT = 0.24;
+  AudioSys.play('poundHit');
+  var cx = p.x + p.w / 2, cy = p.y + p.h;
+  particles.push({ x: cx, y: cy, vx: 0, vy: 0, life: 0.3, max: 0.3, type: 'ring', col: '#fff2c8', r0: 6, r1: POUND_R });
+  particles.push({ x: cx, y: cy, vx: 0, vy: 0, life: 0.4, max: 0.4, type: 'ring', col: '#ffd447', r0: 2, r1: POUND_R + 10 });
+  for (var i = 0; i < 8; i++) {
+    var d = (i % 2 ? 1 : -1);
+    particles.push({ x: cx + d * 4, y: cy - 2, vx: d * (40 + i * 10), vy: -22 - (i % 3) * 12, life: 0.34, max: 0.34, type: 'dust', col: '#ffe0b0', sz: 3 });
+  }
+  // ? blocks / bricks right below the feet pop just like a head bump
+  var tx0 = Math.floor(p.x / TILE), tx1 = Math.floor((p.x + p.w - 1) / TILE), ty = Math.floor((p.y + p.h + 1) / TILE);
+  for (var tx = tx0; tx <= tx1; tx++) {
+    var ch = tileAt(tx, ty);
+    if (ch === '?' || ch === 'c' || ch === 'F' || ch === 'M' || ch === 'B') poundBlock(tx, ty);
+  }
+  // enemies caught by the shockwave
+  for (var j = 0; j < enemies.length; j++) {
+    var e = enemies[j];
+    if (e.dead || !e.active || e.state === 'squash' || e.state === 'flip' || e.t === 'piranha') continue;
+    var ex = e.x + e.w / 2, ey = e.y + e.h;
+    var dx = Math.abs(ex - cx);
+    if (dx <= POUND_R && Math.abs(ey - cy) <= 14) {
+      if (e.t === 'spiny') { if (dx <= 20) hurtPlayer(e); }
+      else { poundKill(e); }
+    }
+  }
+}
 function die(){
   if (state !== 'play') return;
   state = 'dying'; deathT = 0;
-  player.vy = -250; player.vx = 0;
+  player.vy = -250; player.vx = 0; player.pound = 0; player.poundT = 0;
   AudioSys.play('die');
 }
 function afterDeath(){
@@ -1465,6 +1720,7 @@ function startClear(){
 function finishClear(){
   var st = level.stage;
   var timeBonus = Math.max(0, Math.floor(timeVal)) * 50;
+  if (st.boss) flagBonus = 5000;
   run.score += flagBonus + timeBonus;
   if (run.score > save.best) save.best = run.score;
   if (!save.stageBest[st.id] || run.score > save.stageBest[st.id]) save.stageBest[st.id] = run.score;
@@ -1473,15 +1729,17 @@ function finishClear(){
   updateHudAll();
   var last = run.stageIdx >= STAGES_DATA.length - 1;
   $('clrTitle').textContent = last ? '축하합니다!' : '스테이지 클리어!';
-  $('clrSub').textContent = last ? '모든 스테이지를 클리어했어요! 연우 최고!' : (st.id + ' ' + st.name);
-  $('trophyWrap').hidden = !last;
+  $('clrSub').textContent = st.boss ? '쿠파성을 정복했어요! 연우 최고!' : (last ? '모든 스테이지를 클리어했어요! 연우 최고!' : (st.id + ' ' + st.name));
+  $('trophyWrap').hidden = !(last || st.boss);
+  $('clrFlagLab').textContent = st.boss ? '쿠파 보너스' : '깃대 보너스';
   $('clrFlag').textContent = '+' + flagBonus;
   $('clrTime').textContent = '+' + timeBonus;
   $('clrScore').textContent = '' + run.score;
   $('clrBest').textContent = '' + save.best;
   $('btnNext').hidden = last;
-  clearConfetti = last;
+  clearConfetti = (last || !!st.boss);
   state = 'clear';
+  if (st.boss) AudioSys.play('clear');
   showPanel('clear');
   setFireClass();
 }
@@ -1525,12 +1783,22 @@ function collideEnemies(){
       continue;
     }
     if (!aabb(p, e)) continue;
+    if (e.t === 'spiny') { hurtPlayer(e); continue; }
+    if (p.pound === 2) {
+      p.y = e.y - p.h - 0.5;
+      poundKill(e);
+      p.pound = 0; p.poundT = 0; p.vy = -130; p.onGround = false; p.jumping = false;
+      continue;
+    }
     var stomp = p.vy > 0 && p.prevBottom <= e.y + 7;
     if (stomp) {
       p.y = e.y - p.h - 0.5;
       if (e.t === 'goomba') {
         e.state = 'squash'; e.timer = 0.5; e.vx = 0;
         stompBounce(); addScore(100, e.x + 6, e.y - 2); AudioSys.play('stomp');
+      } else if (e.t === 'magi') {
+        e.state = 'flip'; e.vy = -200; e.vx = 0;
+        stompBounce(); addScore(300, e.x + 6, e.y - 2); AudioSys.play('stomp'); puff(e.x + 6, e.y + 4);
       } else if (e.t === 'koopa') {
         if (e.state === 'walk') {
           if (e.wing) {
@@ -1564,6 +1832,30 @@ function updatePlayer(dt){
   }
   if (p.inv > 0) p.inv -= dt;
   if (fireCd > 0) fireCd -= dt;
+  if (input.poundQueued > 0) input.poundQueued -= dt;
+  if (p.pound === 0 && input.poundQueued > 0 && !p.onGround && state === 'play') startPound();
+  if (p.pound !== 0) {
+    if (p.pound === 1) {
+      p.poundT += dt;
+      p.vx = 0; p.vy = 0;
+      if (p.poundT >= POUND_HANG) { p.pound = 2; p.vy = POUND_V; p.poundT = 0; }
+    } else {
+      p.vx = 0;
+      p.vy += POUND_GRAV * dt; if (p.vy > POUND_MAX) p.vy = POUND_MAX;
+    }
+    var pbP = p.y + p.h;
+    p.prevBottom = pbP;
+    p.onGround = false; p.plat = null;
+    p.y += p.vy * dt;
+    collideY(p, pbP);
+    collidePlatforms(p, pbP);
+    if (p.onGround) poundLand();
+    if (state !== 'play') return;
+    if (p.y > WORLD_H + 24) { die(); return; }
+    collectCoins();
+    collideEnemies();
+    return;
+  }
 
   var left = input.left, right = input.right;
   var dir = (right ? 1 : 0) - (left ? 1 : 0);
@@ -1580,7 +1872,7 @@ function updatePlayer(dt){
   if (p.onGround) p.coyote = 0.09; else if (p.coyote > 0) p.coyote -= dt;
   if (input.jumpQueued > 0) input.jumpQueued -= dt;
   if (input.jumpQueued > 0 && (p.onGround || p.coyote > 0)) {
-    p.vy = JUMP_V; p.onGround = false; p.coyote = 0; p.jumping = true; input.jumpQueued = 0;
+    p.vy = JUMP_V; p.onGround = false; p.coyote = 0; p.jumping = true; input.jumpQueued = 0; input.poundQueued = 0;
     AudioSys.play('jump');
   }
   if (!input.jump && p.jumping && p.vy < JUMP_CUT) p.vy = JUMP_CUT;
@@ -1622,7 +1914,7 @@ function updatePlayer(dt){
     popup(p.x + p.w / 2, p.y - 6, '체크포인트!');
     sparkle(level.stage.checkpoint * TILE + 8, cpY - 30);
   }
-  if (p.x + p.w >= level.stage.flag * TILE + 5) startClear();
+  if (p.x + p.w >= level.stage.flag * TILE + 5 && !level.stage.boss) startClear();
 }
 function updateFlag(dt){
   if (state !== 'clearwalk') return;
@@ -1684,11 +1976,40 @@ function updatePiranha(e, dt){
   e.x = e.px - 6; e.w = 12; e.h = 16;
   e.y = e.pipeTop - e.p;
 }
+function updateMagi(e, dt){
+  if (e.dead) return;
+  if (e.state === 'flip') {
+    e.vy += GRAV * dt; e.y += e.vy * dt; e.x += e.vx * dt;
+    if (e.y > WORLD_H + 40) e.dead = true;
+    return;
+  }
+  if (!e.active) {
+    if (cam.x + viewW + 40 > e.x) e.active = true; else return;
+  }
+  if (e.x < cam.x - 180) return;
+  e.anim += dt;
+  if (e.flash > 0) e.flash -= dt;
+  var ph = e.t0 + e.anim;
+  e.x = e.x0 + Math.sin(ph * 1.05) * e.amp;
+  e.y = e.y0 + Math.sin(ph * 2.3) * 5;
+  var pcx = player ? player.x + player.w / 2 : e.x;
+  e.dir = pcx < e.x + e.w / 2 ? -1 : 1;
+  e.fireT -= dt;
+  if (e.fireT <= 0 && e.x < cam.x + viewW - 8 && e.x + e.w > cam.x - 8 && player && state === 'play') {
+    e.fireT = 2.2 + (Math.floor(e.anim * 7) % 5) * 0.22;
+    var sx = e.x + e.w / 2 + e.dir * 8, sy = e.y + 8;
+    var tx = player.x + player.w / 2, ty = player.y + player.h / 2;
+    var dx = tx - sx, dy = ty - sy, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    bolts.push({ kind: 'magic', x: sx - 4, y: sy - 4, w: 8, h: 8, vx: dx / len * MAGI_BOLT, vy: dy / len * MAGI_BOLT, life: 3.4, t: 0 });
+    AudioSys.play('magic');
+  }
+}
 function updateEnemies(dt){
   for (var i = 0; i < enemies.length; i++) {
     var e = enemies[i];
     if (e.dead) continue;
     if (e.t === 'piranha') { updatePiranha(e, dt); continue; }
+    if (e.t === 'magi') { updateMagi(e, dt); continue; }
     if (e.state === 'squash') { e.timer -= dt; if (e.timer <= 0) e.dead = true; continue; }
     if (e.state === 'flip') {
       e.vy += GRAV * dt; e.y += e.vy * dt; e.x += e.vx * dt;
@@ -1715,7 +2036,7 @@ function updateEnemies(dt){
     e.onGround = false;
     collideY(e, pb);
     collidePlatforms(e, pb);
-    if (e.t === 'koopa' && e.state === 'walk' && e.onGround) {
+    if ((e.t === 'koopa' || e.t === 'spiny') && e.state === 'walk' && e.onGround) {
       var fx = e.dir > 0 ? e.x + e.w + 1 : e.x - 1;
       var tb = Math.floor((e.y + e.h + 2) / TILE);
       var ch = tileAt(Math.floor(fx / TILE), tb);
@@ -1730,7 +2051,7 @@ function updateEnemies(dt){
         if (o === e || o.dead || !o.active || o.state === 'squash' || o.state === 'flip' || o.t === 'piranha') continue;
         if (aabb(e, o)) {
           o.state = 'flip'; o.vy = -180; o.vx = e.dir * 40;
-          addScore(200, o.x + 6, o.y - 4); AudioSys.play('kick'); puff(o.x + 6, o.y + 4);
+          addScore(o.t === 'magi' ? 300 : 200, o.x + 6, o.y - 4); AudioSys.play('kick'); puff(o.x + 6, o.y + 4);
         }
       }
     }
@@ -1793,11 +2114,115 @@ function updateFireballs(dt){
       if (e.t === 'piranha' && (e.state === 'hidden' || e.p < 7)) continue;
       if (aabb(f, e)) {
         e.state = 'flip'; e.vy = -180; e.vx = signOf(f.vx) * 40;
-        addScore(200, e.x + 6, e.y - 4); AudioSys.play('kick'); puff(e.x + 6, e.y + 4);
+        addScore(e.t === 'magi' ? 300 : 200, e.x + 6, e.y - 4); AudioSys.play('kick'); puff(e.x + 6, e.y + 4);
         hit = true; break;
       }
     }
+    if (!hit && boss && boss.state === 'fight' && aabb(f, boss)) { hit = true; damageBoss(); }
     if (hit) { fireballs.splice(i, 1); continue; }
+  }
+}
+function updateBolts(dt){
+  for (var i = bolts.length - 1; i >= 0; i--) {
+    var b = bolts[i];
+    b.t += dt; b.life -= dt;
+    if (b.life <= 0) { bolts.splice(i, 1); continue; }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (b.x < cam.x - 60 || b.x > cam.x + viewW + 60 || b.y < -30 || b.y > WORLD_H + 20) { bolts.splice(i, 1); continue; }
+    if (b.kind !== 'boss' && solidAt(b.x + b.w / 2, b.y + b.h / 2)) { puff(b.x + 4, b.y + 4); bolts.splice(i, 1); continue; }
+    if (state === 'play' && player && aabb(b, player)) {
+      hurtPlayer({ x: b.x + b.w / 2, y: b.y + b.h / 2, w: 1, h: 1 });
+      puff(b.x + 4, b.y + 4);
+      bolts.splice(i, 1);
+      continue;
+    }
+  }
+}
+function damageBoss(){
+  if (!boss || boss.state !== 'fight') return;
+  boss.hp--; boss.flash = 0.32;
+  AudioSys.play('bossHit'); puff(boss.x + 10, boss.y + 12);
+  popup(boss.x + boss.w / 2, boss.y - 4, '쿵!');
+  if (boss.hp <= 0) defeatBoss('fire');
+}
+function defeatBoss(reason){
+  if (!boss || boss.state !== 'fight') return;
+  if (axe) axe.taken = true;
+  boss.state = 'fall'; boss.vy = -70; boss.breath = 0;
+  if (collapse) { collapse.active = true; collapse.t = 0; collapse.next = collapse.x0; }
+  state = 'bossclear'; bossClearT = 0; shakeT = 0.4;
+  player.vx = 0; player.vy = 0; player.pound = 0;
+  AudioSys.play(reason === 'axe' ? 'axe' : 'bossFall');
+  AudioSys.play('bossFall');
+  popup(boss.x + boss.w / 2, boss.y - 6, reason === 'axe' ? '다리가 무너진다!' : '쿠파 격파!');
+}
+function updateBoss(dt){
+  if (!boss) return;
+  boss.anim += dt;
+  if (boss.flash > 0) boss.flash -= dt;
+  if (state !== 'play' || boss.state !== 'fight') return;
+  var p = player;
+  var pcx = p.x + p.w / 2, bcx = boss.x + boss.w / 2;
+  boss.dir = pcx < bcx ? -1 : 1;
+  if (Math.abs(pcx - bcx) > 14) boss.x += boss.dir * 20 * dt;
+  if (boss.x < boss.x0) boss.x = boss.x0;
+  if (boss.x > boss.x1) boss.x = boss.x1;
+  if (boss.onGround) {
+    boss.jumpT -= dt;
+    if (boss.jumpT <= 0) { boss.vy = -250; boss.onGround = false; boss.jumpT = 2.1 + (Math.floor(boss.anim * 5) % 3) * 0.3; }
+  } else {
+    boss.vy += GRAV * dt; if (boss.vy > MAX_FALL) boss.vy = MAX_FALL;
+    boss.y += boss.vy * dt;
+    if (boss.y >= boss.baseY) {
+      boss.y = boss.baseY; boss.vy = 0; boss.onGround = true; shakeT = 0.18;
+      AudioSys.play('bossLand'); puff(boss.x + 4, boss.y + boss.h - 2); puff(boss.x + boss.w - 4, boss.y + boss.h - 2);
+    }
+  }
+  if (boss.breath > 0) boss.breath -= dt;
+  boss.fireT -= dt;
+  if (boss.fireT <= 0 && boss.onGround) {
+    boss.fireT = 2.4; boss.breath = 0.5;
+    AudioSys.play('bossFire');
+    var bx0 = boss.dir > 0 ? boss.x + boss.w - 2 : boss.x - 10;
+    bolts.push({ kind: 'boss', x: bx0, y: boss.y + 9, w: 12, h: 8, vx: boss.dir * 112, vy: 0, life: 3.4, t: 0 });
+  }
+  if (state === 'play' && aabb(p, boss)) hurtPlayer(boss);
+  if (axe && !axe.taken && state === 'play' && aabb(p, axe)) defeatBoss('axe');
+}
+function updateBossClear(dt){
+  bossClearT += dt;
+  if (collapse && collapse.active) {
+    collapse.t += dt;
+    while (collapse.next <= collapse.x1 && collapse.t >= (collapse.next - collapse.x0) * 0.02) {
+      var tx = collapse.next, ty = collapse.row;
+      if (tileAt(tx, ty) === '=') {
+        setTile(tx, ty, ' ');
+        particles.push({ x: tx * TILE + 8, y: ty * TILE + 8, vx: Math.sin(tx * 1.7) * 26, vy: -40, life: 1.2, max: 1.2, type: 'plank', col: '#b0743a', sz: 6 });
+      }
+      collapse.next++;
+    }
+    if (collapse.next > collapse.x1) collapse.active = false;
+  }
+  if (boss && boss.state === 'fall' && !boss.dead) {
+    boss.vy += 520 * dt; boss.y += boss.vy * dt;
+    var lavaY = 14 * TILE + 2;
+    if (!boss.splashed && boss.y + boss.h > lavaY) {
+      boss.splashed = true;
+      AudioSys.play('bossFall');
+      shakeT = 0.35;
+      var cx = boss.x + boss.w / 2;
+      for (var i = 0; i < 14; i++) {
+        var a = -Math.PI * (0.15 + 0.7 * (i / 13));
+        particles.push({ x: cx, y: 14 * TILE, vx: Math.cos(a) * (70 + (i % 4) * 26), vy: Math.sin(a) * (150 + (i % 3) * 40), life: 0.9, max: 0.9, type: 'spark', col: (i % 2) ? '#ffb02a' : '#ff5a1a' });
+      }
+      popup(cx, 12 * TILE, '쿠파 강림!');
+    }
+    if (boss.y > WORLD_H + 40) boss.dead = true;
+  }
+  if (bossClearT > 2.3) {
+    bossClearT = 0;
+    state = 'clear';
+    finishClear();
   }
 }
 function updateCamera(dt){
@@ -1819,34 +2244,47 @@ function update(dt){
       if (timeVal <= 0) { timeVal = 0; die(); break; }
     }
   }
-  if (state === 'play' || state === 'clearwalk' || state === 'dying') {
+  if (state === 'play' || state === 'clearwalk' || state === 'dying' || state === 'bossclear') {
     updatePlatforms(dt);
-    if (state === 'clearwalk') updateFlag(dt); else updatePlayer(dt);
-    if (state !== 'dying') { updateEnemies(dt); updateItems(dt); updateFireballs(dt); }
+    if (state === 'bossclear') updateBossClear(dt);
+    else if (state === 'clearwalk') updateFlag(dt);
+    else updatePlayer(dt);
+    if (state !== 'dying') { updateEnemies(dt); updateItems(dt); updateFireballs(dt); updateBolts(dt); }
+    if (state === 'play' || state === 'dying') updateBoss(dt);
     updateCamera(dt);
   }
+  if (shakeT > 0) shakeT -= dt;
   updateParticles(dt);
   updatePops(dt);
   updateBumps(dt);
 }
 
 /* ============================ rendering ============================ */
-function drawCloud(g, x, y, s, col, shade){
-  col = col || '#ffffff'; shade = shade || '#d9efff';
+function bgRand(i){
+  var x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+function drawCloud(g, x, y, s, col, shade, hi){
+  col = col || '#ffffff'; shade = shade || '#c4e2ff'; hi = hi || '#ffffff';
   g.fillStyle = shade;
   g.beginPath();
-  g.arc(x, y + 8 * s, 13 * s, 0, 6.29);
-  g.arc(x + 15 * s, y + 4 * s, 16 * s, 0, 6.29);
-  g.arc(x + 31 * s, y + 8 * s, 12 * s, 0, 6.29);
+  g.arc(x, y + 8 * s, 12 * s, 0, 6.29);
+  g.arc(x + 14 * s, y + 3 * s, 16 * s, 0, 6.29);
+  g.arc(x + 30 * s, y + 7 * s, 13 * s, 0, 6.29);
+  g.arc(x + 17 * s, y + 9 * s, 12 * s, 0, 6.29);
   g.fill();
-  g.fillRect(x - 8 * s, y + 8 * s, 46 * s, 8 * s);
+  g.fillRect(x - 6 * s, y + 8 * s, 46 * s, 8 * s);
   g.fillStyle = col;
   g.beginPath();
-  g.arc(x, y + 7 * s, 10 * s, 0, 6.29);
-  g.arc(x + 15 * s, y + 2 * s, 13 * s, 0, 6.29);
-  g.arc(x + 29 * s, y + 7 * s, 10 * s, 0, 6.29);
+  g.arc(x + 1 * s, y + 6 * s, 9 * s, 0, 6.29);
+  g.arc(x + 14 * s, y + 1 * s, 13 * s, 0, 6.29);
+  g.arc(x + 28 * s, y + 6 * s, 9 * s, 0, 6.29);
+  g.arc(x + 17 * s, y + 7 * s, 10 * s, 0, 6.29);
   g.fill();
-  g.fillRect(x - 6 * s, y + 7 * s, 42 * s, 6 * s);
+  g.fillRect(x - 5 * s, y + 6 * s, 40 * s, 6 * s);
+  g.fillStyle = hi;
+  g.beginPath(); g.arc(x + 12 * s, y - 2 * s, 6 * s, 0, 6.29); g.fill();
+  g.beginPath(); g.arc(x + 24 * s, y + 1 * s, 4 * s, 0, 6.29); g.fill();
 }
 function buildBackdrop(){
   if (!level) return;
@@ -1854,83 +2292,341 @@ function buildBackdrop(){
   bgCv = mkCv(viewW, viewH);
   var g = bgCv.getContext('2d');
   var th = level.stage.theme;
-  var grd = g.createLinearGradient(0, 0, 0, viewH);
-  if (th === 'grass') { grd.addColorStop(0, '#3396ee'); grd.addColorStop(0.55, '#8fd4ff'); grd.addColorStop(1, '#d9f3ff'); }
-  else if (th === 'cave') { grd.addColorStop(0, '#07091c'); grd.addColorStop(0.6, '#141a3e'); grd.addColorStop(1, '#232a58'); }
-  else { grd.addColorStop(0, '#211850'); grd.addColorStop(0.42, '#6b3a8c'); grd.addColorStop(0.76, '#d86d84'); grd.addColorStop(1, '#ffb35c'); }
-  g.fillStyle = grd; g.fillRect(0, 0, viewW, viewH);
-  var gy = 208 - cam.y;
+  var gy = viewH - 32;
   bgClouds = []; bgStars = [];
-  if (th === 'grass') {
-    var n = Math.max(4, Math.round(viewW / 90));
-    for (var i = 0; i < n; i++) bgClouds.push({ x: (i * 61 + 20) % (viewW + 120), y: 14 + ((i * 47) % Math.max(40, Math.floor(gy * 0.52))), s: 0.9 + (i % 3) * 0.4 });
-    // horizon hills baked
-    g.fillStyle = '#a8e6a0';
-    g.beginPath(); g.arc(viewW * 0.85, gy + 10, 90, Math.PI, 0); g.fill();
-    g.fillStyle = '#8fdc8c';
-    g.beginPath(); g.arc(viewW * 0.2, gy + 14, 70, Math.PI, 0); g.fill();
-  } else if (th === 'cave') {
-    var sn = Math.max(40, Math.round(viewW * viewH / 2600));
-    for (var s = 0; s < sn; s++) bgStars.push({ x: (s * 137 + 11) % viewW, y: (s * 89 + 7) % viewH, sz: (s % 5 === 0) ? 2 : 1, sp: 1.5 + (s % 7) * 0.6, ph: s * 1.7 });
-  } else {
-    g.fillStyle = 'rgba(255,224,138,0.22)'; g.beginPath(); g.arc(viewW * 0.74, gy * 0.4, 42, 0, 6.29); g.fill();
-    g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(viewW * 0.74, gy * 0.4, 26, 0, 6.29); g.fill();
-    g.fillStyle = '#3a2460';
-    var bx0 = Math.round(viewW * 0.08), by0 = gy - 6;
-    g.fillRect(bx0, by0 - 40, 30, 40); g.fillRect(bx0 + 36, by0 - 58, 18, 58); g.fillRect(bx0 + 10, by0 - 52, 12, 14); g.fillRect(bx0 + 54, by0 - 36, 26, 36);
-    g.fillRect(bx0 + 5, by0 - 46, 5, 8); g.fillRect(bx0 + 40, by0 - 64, 10, 8);
-    g.fillStyle = '#ffd0c8'; g.fillRect(0, gy - 2, viewW, viewH - gy + 2);
-    var n2 = Math.max(4, Math.round(viewW / 100));
-    for (var j = 0; j < n2; j++) bgClouds.push({ x: (j * 71 + 30) % (viewW + 140), y: 18 + ((j * 59) % Math.max(40, Math.floor(gy * 0.55))), s: 1.0 + (j % 3) * 0.4 });
+  var n = Math.max(4, Math.round(viewW / 78));
+  for (var i = 0; i < n + 3; i++) bgClouds.push({ x: (i * 67 + 20) % (viewW + 120), y: 14 + ((i * 53) % 120), s: 0.8 + (i % 3) * 0.32 });
+  var sn = Math.max(36, Math.round(viewW * viewH / 2600));
+  for (var s = 0; s < sn; s++) bgStars.push({ x: (s * 137 + 11) % viewW, y: (s * 89 + 7) % Math.max(40, gy - 20), sz: (s % 5 === 0) ? 2 : 1, sp: 1.5 + (s % 7) * 0.6, ph: s * 1.7, c: s % 4 });
+  var grd = g.createLinearGradient(0, 0, 0, viewH);
+  if (th === 'grass') { grd.addColorStop(0, '#1f6fd8'); grd.addColorStop(1, '#d8f4ff'); }
+  else if (th === 'cave') { grd.addColorStop(0, '#05071a'); grd.addColorStop(1, '#1e2458'); }
+  else if (th === 'sky') { grd.addColorStop(0, '#1d1650'); grd.addColorStop(1, '#ffd05c'); }
+  else { grd.addColorStop(0, '#120812'); grd.addColorStop(1, '#481a2c'); }
+  g.fillStyle = grd; g.fillRect(0, 0, viewW, viewH);
+}
+function drawStars(g, gy, maxA){
+  for (var s = 0; s < bgStars.length; s++) {
+    var st = bgStars[s];
+    if (st.y > gy - 14) continue;
+    var a = (0.25 + 0.75 * Math.abs(Math.sin(now * st.sp + st.ph))) * (maxA || 1);
+    if (st.c === 0) g.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
+    else if (st.c === 1) g.fillStyle = 'rgba(190,220,255,' + a.toFixed(2) + ')';
+    else if (st.c === 2) g.fillStyle = 'rgba(255,236,180,' + a.toFixed(2) + ')';
+    else g.fillStyle = 'rgba(220,200,255,' + a.toFixed(2) + ')';
+    g.fillRect(st.x, st.y, st.sz, st.sz);
+    if (st.sz > 1 && a > 0.75) {
+      g.fillStyle = 'rgba(255,255,255,' + (a * 0.55).toFixed(2) + ')';
+      g.fillRect(st.x - 1, st.y + 1, 1, 1); g.fillRect(st.x + 2, st.y + 1, 1, 1);
+      g.fillRect(st.x + 1, st.y - 1, 1, 1); g.fillRect(st.x + 1, st.y + 2, 1, 1);
+    }
   }
 }
 function drawBackground(g){
   if (!bgCv) return;
-  g.drawImage(bgCv, 0, 0);
+  var g2 = bgCv.getContext('2d');
   var th = level.stage.theme;
-  var gy = 208 - cam.y;
+  var W = viewW, H = viewH, gy = H - 32;
+  var grd = g2.createLinearGradient(0, 0, 0, H);
   if (th === 'grass') {
-    var hOff = cam.x * 0.45, period = 220;
-    var start = Math.floor(hOff / period) - 1;
-    for (var i = start; i < start + Math.ceil(viewW / period) + 3; i++) {
-      var hx = i * period - hOff;
-      var seed = ((i % 7) + 7) % 7;
-      var hw = 78 + (seed * 31) % 46;
-      g.fillStyle = '#63c860';
-      g.beginPath(); g.arc(hx, gy + 6, hw, Math.PI, 0, false); g.fill();
-      g.fillStyle = '#52b452';
-      g.beginPath(); g.arc(hx + hw * 0.45, gy + 6, hw * 0.55, Math.PI, 0, false); g.fill();
-      g.fillStyle = '#8fe08a';
-      g.beginPath(); g.arc(hx - hw * 0.28, gy + 4, hw * 0.28, Math.PI, 0, false); g.fill();
+    /* ================= 1-1 푸른 초원 ================= */
+    grd.addColorStop(0, '#1a66d4'); grd.addColorStop(0.38, '#46a6f0'); grd.addColorStop(0.72, '#92d8ff'); grd.addColorStop(1, '#dcf6ff');
+    g2.fillStyle = grd; g2.fillRect(0, 0, W, H);
+    // shining sun
+    var sx = W * 0.8, sy = Math.max(24, gy * 0.19);
+    var sg = g2.createRadialGradient(sx, sy, 4, sx, sy, 70);
+    sg.addColorStop(0, 'rgba(255,252,214,0.95)'); sg.addColorStop(0.25, 'rgba(255,242,160,0.55)'); sg.addColorStop(1, 'rgba(255,242,160,0)');
+    g2.fillStyle = sg; g2.beginPath(); g2.arc(sx, sy, 70, 0, 6.29); g2.fill();
+    // sun rays
+    g2.save(); g2.translate(sx, sy); g2.rotate(now * 0.18);
+    g2.fillStyle = 'rgba(255,248,190,0.35)';
+    for (var sr = 0; sr < 8; sr++) { g2.rotate(Math.PI / 4); g2.fillRect(-1.5, -44 - (sr % 2) * 6, 3, 16); }
+    g2.restore();
+    var sp = 1 + Math.sin(now * 1.6) * 0.05;
+    g2.fillStyle = '#fff6b8'; g2.beginPath(); g2.arc(sx, sy, 17 * sp, 0, 6.29); g2.fill();
+    g2.fillStyle = '#ffffff'; g2.beginPath(); g2.arc(sx - 4, sy - 4, 9, 0, 6.29); g2.fill();
+    // far mountains
+    var off1 = cam.x * 0.12, per1 = 150;
+    var i0 = Math.floor(off1 / per1) - 1;
+    for (var i = i0; i < i0 + Math.ceil(W / per1) + 3; i++) {
+      var mx = i * per1 - off1 + bgRand(i) * 40;
+      var mw = 78 + bgRand(i + 7) * 58, mh = 52 + bgRand(i + 3) * 46;
+      g2.fillStyle = '#86aee4';
+      g2.beginPath(); g2.moveTo(mx - mw / 2, gy - 10); g2.lineTo(mx, gy - 10 - mh); g2.lineTo(mx + mw / 2, gy - 10); g2.closePath(); g2.fill();
+      g2.fillStyle = '#6f96d2';
+      g2.beginPath(); g2.moveTo(mx, gy - 10 - mh); g2.lineTo(mx + mw / 2, gy - 10); g2.lineTo(mx + mw * 0.12, gy - 10); g2.closePath(); g2.fill();
+      g2.fillStyle = '#f4faff';
+      g2.beginPath(); g2.moveTo(mx, gy - 10 - mh); g2.lineTo(mx + mw * 0.13, gy - 10 - mh + 15); g2.lineTo(mx + 1, gy - 10 - mh + 10); g2.lineTo(mx - mw * 0.12, gy - 10 - mh + 14); g2.closePath(); g2.fill();
     }
-    var cOff = cam.x * 0.28;
-    for (var j = 0; j < bgClouds.length; j++) {
-      var c = bgClouds[j];
-      var cx = ((c.x - cOff) % (viewW + 120) + (viewW + 120)) % (viewW + 120) - 60;
-      drawCloud(g, cx, c.y, c.s);
+    // mid hills
+    var off2 = cam.x * 0.3, per2 = 188;
+    var j0 = Math.floor(off2 / per2) - 1;
+    for (var j = j0; j < j0 + Math.ceil(W / per2) + 3; j++) {
+      var hx = j * per2 - off2 + bgRand(j + 21) * 46, hw = 86 + bgRand(j + 5) * 56, hh = 34 + bgRand(j + 9) * 26;
+      g2.fillStyle = '#5cc25a';
+      g2.beginPath(); g2.moveTo(hx - hw, gy + 4); g2.quadraticCurveTo(hx, gy - hh * 2.1, hx + hw, gy + 4); g2.closePath(); g2.fill();
+      g2.fillStyle = '#78d66c';
+      g2.beginPath(); g2.moveTo(hx - hw * 0.62, gy + 4); g2.quadraticCurveTo(hx - hw * 0.08, gy - hh * 1.7, hx + hw * 0.24, gy + 4); g2.closePath(); g2.fill();
+      g2.fillStyle = '#a4e896';
+      g2.beginPath(); g2.moveTo(hx - hw * 0.44, gy - 2); g2.quadraticCurveTo(hx - hw * 0.22, gy - hh * 1.05, hx - hw * 0.02, gy - 2); g2.closePath(); g2.fill();
     }
+    // 3D clouds
+    var cOff = cam.x * 0.2 + now * 5;
+    for (var k = 0; k < bgClouds.length; k++) {
+      var c = bgClouds[k];
+      var span = W + 140;
+      var cx = ((c.x - cOff) % span + span) % span - 70;
+      var cy = Math.min(c.y, gy * 0.5);
+      drawCloud(g2, cx, cy, c.s, '#ffffff', '#bcdcff', '#ffffff');
+    }
+    // near trees, bushes, flowers
+    var off3 = cam.x * 0.72, per3 = 118;
+    var t0 = Math.floor(off3 / per3) - 1;
+    for (var q = t0; q < t0 + Math.ceil(W / per3) + 3; q++) {
+      var r1 = bgRand(q + 31), r2 = bgRand(q + 47), r3 = bgRand(q + 59);
+      var tx = q * per3 - off3 + r1 * 68;
+      if (r2 < 0.5) {
+        var th2 = 26 + r3 * 16;
+        px(g2, tx - 2, gy - th2, 4, th2, '#8a5a2c'); px(g2, tx - 2, gy - th2, 1, th2, '#b07a40');
+        g2.fillStyle = '#2f9a3c'; g2.beginPath(); g2.arc(tx, gy - th2 - 4, 15, 0, 6.29); g2.fill();
+        g2.fillStyle = '#45b84e'; g2.beginPath(); g2.arc(tx - 5, gy - th2 - 8, 10, 0, 6.29); g2.fill();
+        g2.fillStyle = '#7be070'; g2.beginPath(); g2.arc(tx - 8, gy - th2 - 12, 5, 0, 6.29); g2.fill();
+      } else {
+        g2.fillStyle = '#3aa846';
+        g2.beginPath(); g2.arc(tx - 8, gy - 4, 8, 0, 6.29); g2.arc(tx + 2, gy - 8, 10, 0, 6.29); g2.arc(tx + 12, gy - 4, 8, 0, 6.29); g2.fill();
+        g2.fillStyle = '#66d062';
+        g2.beginPath(); g2.arc(tx, gy - 10, 5, 0, 6.29); g2.fill();
+      }
+      if (r3 > 0.3) {
+        var fx = tx + 22 + r3 * 16;
+        px(g2, fx, gy - 8, 1, 8, '#2f8a34');
+        px(g2, fx - 1, gy - 11, 3, 3, r1 > 0.5 ? '#ffe14a' : '#ff8ac8');
+        px(g2, fx, gy - 10, 1, 1, '#ffffff');
+      }
+    }
+    // grass valley below horizon
+    var vg = g2.createLinearGradient(0, gy, 0, H);
+    vg.addColorStop(0, '#86d87c'); vg.addColorStop(1, '#3d9850');
+    g2.fillStyle = vg; g2.fillRect(0, gy + 2, W, H - gy);
   } else if (th === 'cave') {
-    var rOff = cam.x * 0.35;
-    g.fillStyle = '#151a3e';
-    for (var k = -1; k < 10; k++) {
-      var rx = k * 90 - (rOff % 90);
-      g.beginPath(); g.moveTo(rx, viewH); g.lineTo(rx + 40, gy - 60 - (k % 3) * 14); g.lineTo(rx + 90, viewH); g.closePath(); g.fill();
+    /* ================= 1-2 별빛 동굴 ================= */
+    grd.addColorStop(0, '#04061a'); grd.addColorStop(0.5, '#0e1538'); grd.addColorStop(1, '#1d2358');
+    g2.fillStyle = grd; g2.fillRect(0, 0, W, H);
+    drawStars(g2, gy, 1);
+    // far cave wall silhouettes
+    var co0 = cam.x * 0.16, perC0 = 104;
+    var c00 = Math.floor(co0 / perC0) - 1;
+    g2.fillStyle = '#101838';
+    for (var a = c00; a < c00 + Math.ceil(W / perC0) + 3; a++) {
+      var ax = a * perC0 - co0 + bgRand(a + 3) * 30;
+      var aw = 46 + bgRand(a + 8) * 26;
+      g2.beginPath(); g2.moveTo(ax, gy + 4); g2.lineTo(ax + aw * 0.15, gy * 0.28); g2.lineTo(ax + aw * 0.5, 0); g2.lineTo(ax + aw * 0.85, gy * 0.3); g2.lineTo(ax + aw, gy + 4); g2.closePath(); g2.fill();
     }
-    for (var s = 0; s < bgStars.length; s++) {
-      var st = bgStars[s];
-      var a = 0.3 + 0.7 * Math.abs(Math.sin(now * st.sp + st.ph));
-      g.fillStyle = 'rgba(190,210,255,' + a.toFixed(2) + ')';
-      g.fillRect(st.x, st.y, st.sz, st.sz);
+    // cave pillars with glowing crystals (parallax 0.45)
+    var co = cam.x * 0.45, perC = 148;
+    var c0 = Math.floor(co / perC) - 1;
+    for (var b = c0; b < c0 + Math.ceil(W / perC) + 3; b++) {
+      var px0 = b * perC - co + bgRand(b + 11) * 44;
+      var pw = 22 + bgRand(b + 5) * 10;
+      var pg = g2.createLinearGradient(px0, 0, px0 + pw, 0);
+      pg.addColorStop(0, '#161e46'); pg.addColorStop(0.4, '#28326a'); pg.addColorStop(0.75, '#1d2552'); pg.addColorStop(1, '#121838');
+      g2.fillStyle = pg;
+      g2.fillRect(px0, 0, pw, gy + 4);
+      // pillar rings
+      g2.fillStyle = 'rgba(10,14,36,0.55)';
+      for (var ry = 18; ry < gy; ry += 34) g2.fillRect(px0, ry, pw, 2);
+      g2.fillStyle = 'rgba(120,150,220,0.16)';
+      g2.fillRect(px0 + 3, 0, 2, gy);
+      // stalactite hanging from ceiling near pillar
+      g2.fillStyle = '#1c2652';
+      g2.beginPath(); g2.moveTo(px0 - 6, 0); g2.lineTo(px0 + pw * 0.5, 26 + bgRand(b) * 20); g2.lineTo(px0 + pw + 6, 0); g2.closePath(); g2.fill();
+      // glowing crystals on the pillar base
+      var ccx = px0 + pw * 0.5, ccol = (b % 2 === 0) ? ['#5ff0ff', '#c8fbff', 'rgba(95,240,255,'] : ['#d47cff', '#f4d4ff', 'rgba(212,124,255,'];
+      var fl = 0.75 + 0.25 * Math.sin(now * 2.4 + b * 1.3);
+      var cg = g2.createRadialGradient(ccx, gy - 8, 2, ccx, gy - 8, 30);
+      cg.addColorStop(0, ccol[2] + (0.4 * fl).toFixed(2) + ')'); cg.addColorStop(1, ccol[2] + '0)');
+      g2.fillStyle = cg; g2.beginPath(); g2.arc(ccx, gy - 8, 30, 0, 6.29); g2.fill();
+      g2.fillStyle = ccol[0];
+      g2.beginPath(); g2.moveTo(ccx - 9, gy - 13); g2.lineTo(ccx - 4, gy - 32); g2.lineTo(ccx, gy - 12); g2.closePath(); g2.fill();
+      g2.beginPath(); g2.moveTo(ccx - 1, gy - 13); g2.lineTo(ccx + 5, gy - 26); g2.lineTo(ccx + 8, gy - 12); g2.closePath(); g2.fill();
+      g2.fillStyle = ccol[1];
+      g2.beginPath(); g2.moveTo(ccx - 6, gy - 13); g2.lineTo(ccx - 4, gy - 27); g2.lineTo(ccx - 1, gy - 13); g2.closePath(); g2.fill();
+    }
+    // glowing mushrooms on the ground
+    var mo = cam.x * 0.72, perM = 96;
+    var m0 = Math.floor(mo / perM) - 1;
+    for (var m = m0; m < m0 + Math.ceil(W / perM) + 3; m++) {
+      var mmx = m * perM - mo + bgRand(m + 17) * 50;
+      var msc = 0.8 + bgRand(m + 23) * 0.7;
+      var mg = g2.createRadialGradient(mmx, gy - 8 * msc, 1, mmx, gy - 8 * msc, 16 * msc);
+      mg.addColorStop(0, 'rgba(120,255,190,0.45)'); mg.addColorStop(1, 'rgba(120,255,190,0)');
+      g2.fillStyle = mg; g2.beginPath(); g2.arc(mmx, gy - 8 * msc, 16 * msc, 0, 6.29); g2.fill();
+      px(g2, mmx - 1, gy - 6 * msc, 3, 6 * msc, '#b8d8c8');
+      g2.fillStyle = '#58e0a0';
+      g2.beginPath(); g2.arc(mmx + 0.5, gy - 7 * msc, 6 * msc, Math.PI, 0); g2.fill();
+      px(g2, mmx - 3, gy - 7 * msc, 2, 1, '#c8ffe0');
+    }
+    // ceiling stalactites silhouette (parallax 0.9)
+    var so = cam.x * 0.9, perS = 62;
+    var s0 = Math.floor(so / perS) - 1;
+    g2.fillStyle = '#080c24';
+    for (var s2 = s0; s2 < s0 + Math.ceil(W / perS) + 3; s2++) {
+      var stx = s2 * perS - so + bgRand(s2 + 4) * 30;
+      var sl = 14 + bgRand(s2 + 13) * 26;
+      g2.beginPath(); g2.moveTo(stx - 7, 0); g2.lineTo(stx, sl); g2.lineTo(stx + 7, 0); g2.closePath(); g2.fill();
+    }
+    var vg2 = g2.createLinearGradient(0, gy, 0, H);
+    vg2.addColorStop(0, '#1a2250'); vg2.addColorStop(1, '#0c1030');
+    g2.fillStyle = vg2; g2.fillRect(0, gy + 2, W, H - gy);
+  } else if (th === 'sky') {
+    /* ================= 1-3 성 앞 하늘다리 (노을) ================= */
+    grd.addColorStop(0, '#1c1650'); grd.addColorStop(0.3, '#5a2d84'); grd.addColorStop(0.56, '#c05478'); grd.addColorStop(0.78, '#ff8c4a'); grd.addColorStop(1, '#ffd05c');
+    g2.fillStyle = grd; g2.fillRect(0, 0, W, H);
+    drawStars(g2, gy * 0.5, 0.75);
+    // setting sun
+    var sx2 = W * 0.68, sy2 = gy - 4;
+    var sg2 = g2.createRadialGradient(sx2, sy2, 6, sx2, sy2, 96);
+    sg2.addColorStop(0, 'rgba(255,244,190,0.95)'); sg2.addColorStop(0.35, 'rgba(255,190,110,0.5)'); sg2.addColorStop(1, 'rgba(255,150,90,0)');
+    g2.fillStyle = sg2; g2.beginPath(); g2.arc(sx2, sy2, 96, 0, 6.29); g2.fill();
+    g2.fillStyle = '#fff0b8'; g2.beginPath(); g2.arc(sx2, sy2, 27, 0, 6.29); g2.fill();
+    g2.fillStyle = '#ffe08a'; g2.beginPath(); g2.arc(sx2, sy2, 19, 0, 6.29); g2.fill();
+    // distant mountains
+    var kmo = cam.x * 0.1, perK = 170;
+    var k0 = Math.floor(kmo / perK) - 1;
+    for (var kk = k0; kk < k0 + Math.ceil(W / perK) + 3; kk++) {
+      var kmx = kk * perK - kmo + bgRand(kk + 2) * 40;
+      var kmw = 90 + bgRand(kk + 6) * 70, kmh = 34 + bgRand(kk + 9) * 30;
+      g2.fillStyle = 'rgba(90,50,120,0.72)';
+      g2.beginPath(); g2.moveTo(kmx - kmw / 2, gy + 4); g2.lineTo(kmx, gy - kmh); g2.lineTo(kmx + kmw / 2, gy + 4); g2.closePath(); g2.fill();
+      g2.fillStyle = 'rgba(60,32,88,0.72)';
+      g2.beginPath(); g2.moveTo(kmx, gy - kmh); g2.lineTo(kmx + kmw / 2, gy + 4); g2.lineTo(kmx + kmw * 0.12, gy + 4); g2.closePath(); g2.fill();
+    }
+    // distant castle silhouette on the horizon (parallax 0.16)
+    var kco = cam.x * 0.16, perKc = 330;
+    var kc0 = Math.floor(kco / perKc) - 1;
+    for (var kc = kc0; kc < kc0 + Math.ceil(W / perKc) + 3; kc++) {
+      var cbx = kc * perKc - kco + 60, cby = gy + 2;
+      g2.fillStyle = '#3a2058';
+      g2.fillRect(cbx, cby - 34, 26, 34);
+      g2.fillRect(cbx + 30, cby - 54, 16, 54);
+      g2.fillRect(cbx + 10, cby - 48, 14, 16);
+      g2.fillRect(cbx + 52, cby - 30, 22, 30);
+      // conical roofs
+      g2.beginPath(); g2.moveTo(cbx + 26, cby - 54); g2.lineTo(cbx + 38, cby - 70); g2.lineTo(cbx + 50, cby - 54); g2.closePath(); g2.fill();
+      g2.beginPath(); g2.moveTo(cbx + 48, cby - 30); g2.lineTo(cbx + 63, cby - 48); g2.lineTo(cbx + 78, cby - 30); g2.closePath(); g2.fill();
+      // glowing windows
+      var wf = 0.6 + 0.4 * Math.sin(now * 2 + kc);
+      g2.fillStyle = 'rgba(255,214,110,' + wf.toFixed(2) + ')';
+      g2.fillRect(cbx + 8, cby - 26, 4, 7); g2.fillRect(cbx + 36, cby - 44, 4, 7); g2.fillRect(cbx + 42, cby - 30, 4, 7); g2.fillRect(cbx + 60, cby - 22, 4, 7);
+    }
+    // warm sunset clouds
+    var cOff2 = cam.x * 0.22 + now * 4;
+    for (var c2 = 0; c2 < bgClouds.length; c2++) {
+      var cl = bgClouds[c2];
+      var span2 = W + 140;
+      var cx2 = ((cl.x - cOff2) % span2 + span2) % span2 - 70;
+      var cy2 = Math.min(cl.y, gy * 0.62);
+      drawCloud(g2, cx2, cy2, cl.s, '#ffd4c2', '#b85a84', '#fff0d8');
+      // golden rim
+      g2.fillStyle = 'rgba(255,220,140,0.5)';
+      g2.fillRect(Math.round(cx2 + 6 * cl.s), Math.round(cy2 + 12 * cl.s), Math.round(30 * cl.s), 1);
+    }
+    // cloud sea
+    var vg3 = g2.createLinearGradient(0, gy - 10, 0, H);
+    vg3.addColorStop(0, 'rgba(255,214,190,0.95)'); vg3.addColorStop(0.35, 'rgba(240,150,170,0.95)'); vg3.addColorStop(1, 'rgba(140,70,120,1)');
+    g2.fillStyle = vg3; g2.fillRect(0, gy + 2, W, H - gy);
+    var cso = cam.x * 0.4, perCs = 74;
+    var cs0 = Math.floor(cso / perCs) - 1;
+    for (var cs = cs0; cs < cs0 + Math.ceil(W / perCs) + 3; cs++) {
+      var csx = cs * perCs - cso + bgRand(cs + 33) * 30;
+      var csr = 16 + bgRand(cs + 41) * 10;
+      g2.fillStyle = 'rgba(255,236,214,0.85)';
+      g2.beginPath(); g2.arc(csx, gy + 6, csr, Math.PI, 0); g2.fill();
     }
   } else {
-    var cOff2 = cam.x * 0.22;
-    for (var m = 0; m < bgClouds.length; m++) {
-      var c2 = bgClouds[m];
-      var cx2 = ((c2.x - cOff2) % (viewW + 140) + (viewW + 140)) % (viewW + 140) - 70;
-      drawCloud(g, cx2, c2.y, c2.s, '#ffe6f0', '#f2b0d0');
+    /* ================= 1-4 쿠파성 ================= */
+    grd.addColorStop(0, '#120812'); grd.addColorStop(0.5, '#26111f'); grd.addColorStop(1, '#4a1a2c');
+    g2.fillStyle = grd; g2.fillRect(0, 0, W, H);
+    // stone wall blocks (parallax 0.3)
+    var wo = cam.x * 0.3;
+    var bw = 42, bh = 22;
+    var wstart = Math.floor(wo / bw) - 1;
+    for (var wxi = wstart; wxi < wstart + Math.ceil(W / bw) + 3; wxi++) {
+      var wx = wxi * bw - wo;
+      for (var wy = 0; wy < gy + 30; wy += bh) {
+        var rowShift = (Math.floor(wy / bh) % 2) ? bw / 2 : 0;
+        var bx = wx + rowShift - bw;
+        var tone = bgRand(wxi * 13 + wy * 0.37);
+        g2.fillStyle = tone > 0.5 ? '#2c1428' : '#251022';
+        g2.fillRect(bx + 1, wy + 1, bw - 2, bh - 2);
+        g2.fillStyle = 'rgba(90,40,70,0.35)'; g2.fillRect(bx + 1, wy + 1, bw - 2, 1);
+        g2.fillStyle = 'rgba(10,4,12,0.55)'; g2.fillRect(bx + 1, wy + bh - 2, bw - 2, 1);
+      }
     }
+    // grand arches and columns (parallax 0.3)
+    var ao = cam.x * 0.3, perA = 152;
+    var a0 = Math.floor(ao / perA) - 1;
+    for (var ai = a0; ai < a0 + Math.ceil(W / perA) + 3; ai++) {
+      var axc = ai * perA - ao + 30;
+      // arch window
+      g2.fillStyle = '#0d050e';
+      g2.beginPath(); g2.moveTo(axc + 26, gy - 20); g2.lineTo(axc + 26, gy - 96); g2.quadraticCurveTo(axc + 50, gy - 128, axc + 74, gy - 96); g2.lineTo(axc + 74, gy - 20); g2.closePath(); g2.fill();
+      // eerie glow inside the window
+      g2.fillStyle = 'rgba(140,30,54,0.55)';
+      g2.beginPath(); g2.moveTo(axc + 32, gy - 24); g2.lineTo(axc + 32, gy - 92); g2.quadraticCurveTo(axc + 50, gy - 116, axc + 68, gy - 92); g2.lineTo(axc + 68, gy - 24); g2.closePath(); g2.fill();
+      // mullions
+      g2.fillStyle = '#1c0c1c'; g2.fillRect(axc + 48, gy - 112, 3, 90); g2.fillRect(axc + 26, gy - 62, 48, 3);
+      // arch stone frame
+      g2.strokeStyle = '#3e1c36'; g2.lineWidth = 4;
+      g2.beginPath(); g2.moveTo(axc + 24, gy - 18); g2.lineTo(axc + 24, gy - 97); g2.quadraticCurveTo(axc + 50, gy - 132, axc + 76, gy - 97); g2.lineTo(axc + 76, gy - 18); g2.stroke();
+      // column
+      var cgp = g2.createLinearGradient(axc - 4, 0, axc + 10, 0);
+      cgp.addColorStop(0, '#3a1a32'); cgp.addColorStop(0.45, '#5a2e4c'); cgp.addColorStop(1, '#2a1024');
+      g2.fillStyle = cgp; g2.fillRect(axc - 4, 0, 14, gy + 4);
+      g2.fillStyle = '#6a3a5c'; g2.fillRect(axc - 7, gy - 22, 20, 6); g2.fillRect(axc - 7, 12, 20, 5);
+    }
+    // flickering wall torches (parallax 0.55)
+    var to = cam.x * 0.55, perT = 112;
+    var t00 = Math.floor(to / perT) - 1;
+    for (var ti = t00; ti < t00 + Math.ceil(W / perT) + 3; ti++) {
+      var tx2 = ti * perT - to + 64, ty2 = gy - 88;
+      var fl = 0.7 + 0.3 * Math.sin(now * 13 + ti * 2.1) * Math.sin(now * 7.3 + ti * 0.7);
+      // glow
+      var tg = g2.createRadialGradient(tx2, ty2 - 4, 2, tx2, ty2 - 4, 44);
+      tg.addColorStop(0, 'rgba(255,170,60,' + (0.42 * fl).toFixed(2) + ')'); tg.addColorStop(1, 'rgba(255,120,30,0)');
+      g2.fillStyle = tg; g2.beginPath(); g2.arc(tx2, ty2 - 4, 44, 0, 6.29); g2.fill();
+      // bracket
+      px(g2, tx2 - 1, ty2, 3, 12, '#241018'); px(g2, tx2 - 5, ty2 + 10, 11, 3, '#241018');
+      // flame
+      g2.fillStyle = '#ff6a1a';
+      g2.beginPath(); g2.moveTo(tx2 - 5, ty2 + 2); g2.quadraticCurveTo(tx2 - 6, ty2 - 8, tx2 + Math.sin(now * 11 + ti) * 2, ty2 - 15 - fl * 6); g2.quadraticCurveTo(tx2 + 6, ty2 - 8, tx2 + 5, ty2 + 2); g2.closePath(); g2.fill();
+      g2.fillStyle = '#ffc23a';
+      g2.beginPath(); g2.moveTo(tx2 - 3, ty2 + 2); g2.quadraticCurveTo(tx2 - 3, ty2 - 5, tx2 + Math.sin(now * 9 + ti) * 1.5, ty2 - 9 - fl * 4); g2.quadraticCurveTo(tx2 + 4, ty2 - 5, tx2 + 3, ty2 + 2); g2.closePath(); g2.fill();
+      g2.fillStyle = '#fff3b0';
+      g2.beginPath(); g2.moveTo(tx2 - 1, ty2 + 1); g2.quadraticCurveTo(tx2 - 1, ty2 - 3, tx2, ty2 - 5); g2.quadraticCurveTo(tx2 + 2, ty2 - 3, tx2 + 2, ty2 + 1); g2.closePath(); g2.fill();
+      // spark
+      if (Math.floor(now * 6 + ti) % 2) px(g2, tx2 + 1, ty2 - 16 - (Math.floor(now * 9 + ti * 3) % 8), 1, 1, '#ffd447');
+    }
+    // lava glow from below
+    var lg = g2.createLinearGradient(0, gy - 40, 0, H);
+    lg.addColorStop(0, 'rgba(255,90,30,0)'); lg.addColorStop(0.55, 'rgba(255,90,30,' + (0.20 + 0.05 * Math.sin(now * 3)).toFixed(2) + ')'); lg.addColorStop(1, 'rgba(255,120,30,0.45)');
+    g2.fillStyle = lg; g2.fillRect(0, gy - 40, W, H - gy + 40);
+    // rising embers
+    var en = 26;
+    for (var e = 0; e < en; e++) {
+      var eh = bgRand(e + 71);
+      var ex = (bgRand(e + 7) * W + Math.sin(now * 0.9 + e) * 14 + now * (4 + eh * 8)) % W;
+      var ey = gy + 8 - ((now * (16 + eh * 26) + eh * 400) % (gy * 0.95 + 20));
+      var ea = 0.35 + 0.55 * Math.abs(Math.sin(now * 3 + e * 1.3));
+      g2.fillStyle = 'rgba(255,' + Math.round(140 + eh * 80) + ',60,' + ea.toFixed(2) + ')';
+      g2.fillRect(Math.round(ex), Math.round(ey), eh > 0.7 ? 2 : 1, eh > 0.7 ? 2 : 1);
+    }
+    // deep floor shadow strip
+    g2.fillStyle = 'rgba(8,3,10,0.5)'; g2.fillRect(0, gy + 2, W, H - gy);
   }
+  g.drawImage(bgCv, 0, 0);
 }
+
 function drawLava(g, camX){
   var x0 = Math.max(0, Math.floor(camX / TILE) - 1), x1 = Math.min(level.w - 1, Math.ceil((camX + viewW) / TILE) + 1);
   for (var tx = x0; tx <= x1; tx++) {
@@ -1952,6 +2648,14 @@ function drawLava(g, camX){
 }
 function drawFlagAndCheckpoint(g){
   var st = level.stage;
+  if (st.boss) {
+    if (st.checkpoint != null) {
+      var cpxb = st.checkpoint * TILE + 7, cfyb = checkpointHit ? cpY - 44 : cpY - 18;
+      g.fillStyle = checkpointHit ? '#4ade4a' : '#ffd447';
+      g.beginPath(); g.moveTo(cpxb + 1, cfyb); g.lineTo(cpxb + 13, cfyb + 4); g.lineTo(cpxb + 1, cfyb + 8); g.closePath(); g.fill();
+    }
+    return;
+  }
   var poleX = st.flag * TILE + 7;
   var fy = 58 + flagDrop;
   g.fillStyle = '#3fbf3f';
@@ -2088,6 +2792,24 @@ function drawEnemies(g, camX){
       else blitSpr(g, spr, sx, sy, false, false);
       continue;
     }
+    if (e.t === 'spiny') {
+      var sprSp = (Math.floor(e.anim * 8) % 2) ? SPR.spinyB : SPR.spinyA;
+      var sxs = Math.round(e.x) - 2, sys = Math.round(e.y) + e.h - sprSp.height;
+      blitSpr(g, sprSp, sxs, sys, e.dir > 0, e.state === 'flip');
+      continue;
+    }
+    if (e.t === 'magi') {
+      var sprM = (Math.floor(e.anim * 5) % 2) ? SPR.magiB : SPR.magiA;
+      var sxm = Math.round(e.x) - 2, sym = Math.round(e.y) - 1;
+      if (e.state === 'flip') { blitSpr(g, sprM, sxm, sym, false, true); continue; }
+      var wdx = e.dir > 0 ? 15 : -1, wdy = 7;
+      px(g, sxm + wdx, sym + wdy, 2, 2, '#ffd447');
+      px(g, sxm + wdx + (e.dir > 0 ? -2 : 2), sym + wdy - 4, 1, 6, '#b07a3c');
+      if (Math.floor(now * 8 + e.t0 * 3) % 3 === 0) px(g, sxm + wdx + (e.dir > 0 ? 1 : -1), sym + wdy - 5, 1, 1, '#ffffff');
+      blitSpr(g, sprM, sxm, sym, e.dir > 0, false);
+      if (e.flash > 0 && Math.floor(now * 30) % 2) { g.fillStyle = 'rgba(255,255,255,0.45)'; g.fillRect(sxm, sym, sprM.width, sprM.height); }
+      continue;
+    }
     var walkA = e.red ? SPR.koopaRedA : SPR.koopaA;
     var walkB = e.red ? SPR.koopaRedB : SPR.koopaB;
     var shl = e.red ? SPR.shellRed : SPR.shell;
@@ -2128,7 +2850,7 @@ function drawPlayer(g){
   if (clearPhase === 'enter') return;
   if (state === 'dying' && deathT > 1.6) return;
   var p = player;
-  if (p.inv > 0 && state === 'play' && Math.floor(now * 20) % 2 === 0) return;
+  if (p.inv > 0 && p.pound === 0 && state === 'play' && Math.floor(now * 20) % 2 === 0) return;
   var set = p.size === 2 ? SPR.bigFire : (p.size === 1 ? SPR.big : SPR.small);
   var spr;
   if (state === 'dying' || !p.onGround) spr = set.jump;
@@ -2136,19 +2858,105 @@ function drawPlayer(g){
   else spr = set.idle;
   var sx = Math.round(p.x) - 2;
   var sy = Math.round(p.y) + p.h - spr.height;
+  if (p.pound === 1) {
+    var ang = (p.poundT / POUND_HANG) * Math.PI * 4 * (p.face < 0 ? -1 : 1);
+    g.save(); g.translate(sx + 8, sy + spr.height / 2); g.rotate(ang);
+    g.drawImage(spr, -8, -spr.height / 2); g.restore();
+    return;
+  }
+  if (p.pound === 2) {
+    g.save(); g.translate(sx + 8, sy + spr.height / 2); g.rotate(Math.PI);
+    g.drawImage(spr, -8, -spr.height / 2); g.restore();
+    px(g, sx + 1, sy - 12, 2, 9, 'rgba(255,255,255,0.55)');
+    px(g, sx + 13, sy - 10, 2, 7, 'rgba(255,255,255,0.45)');
+    px(g, sx + 6, sy - 14, 1, 5, 'rgba(255,255,255,0.35)');
+    return;
+  }
   if (p.face < 0) {
     g.save(); g.translate(sx + spr.width, sy); g.scale(-1, 1); g.drawImage(spr, 0, 0); g.restore();
   } else {
     g.drawImage(spr, sx, sy);
   }
 }
+function drawBolts(g){
+  for (var i = 0; i < bolts.length; i++) {
+    var b = bolts[i];
+    var x = Math.round(b.x), y = Math.round(b.y);
+    if (b.kind === 'boss') {
+      var fr = Math.floor(now * 14 + i) % 2;
+      px(g, x, y, 12, 8, '#ff5a16'); px(g, x + 2, y + 1, 9, 6, '#ffa22a');
+      px(g, x + (b.vx > 0 ? 2 : 4), y + 2, 5, 4, '#fff0a0');
+      px(g, x + (b.vx > 0 ? 10 : -2), y + 2 + fr, 3, 3, '#ff7a20');
+      if (fr) px(g, x + 5, y - 1, 2, 2, '#ffd447');
+    } else {
+      var ph = Math.floor(now * 12 + i * 1.7) % 4;
+      var cols = ['#7ef2ff', '#ffffff', '#8aa0ff', '#ff9cf0'];
+      g.fillStyle = 'rgba(126,242,255,0.35)'; g.fillRect(x - 1, y - 1, 10, 10);
+      px(g, x + 1, y + 2, 6, 4, cols[ph]);
+      px(g, x + 2, y + 1, 4, 6, cols[ph]);
+      px(g, x + 3, y + 3, 2, 2, '#ffffff');
+      px(g, x + (b.vx > 0 ? -2 : 8), y + 3, 2, 2, '#c8f8ff');
+      px(g, x + 3, y + (b.vy > 0 ? -2 : 8), 2, 2, '#c8f8ff');
+    }
+  }
+}
+function drawAxe(g){
+  if (!axe || axe.taken) return;
+  var bob = Math.round(Math.sin(now * 4) * 1);
+  var ax = Math.round(axe.x), ay = Math.round(axe.y) + bob;
+  var gg = g.createRadialGradient(ax + 7, ay + 7, 1, ax + 7, ay + 7, 14);
+  var ga = 0.28 + 0.12 * Math.sin(now * 5);
+  gg.addColorStop(0, 'rgba(255,224,110,' + ga.toFixed(2) + ')'); gg.addColorStop(1, 'rgba(255,200,80,0)');
+  g.fillStyle = gg; g.beginPath(); g.arc(ax + 7, ay + 7, 14, 0, 6.29); g.fill();
+  g.drawImage(SPR.axe, ax, ay);
+  if (Math.floor(now * 3) % 2) px(g, ax + 2, ay + 1, 1, 1, '#ffffff');
+}
+function drawBoss(g){
+  if (!boss || boss.dead) return;
+  var bx0 = Math.round(boss.x), by0 = Math.round(boss.y);
+  var spr = SPR.bowser;
+  var flip = boss.dir > 0;
+  if (boss.breath > 0 && boss.state === 'fight') {
+    var fx = boss.dir > 0 ? bx0 + boss.w : bx0 - 10;
+    var fy = by0 + 9;
+    px(g, fx, fy, 10, 6, '#ff6a1a'); px(g, fx + (boss.dir > 0 ? 4 : -2), fy + 1, 8, 4, '#ffc93c');
+    px(g, fx + (boss.dir > 0 ? 8 : -2), fy + 2, 4, 2, '#fff3a0');
+  }
+  g.save();
+  g.translate(bx0 + boss.w / 2, by0 + boss.h / 2);
+  if (boss.state === 'fall') g.rotate(Math.sin(now * 9) * 0.3);
+  g.scale(flip ? -1 : 1, 1);
+  g.drawImage(spr, -spr.width / 2, -spr.height / 2);
+  g.restore();
+  if (boss.flash > 0 && Math.floor(now * 30) % 2) { g.fillStyle = 'rgba(255,240,200,0.5)'; g.fillRect(bx0, by0, boss.w, boss.h); }
+  if (boss.state === 'fight') {
+    for (var i = 0; i < boss.maxHp; i++) px(g, bx0 + 2 + i * 5, by0 - 6, 4, 3, i < boss.hp ? '#ff5575' : '#4a3048');
+  }
+}
 function drawParticles(g, camX){
   for (var i = 0; i < particles.length; i++) {
     var p = particles[i];
-    if (p.x < camX - 20 || p.x > camX + viewW + 20) continue;
+    if (p.x < camX - 40 || p.x > camX + viewW + 40) continue;
     var a = p.life / p.max;
     if (p.type === 'debris') { px(g, Math.round(p.x), Math.round(p.y), p.sz, p.sz, p.col); }
     else if (p.type === 'spark') { px(g, Math.round(p.x), Math.round(p.y), 2, 2, p.col); }
+    else if (p.type === 'ring') {
+      var k = 1 - a;
+      var rr = p.r0 + (p.r1 - p.r0) * k;
+      g.save();
+      g.translate(p.x, p.y - 2); g.scale(1, 0.42);
+      g.beginPath(); g.arc(0, 0, rr, 0, Math.PI * 2);
+      g.restore();
+      g.strokeStyle = p.col; g.globalAlpha = Math.max(0, a * 0.95); g.lineWidth = 2;
+      g.stroke();
+      g.globalAlpha = 1;
+    }
+    else if (p.type === 'dust') { g.fillStyle = 'rgba(255,224,176,' + (a * 0.85).toFixed(2) + ')'; g.fillRect(Math.round(p.x), Math.round(p.y), p.sz, p.sz); }
+    else if (p.type === 'plank') {
+      g.save(); g.translate(Math.round(p.x), Math.round(p.y)); g.rotate(p.life * 6 + i);
+      px(g, -4, -2, 8, 4, p.col); px(g, -4, -2, 8, 1, '#e0a860');
+      g.restore();
+    }
     else { g.fillStyle = 'rgba(255,208,160,' + a.toFixed(2) + ')'; g.fillRect(Math.round(p.x), Math.round(p.y), p.sz, p.sz); }
   }
 }
@@ -2187,6 +2995,10 @@ function render(){
   if (!level || !player) return;
   drawBackground(bx);
   var camX = Math.floor(cam.x), camYv = Math.floor(cam.y);
+  if (shakeT > 0) {
+    var sk = Math.min(1, shakeT / 0.24);
+    camX += Math.round(Math.sin(now * 93) * 3 * sk); camYv += Math.round(Math.cos(now * 77) * 2 * sk);
+  }
   bx.drawImage(staticCv, camX, camYv, viewW, viewH, 0, 0, viewW, viewH);
   bx.save();
   bx.translate(-camX, -camYv);
@@ -2196,8 +3008,11 @@ function render(){
   drawQBlocks(bx, camX);
   drawBumps(bx);
   drawPlatforms(bx, camX);
+  drawAxe(bx);
   drawItems(bx, camX);
   drawEnemies(bx, camX);
+  drawBolts(bx);
+  drawBoss(bx);
   drawFireballs(bx);
   drawPlayer(bx);
   drawParticles(bx, camX);
@@ -2232,7 +3047,7 @@ function loop(ts){
   if (dt > 0.05) dt = 0.05;
   if (dt < 0) dt = 0;
   now += dt;
-  if (state === 'play' || state === 'clearwalk' || state === 'dying') update(dt);
+  if (state === 'play' || state === 'clearwalk' || state === 'dying' || state === 'bossclear') update(dt);
   else if (state === 'title') { updatePlatforms(dt); updateBumps(dt); updateParticles(dt); updatePops(dt); }
   render();
 }
@@ -2333,6 +3148,10 @@ window.addEventListener('keydown', function(ev){
     if (!input.jump) input.jumpQueued = 0.12;
     input.jump = true; ev.preventDefault();
   }
+  else if (k === 'ArrowDown' || k === 's' || k === 'S') {
+    if (!input.pound) input.poundQueued = 0.12;
+    input.pound = true; ev.preventDefault();
+  }
   else if (k === 'z' || k === 'Z' || k === 'Shift') { input.fire = true; ev.preventDefault(); }
   else if (k === 'p' || k === 'P' || k === 'Escape') { togglePause(); ev.preventDefault(); }
   else if (k === 'Enter') {
@@ -2349,8 +3168,9 @@ window.addEventListener('keyup', function(ev){
   else if (k === 'ArrowRight' || k === 'd' || k === 'D') input.right = false;
   else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') input.jump = false;
   else if (k === 'z' || k === 'Z' || k === 'Shift') input.fire = false;
+  else if (k === 'ArrowDown' || k === 's' || k === 'S') input.pound = false;
 });
-window.addEventListener('blur', function(){ input.left = false; input.right = false; input.jump = false; input.fire = false; });
+window.addEventListener('blur', function(){ input.left = false; input.right = false; input.jump = false; input.fire = false; input.pound = false; input.poundQueued = 0; });
 
 function bindHold(el, onDown, onUp){
   var ids = {}, count = 0;
@@ -2385,6 +3205,7 @@ bindHold($('btnLeft'), function(){ input.left = true; }, function(){ input.left 
 bindHold($('btnRight'), function(){ input.right = true; }, function(){ input.right = false; });
 bindHold($('btnJump'), function(){ if (!input.jump) input.jumpQueued = 0.14; input.jump = true; }, function(){ input.jump = false; });
 bindHold($('btnFire'), function(){ input.fire = true; }, function(){ input.fire = false; });
+bindHold($('btnPound'), function(){ if (!input.pound) input.poundQueued = 0.14; input.pound = true; }, function(){ input.pound = false; });
 
 document.addEventListener('touchmove', function(ev){ if (ev.touches && ev.touches.length >= 1) ev.preventDefault(); }, {passive: false});
 document.addEventListener('gesturestart', function(ev){ ev.preventDefault(); }, {passive: false});
@@ -2435,7 +3256,10 @@ window.__marioState = function(){
   return {
     state: state, stage: level ? level.stage.id : '', x: player ? Math.round(player.x) : 0, y: player ? Math.round(player.y) : 0,
     score: run.score, coins: run.coins, lives: run.lives, time: Math.floor(timeVal), size: player ? player.size : 0,
-    enemies: enemies.length, items: items.length, fireballs: fireballs.length, viewW: viewW, viewH: viewH, camX: Math.round(cam.x)
+    enemies: enemies.length, items: items.length, fireballs: fireballs.length, viewW: viewW, viewH: viewH, camX: Math.round(cam.x),
+    onGround: player ? !!player.onGround : false, pound: player ? player.pound : 0, inv: player ? Math.round(player.inv * 10) / 10 : 0,
+    bolts: bolts.length, axTaken: axe ? !!axe.taken : false, collapse: collapse ? !!collapse.active : false,
+    boss: boss ? { hp: boss.hp, state: boss.state, x: Math.round(boss.x), y: Math.round(boss.y), dir: boss.dir, onGround: !!boss.onGround } : null
   };
 };
 window.__marioInput = input;
@@ -2445,13 +3269,22 @@ window.__marioDebug = {
   enemies: function(){ return enemies; },
   items: function(){ return items; },
   platforms: function(){ return platforms; },
+  boss: function(){ return boss; },
+  axe: function(){ return axe; },
+  bolts: function(){ return bolts; },
+  SPR: SPR,
+  tiles: function(){ return T; },
+  stage: function(){ return STAGES_DATA[run.stageIdx]; },
+  tileAt: function(tx, ty){ return tileAt(tx, ty); },
+  startRun: function(i){ startRun(i); },
   teleport: function(px, py){
     if (py == null) py = groundRowAt(Math.floor(px / TILE)) * TILE - player.h;
-    player.x = px; player.y = py; player.vx = 0; player.vy = 0;
+    player.x = px; player.y = py; player.vx = 0; player.vy = 0; player.pound = 0; player.poundT = 0;
     cam.x = clampNum(player.x - viewW * 0.42, 0, Math.max(0, level.w * TILE - viewW));
   },
   calm: function(radius){ for (var i = 0; i < enemies.length; i++) { if (Math.abs(enemies[i].x - player.x) < (radius || 260)) enemies[i].dead = true; } },
   giveItem: function(kind, tx, ty){ spawnItem(tx, ty, kind); },
+  setFire: function(){ if (player.size === 0) growPlayer(); setFire(); },
   setTime: function(v){ timeVal = v; },
   setLives: function(v){ run.lives = v; updateLivesHud(); }
 };
