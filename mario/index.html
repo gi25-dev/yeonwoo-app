@@ -325,6 +325,8 @@ var AudioSys = (function(){
 
   function ensure(){
     setPlaybackSession();
+    // self-heal: if the system interrupted playback (call, app switch) retry inside this user gesture
+    if (bgmActive && enabled && !bgmPaused && bgmEl && bgmEl.paused) bgmPlay();
     try {
       if (ctx) { if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e0) {} } return; }
       var AC = window.AudioContext || window.webkitAudioContext;
