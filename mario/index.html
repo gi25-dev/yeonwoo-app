@@ -212,8 +212,8 @@ body.hasfire .tbtn.fire{visibility:visible}
         <div class="guide">
           <div><b>PC 키보드</b> ← → 또는 A D 이동 · Space / ↑ / W 점프 · ↓ / S 공중에서 <b>찧기</b> · Z / Shift 불꽃 · P 일시정지</div>
           <div><b>태블릿·폰</b> 왼쪽 ◀ ▶ 이동, 오른쪽 <b>점프</b>·<b>찧기</b> 버튼! 불꽃을 먹으면 <b>불꽃</b> 버튼이 생겨요.</div>
-          <div><b>찧기</b> 공중에서 ↓(찧기)를 누르면 잠깐 회전한 뒤 쾅! 아래의 ? 블록·벽돌을 위에서 찧어 깨고, 아래에 있는 적은 한 번에 처치해요. ? 블록이나 관 위에 올라가서 찧어 보세요!</div>
-          <div><b>꿀팁</b> 적을 위에서 밟으면 점수! 거북이 등껍질은 차서 굴리세요. 큰 상태에서는 벽돌이 깨져요.</div>
+          <div><b>찧기</b> 공중에서 ↓(찧기)를 누르면 순식간에 회전한 뒤 쾅! 땅에서 누르면 작게 뛰어올라 바로 찧어요. 아래의 ? 블록·벽돌을 위에서 찧어 깨고, 아래에 있는 몬스터는 한 번에 처치해요. ? 블록 위에 올라가서 찧어 보세요!</div>
+          <div><b>꿀팁</b> 적을 위에서 밟으면 점수! 거북이 등껍질은 차서 굴리세요. 큰 상태에서는 ? 블록 위에서 머리로 치면 벽돌이 깨져요.</div>
           <div><b>몬스터</b> <b>가시돌이</b>는 밟거나 찧으면 아파요 — 불꽃이나 굴린 등껍질로 처치! <b>마귀</b>는 마법 탄을 쏘고, 밟기·찧기·불꽃으로 처치! 날개 거북이는 밟으면 날개가 사라져요. 뻐끔플라워는 파이프 옆에 있으면 안 나와요.</div>
         </div>
       </div>
@@ -293,10 +293,10 @@ if (('ontouchstart' in window) || (navigator.maxTouchPoints > 0)) {
 var STAGES_DATA = [{"id": "1-1", "name": "푸른 초원", "theme": "grass", "time": 300, "w": 212, "start": 2, "checkpoint": 98, "flag": 190, "castle": 195, "rows": ["                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "        ooo                                                           ooo                 o?o                  S  S                                                                  S                              ", "            ? ?   B?BMB         B?Bc             B?BB                           BFB?B     SSS       ?BM       SS  SS   ooo                  B?B?B        ooo     ooo  BcB?B         SS                              ", "     ?B                  ?B []        ? []            ?     []             ??           ?       ?B     ?     SSS  SSS      ?        [] ?              ?                      B?    SSS  ??                          ", "                            {}          {}                  {}                                              SSSS  SSSS              {}                                            SSSS                              ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 21, "y": 13}, {"t": "goomba", "x": 24, "y": 13}, {"t": "goomba", "x": 34, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "goomba", "x": 45, "y": 13}, {"t": "goomba", "x": 47, "y": 13}, {"t": "koopa", "x": 56, "y": 13}, {"t": "goomba", "x": 78, "y": 13}, {"t": "goomba", "x": 81, "y": 13}, {"t": "koopa", "x": 86, "y": 13}, {"t": "goomba", "x": 105, "y": 13}, {"t": "goomba", "x": 106, "y": 13}, {"t": "goomba", "x": 125, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "piranha", "x": 132, "y": 11}, {"t": "koopa", "x": 137, "y": 13}, {"t": "para", "x": 145, "y": 13, "red": false}, {"t": "goomba", "x": 147, "y": 13}, {"t": "goomba", "x": 151, "y": 13}, {"t": "spiny", "x": 154, "y": 13}, {"t": "koopa", "x": 157, "y": 13}, {"t": "goomba", "x": 167, "y": 13}, {"t": "goomba", "x": 171, "y": 13}, {"t": "koopa", "x": 175, "y": 13}], "platforms": []}, {"id": "1-2", "name": "별빛 동굴", "theme": "cave", "time": 320, "w": 196, "start": 2, "checkpoint": 80, "flag": 183, "castle": 188, "rows": ["RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "      RR       R        RR           R            RR                R             RR           R            RR            RR                RR               R            RR            RR          ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                  oo?                                                                                                                                               ", "            ooo               ooo            oooo SSSS        ooo                              ooo      ?M?                        oooo                ooooo                   S                    ", "        F ?     B?BcB               oo       SSSS        M            B?BcB                                                  B?B?B                           B?BMB            SS                    ", "     ??                           ? []                     ?       ?        ? B       []      SS     MSS                 [] ?       SS  ?       ?                  ?         SSS                    ", "                                    {}                                                {}                                 {}                                                 SSSS                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 19, "y": 13}, {"t": "goomba", "x": 22, "y": 13}, {"t": "spiny", "x": 24, "y": 13}, {"t": "koopa", "x": 26, "y": 13}, {"t": "piranha", "x": 36, "y": 11}, {"t": "goomba", "x": 41, "y": 13}, {"t": "goomba", "x": 44, "y": 13}, {"t": "spiny", "x": 48, "y": 13}, {"t": "koopa", "x": 55, "y": 13}, {"t": "para", "x": 68, "y": 13, "red": false}, {"t": "goomba", "x": 74, "y": 13}, {"t": "goomba", "x": 77, "y": 13}, {"t": "spiny", "x": 79, "y": 13}, {"t": "koopa", "x": 82, "y": 13, "red": true}, {"t": "piranha", "x": 86, "y": 11}, {"t": "goomba", "x": 89, "y": 13}, {"t": "spiny", "x": 91, "y": 13}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 117, "y": 13, "red": true}, {"t": "piranha", "x": 121, "y": 11}, {"t": "goomba", "x": 128, "y": 13}, {"t": "goomba", "x": 139, "y": 13}, {"t": "goomba", "x": 142, "y": 13}, {"t": "para", "x": 137, "y": 13, "red": false}, {"t": "koopa", "x": 147, "y": 13}, {"t": "spiny", "x": 149, "y": 13}, {"t": "goomba", "x": 165, "y": 13}, {"t": "goomba", "x": 168, "y": 13}, {"t": "spiny", "x": 170, "y": 13}], "platforms": [{"x": 29, "y": 11, "w": 2, "ax": "x", "amp": 2.5, "speed": 1.1}, {"x": 61, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.4}, {"x": 97, "y": 10, "w": 2, "ax": "x", "amp": 1.5, "speed": 1.1}]}, {"id": "1-3", "name": "성 앞 하늘다리", "theme": "sky", "time": 320, "w": 208, "start": 2, "checkpoint": 68, "flag": 180, "castle": 185, "rows": ["                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                     oooo                                     oo                                       ooo                                                                      ", "                   ooo         ooo       ooo                             oo                   DD                          ooooo                          oo           ooo    S                                  ", "                        DDDD            M            DDDD         F                       DD                B?BcB                      DDD            M                     SS                                  ", "    ?      DDDDDD  DDD               ?       DDDDDD                  ??     DDDDDDDD  DD                   ?      ?[]    DDDDDDDD  DD                ?      DDDDDDDD       SSS ?                                ", "                                                                                                                   {}                                                     SSSS                                  ", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL"], "enemies": [{"t": "spiny", "x": 38, "y": 13}, {"t": "goomba", "x": 42, "y": 13}, {"t": "koopa", "x": 47, "y": 11, "red": true}, {"t": "goomba", "x": 71, "y": 13}, {"t": "goomba", "x": 79, "y": 11}, {"t": "koopa", "x": 82, "y": 11}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "piranha", "x": 115, "y": 11}, {"t": "spiny", "x": 117, "y": 13}, {"t": "koopa", "x": 119, "y": 13}, {"t": "goomba", "x": 124, "y": 11}, {"t": "koopa", "x": 127, "y": 11, "red": true}, {"t": "spiny", "x": 148, "y": 13}, {"t": "goomba", "x": 152, "y": 13}, {"t": "goomba", "x": 158, "y": 11}, {"t": "koopa", "x": 161, "y": 11}, {"t": "para", "x": 168, "y": 13, "red": true}, {"t": "magi", "x": 172, "y": 7, "amp": 20}, {"t": "goomba", "x": 176, "y": 13}, {"t": "spiny", "x": 178, "y": 13}], "platforms": [{"x": 30, "y": 11, "w": 3, "ax": "x", "amp": 2, "speed": 1.2}, {"x": 59, "y": 10, "w": 2, "ax": "y", "amp": 2, "speed": 1.1}, {"x": 98, "y": 10, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.3}, {"x": 140, "y": 11, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.5}]}, {"id": "1-4", "name": "쿠파성", "theme": "castle", "time": 400, "w": 230, "start": 2, "checkpoint": 122, "flag": 229, "castle": 226, "rows": ["                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "       ooo                      oooo                                    oooo                                    oooo   oo                                                                                                             ", "           ?  B?BMB                              B?B?B                            S S             B?BFB                      B?BMB                                                                                                    ", "    ??                ?B              ? []  ?B M                ?                SS SS    []  ??         ?                           ??    []   [] ?   ==============================================                                 ", "                                        {}                                      SSS SSS   {}                                               {}   {}                                                                                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 17, "y": 13}, {"t": "goomba", "x": 20, "y": 13}, {"t": "spiny", "x": 26, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "goomba", "x": 55, "y": 13}, {"t": "spiny", "x": 58, "y": 13}, {"t": "koopa", "x": 62, "y": 13}, {"t": "magi", "x": 66, "y": 8, "amp": 20}, {"t": "spiny", "x": 88, "y": 13}, {"t": "piranha", "x": 90, "y": 11}, {"t": "goomba", "x": 96, "y": 13}, {"t": "magi", "x": 101, "y": 6, "amp": 26}, {"t": "spiny", "x": 104, "y": 13}, {"t": "koopa", "x": 107, "y": 13}, {"t": "goomba", "x": 126, "y": 13}, {"t": "spiny", "x": 131, "y": 13}, {"t": "magi", "x": 136, "y": 7, "amp": 22}, {"t": "piranha", "x": 139, "y": 11}, {"t": "koopa", "x": 142, "y": 13}, {"t": "piranha", "x": 144, "y": 11}, {"t": "spiny", "x": 146, "y": 13}, {"t": "goomba", "x": 149, "y": 13}], "platforms": [{"x": 31, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.2}, {"x": 71, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.3}, {"x": 111, "y": 11, "w": 2, "ax": "x", "amp": 2.4, "speed": 1.2}], "boss": {"x": 174, "y": 11, "hp": 5}, "axe": 199, "bridge": [151, 196, 11]}];
 
 var TILE = 16, ROWS = 15, WORLD_H = 240;
-var GRAV = 640, JUMP_V = -275, JUMP_CUT = -215, MAX_FALL = 310, MAX_RUN = 116, ACC = 640, AIR_ACC = 430, FRIC = 900;
+var GRAV = 640, JUMP_V = -275, JUMP_CUT = -215, MAX_FALL = 310, MAX_RUN = 116, ACC = 900, TURN_ACC = 2300, AIR_ACC = 560, AIR_TURN_ACC = 1100, FRIC = 3200, AIR_FRIC = 620, COYOTE_T = 0.09, JUMP_BUF = 0.12;
 var ENEMY_SPEED = 30, SHELL_SPEED = 215;
 var PARA_HOP = -186, PIR_H = 20, PIR_RISE = 54, PIR_DOWN = 62;
-var POUND_HANG = 0.2, POUND_V = 470, POUND_GRAV = 1300, POUND_MAX = 580, POUND_R = 34;
+var POUND_HANG = 0.08, POUND_V = 520, POUND_GRAV = 2600, POUND_MAX = 780, POUND_R = 44, POUND_GRACE = 0.24, POUND_HOP = -200;
 var MAGI_BOLT = 88, BOSS_HP = 5;
 var BUMP_DUR = 0.18;
 var STORE_KEY = 'yeonwoo-mario-v1';
@@ -311,16 +311,25 @@ function px(g, x, y, w, h, col){ g.fillStyle = col; g.fillRect(x, y, w, h); }
 
 /* ============================ audio ============================ */
 var AudioSys = (function(){
-  var ctx = null, master = null, enabled = true;
+  var ctx = null, master = null, bgmGain = null, enabled = true;
   function ensure(){
     try {
-      if (ctx) { if (ctx.state === 'suspended' && ctx.resume) ctx.resume(); return; }
+      if (ctx) { if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e0) {} } return; }
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ctx = new AC();
       master = ctx.createGain();
       master.gain.value = 0.5;
       master.connect(ctx.destination);
+      bgmGain = ctx.createGain();
+      bgmGain.gain.value = 0.5;
+      bgmGain.connect(master);
+      // iOS / iPadOS Safari: play one silent sample inside the first user gesture to unlock audio
+      try {
+        var sb = ctx.createBuffer(1, 1, 22050), ss = ctx.createBufferSource();
+        ss.buffer = sb; ss.connect(ctx.destination); ss.start(0);
+      } catch (e1) {}
+      if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e2) {} }
     } catch (e) { ctx = null; }
   }
   function note(freq, start, dur, type, vol, endFreq){
@@ -350,6 +359,145 @@ var AudioSys = (function(){
       var g = ctx.createGain(); g.gain.value = vol || 0.22;
       src.connect(g); g.connect(master); src.start(t0);
     } catch (e) {}
+  }
+  /* ---------- stage BGM: Web Audio chip-tune sequencer (no audio files) ---------- */
+  function midi(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function noteAt(freq, t, dur, type, vol){
+    if (!ctx || !enabled || !freq) return;
+    try {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'square';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol == null ? 0.1 : vol, t + 0.012);
+      g.gain.setValueAtTime(vol == null ? 0.1 : vol, t + dur * 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(bgmGain || master);
+      o.start(t); o.stop(t + dur + 0.04);
+    } catch (e) {}
+  }
+  // 4 tracks, 64 eighth-note steps each. MIDI numbers, 0 = rest.
+  var TRACKS = {
+    grass: {
+      name: '푸른 초원', bpm: 152,
+      lead: { t: 'square', v: 0.105, n: [
+        76,79,84,79, 76,79,81,79,  77,81,84,81, 79,76,79,0,
+        74,77,81,77, 76,79,84,79,  74,76,77,74, 72,0,0,0,
+        79,79,81,83, 84,83,81,79,  77,77,79,81, 83,81,79,77,
+        76,79,84,88, 86,84,83,79,  81,83,84,86, 84,0,0,0 ] },
+      harm: { t: 'triangle', v: 0.055, n: [
+        64,0,67,0, 64,0,67,0,  65,0,69,0, 64,0,67,0,
+        62,0,65,0, 64,0,67,0,  62,0,65,0, 60,0,0,0,
+        64,0,67,0, 64,0,67,0,  65,0,69,0, 67,0,67,0,
+        64,0,67,0, 67,0,67,0,  65,0,67,0, 64,0,0,0 ] },
+      bass: { t: 'triangle', v: 0.17, n: [
+        48,0,55,0, 48,0,55,0,  53,0,60,0, 48,0,55,0,
+        50,0,57,0, 48,0,55,0,  43,0,50,0, 48,0,0,0,
+        48,0,55,0, 48,0,55,0,  53,0,60,0, 53,0,55,0,
+        48,0,55,0, 52,0,55,0,  43,0,50,0, 48,0,0,0 ] }
+    },
+    cave: {
+      name: '별빛 동굴', bpm: 124,
+      lead: { t: 'square', v: 0.095, n: [
+        69,72,76,72, 69,72,77,76,  74,77,81,77, 76,72,74,0,
+        69,72,76,81, 79,76,72,76,  74,76,77,76, 76,0,0,0,
+        69,72,76,72, 69,72,77,76,  74,77,81,84, 83,81,79,76,
+        81,79,76,72, 74,76,79,76,  74,76,77,79, 81,0,0,0 ] },
+      spark: { t: 'triangle', v: 0.06, n: [
+        0,0,0,0, 0,0,88,0,  0,0,0,0, 0,0,93,0,  0,0,0,0, 0,0,88,0,  0,0,0,0, 0,0,84,0,
+        0,0,0,0, 0,0,88,0,  0,0,0,0, 0,0,93,0,  0,0,0,0, 0,0,91,0,  0,0,0,0, 0,0,88,0 ] },
+      bass: { t: 'triangle', v: 0.17, n: [
+        45,0,45,0, 52,0,45,0,  50,0,50,0, 45,0,52,0,
+        45,0,45,0, 52,0,57,0,  50,0,52,0, 45,0,0,0,
+        45,0,45,0, 52,0,45,0,  50,0,57,0, 48,0,52,0,
+        45,0,52,0, 50,0,52,0,  50,0,52,0, 45,0,0,0 ] }
+    },
+    sky: {
+      name: '성 앞 하늘다리', bpm: 138,
+      lead: { t: 'square', v: 0.10, n: [
+        77,79,81,84, 84,81,79,81,  79,81,82,86, 86,82,81,82,
+        84,81,77,81, 84,81,79,77,  76,79,82,79, 77,0,0,0,
+        77,79,81,84, 86,84,81,84,  86,84,82,81, 79,81,82,79,
+        81,79,77,76, 74,76,77,79,  81,82,84,81, 77,0,0,0 ] },
+      harm: { t: 'triangle', v: 0.05, n: [
+        65,69,72,69, 72,69,65,69,  67,70,74,70, 74,70,67,70,
+        65,69,72,69, 65,69,72,69,  60,64,70,64, 67,64,60,64,
+        65,69,72,69, 74,72,69,72,  70,74,77,74, 70,74,77,74,
+        62,65,69,65, 62,65,69,65,  65,69,72,69, 67,64,60,60 ] },
+      bass: { t: 'triangle', v: 0.17, n: [
+        41,0,41,0, 48,0,41,0,  43,0,43,0, 50,0,43,0,
+        41,0,41,0, 48,0,41,0,  36,0,43,0, 41,0,0,0,
+        41,0,41,0, 48,0,41,0,  46,0,46,0, 53,0,46,0,
+        38,0,38,0, 45,0,38,0,  36,0,43,0, 41,0,0,0 ] }
+    },
+    castle: {
+      name: '쿠파성', bpm: 162,
+      lead: { t: 'square', v: 0.10, n: [
+        74,74,75,74, 77,74,75,74,  74,74,79,77, 75,74,72,74,
+        81,81,82,81, 79,81,77,81,  79,77,75,74, 72,74,74,0,
+        74,74,75,74, 77,74,75,74,  74,74,79,77, 75,74,72,74,
+        81,82,81,79, 77,79,77,75,  74,75,74,72, 74,0,0,0 ] },
+      harm: { t: 'sawtooth', v: 0.04, n: [
+        62,0,0,0, 0,0,63,0,  62,0,0,0, 0,0,63,0,
+        69,0,0,0, 0,0,70,0,  67,0,0,0, 63,0,0,0,
+        62,0,0,0, 0,0,63,0,  62,0,0,0, 0,0,63,0,
+        70,0,0,0, 0,0,69,0,  62,0,61,0, 62,0,0,0 ] },
+      bass: { t: 'triangle', v: 0.18, n: [
+        38,38,50,38, 38,38,50,38,  38,38,45,38, 38,38,43,38,
+        46,46,46,46, 45,45,45,45,  43,43,43,43, 45,45,38,38,
+        38,38,50,38, 38,38,50,38,  38,38,45,38, 38,38,43,38,
+        46,46,46,46, 48,48,48,48,  45,45,43,43, 38,38,0,0 ] }
+    }
+  };
+  var music = { timer: 0, track: null, theme: '', step: 0, nextT: 0, playing: false, paused: false };
+  function schedStep(t, dur){
+    var tr = music.track; if (!tr) return;
+    var layers = [tr.lead, tr.harm, tr.bass, tr.spark];
+    for (var k = 0; k < layers.length; k++) {
+      var L = layers[k]; if (!L) continue;
+      var i = music.step % L.n.length;
+      var m = L.n[i];
+      if (m) noteAt(midi(m), t, dur * 0.9, L.t, L.v);
+    }
+  }
+  function schedTick(){
+    if (!music.playing || !ctx || !music.track) return;
+    var tr = music.track;
+    var stepDur = 60 / tr.bpm / 2;
+    if (music.nextT < ctx.currentTime - 0.25) music.nextT = ctx.currentTime + 0.05;
+    var guard = 0;
+    while (music.nextT < ctx.currentTime + 0.14 && guard < 8) {
+      if (enabled) schedStep(music.nextT, stepDur);
+      music.nextT += stepDur;
+      music.step++;
+      guard++;
+    }
+  }
+  function musicStart(theme, fromStep){
+    ensure();
+    music.theme = TRACKS[theme] ? theme : 'grass';
+    music.track = TRACKS[music.theme];
+    music.paused = false;
+    if (music.timer) { clearInterval(music.timer); music.timer = 0; }
+    if (!enabled || !ctx) { music.playing = false; return; }
+    music.step = fromStep || 0;
+    music.nextT = ctx.currentTime + 0.08;
+    music.playing = true;
+    music.timer = setInterval(schedTick, 25);
+    schedTick();
+  }
+  function musicStop(){
+    music.playing = false; music.paused = false; music.theme = ''; music.step = 0; music.track = null;
+    if (music.timer) { clearInterval(music.timer); music.timer = 0; }
+  }
+  function musicPause(){
+    if (!music.playing) return;
+    music.playing = false; music.paused = true;
+    if (music.timer) { clearInterval(music.timer); music.timer = 0; }
+  }
+  function musicResume(){
+    if (!music.theme) return;
+    musicStart(music.theme, music.step);
   }
   var sfx = {
     jump: function(){ note(330, 0, 0.16, 'square', 0.15, 760); },
@@ -388,9 +536,15 @@ var AudioSys = (function(){
     if (f) f();
   }
   return {
-    play: play, ensure: ensure,
-    setEnabled: function(v){ enabled = !!v; },
-    isEnabled: function(){ return enabled; }
+    play: play, ensure: ensure, noteAt: noteAt, midi: midi,
+    setEnabled: function(v){
+      enabled = !!v;
+      if (!enabled) { if (music.playing) { music.playing = false; if (music.timer) { clearInterval(music.timer); music.timer = 0; } } }
+      else if (music.theme && !music.playing) { musicStart(music.theme, music.step); }
+    },
+    isEnabled: function(){ return enabled; },
+    musicStart: musicStart, musicStop: musicStop, musicPause: musicPause, musicResume: musicResume,
+    debug: function(){ return { ctx: !!ctx, state: ctx ? ctx.state : '', enabled: enabled, playing: music.playing, paused: music.paused, theme: music.theme, step: music.step, timer: !!music.timer, bpm: music.track ? music.track.bpm : 0, tracks: Object.keys(TRACKS) }; }
   };
 })();
 
@@ -1373,7 +1527,7 @@ function initLevel(stageIdx, checkpointCol){
   var startCol = checkpointCol >= 0 ? checkpointCol : st.start;
   var gy = groundRowAt(startCol);
   input.poundQueued = 0; input.pound = false;
-  player = { x: startCol * TILE + 2, y: gy * TILE - 14, w: 11, h: 14, vx: 0, vy: 0, face: 1, onGround: false, plat: null, size: 0, inv: 1.0, animT: 0, jumping: false, coyote: 0, hitWall: 0, prevBottom: 0, pound: 0, poundT: 0 };
+  player = { x: startCol * TILE + 2, y: gy * TILE - 14, w: 11, h: 14, vx: 0, vy: 0, face: 1, onGround: false, plat: null, size: 0, inv: 1.0, animT: 0, jumping: false, coyote: 0, hitWall: 0, prevBottom: 0, pound: 0, poundT: 0, poundGrace: 0 };
   flagDrop = 0; flagStartY = player.y; flagBonus = 0; clearPhase = ''; clearT = 0; deathT = 0; fireCd = 0;
   timeVal = st.time; timeAcc = 0;
   clearConfetti = false;
@@ -1625,13 +1779,22 @@ function tryFire(){
   fireballs.push({ x: player.x + (player.face > 0 ? player.w - 2 : -6), y: player.y + 8, w: 8, h: 8, vx: player.face * 230, vy: 40, life: 2.4, dead: false });
   AudioSys.play('fire');
 }
-function startPound(){
+function startPound(hopV){
   var p = player;
   if (p.pound !== 0) return;
-  p.pound = 1; p.poundT = 0; p.vx = 0; p.vy = 0; p.jumping = false; p.onGround = false; p.plat = null;
+  p.pound = 1; p.poundT = 0; p.vx = 0; p.vy = hopV ? hopV : 0; p.jumping = false; p.onGround = false; p.plat = null; p.coyote = 0;
+  p.poundGrace = 0;
   input.poundQueued = 0;
+  input.jumpQueued = 0;
   AudioSys.play('poundSpin');
   puff(p.x + p.w / 2, p.y + p.h);
+}
+// 찧기 입력: 공중이면 즉시 내리꽂기, 땅에서 누르면 작게 뛰어올라 바로 찧기
+function requestPound(){
+  var p = player;
+  if (!p || state !== 'play' || p.pound !== 0) return;
+  if (!p.onGround) startPound(0);
+  else startPound(POUND_HOP);
 }
 function poundKill(e){
   if (e.dead || e.state === 'squash' || e.state === 'flip') return;
@@ -1646,14 +1809,15 @@ function poundBlock(tx, ty){
   else if (ch === 'F') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, 'flower'); }
   else if (ch === 'M') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, player.size === 0 ? 'mush' : 'flower'); }
   else if (ch === 'B') {
-    if (player.size > 0) { setTile(tx, ty, ' '); debris(tx, ty); addScore(50); AudioSys.play('brick'); killEnemiesOn(tx, ty); }
-    else { startBump(tx, ty); AudioSys.play('bump'); killEnemiesOn(tx, ty); }
+    // 찧기로는 작은 마리오도 벽돌을 부순다
+    setTile(tx, ty, ' '); debris(tx, ty); addScore(50); AudioSys.play('brick'); killEnemiesOn(tx, ty);
   }
 }
 function poundLand(){
   var p = player;
   p.pound = 0; p.poundT = 0;
-  shakeT = 0.24;
+  p.poundGrace = POUND_GRACE;
+  shakeT = 0.26;
   AudioSys.play('poundHit');
   var cx = p.x + p.w / 2, cy = p.y + p.h;
   particles.push({ x: cx, y: cy, vx: 0, vy: 0, life: 0.3, max: 0.3, type: 'ring', col: '#fff2c8', r0: 6, r1: POUND_R });
@@ -1662,29 +1826,32 @@ function poundLand(){
     var d = (i % 2 ? 1 : -1);
     particles.push({ x: cx + d * 4, y: cy - 2, vx: d * (40 + i * 10), vy: -22 - (i % 3) * 12, life: 0.34, max: 0.34, type: 'dust', col: '#ffe0b0', sz: 3 });
   }
-  // ? blocks / bricks right below the feet pop just like a head bump
+  // ? blocks / bricks right below the feet pop just like a head bump (generous edge reach)
+  var patches = [];
   var tx0 = Math.floor(p.x / TILE), tx1 = Math.floor((p.x + p.w - 1) / TILE), ty = Math.floor((p.y + p.h + 1) / TILE);
-  for (var tx = tx0; tx <= tx1; tx++) {
+  var txL = Math.floor((cx - TILE - 10) / TILE), txR = Math.floor((cx + TILE + 10) / TILE);
+  for (var tx = txL; tx <= txR; tx++) {
     var ch = tileAt(tx, ty);
-    if (ch === '?' || ch === 'c' || ch === 'F' || ch === 'M' || ch === 'B') poundBlock(tx, ty);
+    if (ch === '?' || ch === 'c' || ch === 'F' || ch === 'M' || ch === 'B') {
+      if (tx >= tx0 - 1 && tx <= tx1 + 1) patches.push(tx);
+    }
   }
-  // enemies caught by the shockwave
+  for (var k = 0; k < patches.length; k++) poundBlock(patches[k], ty);
+  // enemies caught by the shockwave (normal monsters only; spiny/piranha keep their hurt rules on touch)
   for (var j = 0; j < enemies.length; j++) {
     var e = enemies[j];
-    if (e.dead || !e.active || e.state === 'squash' || e.state === 'flip' || e.t === 'piranha') continue;
+    if (e.dead || !e.active || e.state === 'squash' || e.state === 'flip' || e.t === 'piranha' || e.t === 'spiny') continue;
     var ex = e.x + e.w / 2, ey = e.y + e.h;
     var dx = Math.abs(ex - cx);
-    if (dx <= POUND_R && Math.abs(ey - cy) <= 14) {
-      if (e.t === 'spiny') { if (dx <= 20) hurtPlayer(e); }
-      else { poundKill(e); }
-    }
+    if (dx <= POUND_R && Math.abs(ey - cy) <= 28) poundKill(e);
   }
 }
 function die(){
   if (state !== 'play') return;
   state = 'dying'; deathT = 0;
-  player.vy = -250; player.vx = 0; player.pound = 0; player.poundT = 0;
+  player.vy = -250; player.vx = 0; player.pound = 0; player.poundT = 0; player.poundGrace = 0;
   AudioSys.play('die');
+  AudioSys.musicPause();
 }
 function afterDeath(){
   run.lives--;
@@ -1693,6 +1860,7 @@ function afterDeath(){
   initLevel(run.stageIdx, checkpointX);
   state = 'play';
   setFireClass();
+  AudioSys.musicResume();
 }
 function gameOver(){
   state = 'gameover';
@@ -1703,10 +1871,12 @@ function gameOver(){
   hBest.textContent = pad0(save.best, 6);
   showPanel('over');
   AudioSys.play('gameover');
+  AudioSys.musicStop();
   setFireClass();
 }
 function startClear(){
   state = 'clearwalk'; clearPhase = 'slide'; clearT = 0;
+  AudioSys.musicStop();
   var st = level.stage;
   poleCX = st.flag * TILE + 7;
   var gt = groundRowAt(st.flag) * TILE;
@@ -1783,13 +1953,18 @@ function collideEnemies(){
       continue;
     }
     if (!aabb(p, e)) continue;
-    if (e.t === 'spiny') { hurtPlayer(e); continue; }
-    if (p.pound === 2) {
-      p.y = e.y - p.h - 0.5;
+    // 1) 찧기 최우선: 내리꽂는 중이거나 착지 직후 충격파 프레임이면 일반 몬스터는 무조건 처치 (역피격 없음)
+    if (p.pound === 2 || p.poundGrace > 0) {
+      if (e.t === 'spiny') { hurtPlayer(e); continue; }
+      if (p.pound === 2) {
+        p.y = e.y - p.h - 0.5;
+        p.pound = 0; p.poundT = 0; p.vy = -130; p.onGround = false; p.jumping = false;
+        p.poundGrace = POUND_GRACE;
+      }
       poundKill(e);
-      p.pound = 0; p.poundT = 0; p.vy = -130; p.onGround = false; p.jumping = false;
       continue;
     }
+    if (e.t === 'spiny') { hurtPlayer(e); continue; }
     var stomp = p.vy > 0 && p.prevBottom <= e.y + 7;
     if (stomp) {
       p.y = e.y - p.h - 0.5;
@@ -1831,24 +2006,33 @@ function updatePlayer(dt){
     return;
   }
   if (p.inv > 0) p.inv -= dt;
+  if (p.poundGrace > 0) p.poundGrace -= dt;
   if (fireCd > 0) fireCd -= dt;
   if (input.poundQueued > 0) input.poundQueued -= dt;
-  if (p.pound === 0 && input.poundQueued > 0 && !p.onGround && state === 'play') startPound();
+  if (p.pound === 0 && input.poundQueued > 0 && state === 'play') requestPound();
   if (p.pound !== 0) {
     if (p.pound === 1) {
       p.poundT += dt;
-      p.vx = 0; p.vy = 0;
+      p.vx = 0;
+      if (p.vy < 0) { p.vy += 900 * dt; if (p.vy > 0) p.vy = 0; }
       if (p.poundT >= POUND_HANG) { p.pound = 2; p.vy = POUND_V; p.poundT = 0; }
     } else {
       p.vx = 0;
       p.vy += POUND_GRAV * dt; if (p.vy > POUND_MAX) p.vy = POUND_MAX;
     }
-    var pbP = p.y + p.h;
-    p.prevBottom = pbP;
+    // move in small steps so a fast pound cannot tunnel through a 1-tile block
+    var pSteps = Math.ceil(Math.abs(p.vy * dt) / 7); if (!(pSteps >= 1)) pSteps = 1; if (pSteps > 24) pSteps = 24;
+    var pSdt = dt / pSteps;
     p.onGround = false; p.plat = null;
-    p.y += p.vy * dt;
-    collideY(p, pbP);
-    collidePlatforms(p, pbP);
+    for (var ps = 0; ps < pSteps; ps++) {
+      var pbP = p.y + p.h;
+      p.prevBottom = pbP;
+      p.onGround = false; p.plat = null;
+      p.y += p.vy * pSdt;
+      collideY(p, pbP);
+      if (!p.onGround) collidePlatforms(p, pbP);
+      if (p.onGround) break;
+    }
     if (p.onGround) poundLand();
     if (state !== 'play') return;
     if (p.y > WORLD_H + 24) { die(); return; }
@@ -1860,18 +2044,23 @@ function updatePlayer(dt){
   var left = input.left, right = input.right;
   var dir = (right ? 1 : 0) - (left ? 1 : 0);
   if (dir !== 0) {
-    p.vx += dir * (p.onGround ? ACC : AIR_ACC) * dt;
+    // 좌우 전환은 더 빠르게 반응
+    var turning = (p.vx !== 0 && dir * p.vx < 0);
+    var acc = p.onGround ? (turning ? TURN_ACC : ACC) : (turning ? AIR_TURN_ACC : AIR_ACC);
+    p.vx += dir * acc * dt;
     if (p.vx > MAX_RUN) p.vx = MAX_RUN;
     if (p.vx < -MAX_RUN) p.vx = -MAX_RUN;
     p.face = dir;
-  } else if (p.onGround) {
-    var f = FRIC * dt;
+  } else {
+    // 손을 떼면 바로 서기: 지면은 강한 마찰, 공중은 공기 저항으로 관성을 줄인다
+    var f = (p.onGround ? FRIC : AIR_FRIC) * dt;
     if (p.vx > f) p.vx -= f; else if (p.vx < -f) p.vx += f; else p.vx = 0;
   }
 
-  if (p.onGround) p.coyote = 0.09; else if (p.coyote > 0) p.coyote -= dt;
+  if (p.onGround) p.coyote = COYOTE_T; else if (p.coyote > 0) p.coyote -= dt;
   if (input.jumpQueued > 0) input.jumpQueued -= dt;
   if (input.jumpQueued > 0 && (p.onGround || p.coyote > 0)) {
+    // 코요태 타임 · 점프 버퍼: 발판 끝을 살짝 벗어나도, 착지 직전에 눌러도 점프가 먹힌다
     p.vy = JUMP_V; p.onGround = false; p.coyote = 0; p.jumping = true; input.jumpQueued = 0; input.poundQueued = 0;
     AudioSys.play('jump');
   }
@@ -1890,10 +2079,13 @@ function updatePlayer(dt){
   if (p.x > level.w * TILE - p.w) { p.x = level.w * TILE - p.w; p.vx = 0; }
   var prevBottom = p.y + p.h;
   p.prevBottom = prevBottom;
+  var wasOnGround = p.onGround;
   p.y += p.vy * dt;
   p.onGround = false; p.plat = null;
   collideY(p, prevBottom);
   collidePlatforms(p, prevBottom);
+  // 착지하는 순간 방향 버튼을 누르고 있지 않으면 그 자리에 딱 멈춘다 (미끄러짐 없음)
+  if (!wasOnGround && p.onGround && dir === 0) p.vx = 0;
 
   if (Math.abs(p.vx) > 8) p.animT += dt;
 
@@ -2148,6 +2340,7 @@ function damageBoss(){
 function defeatBoss(reason){
   if (!boss || boss.state !== 'fight') return;
   if (axe) axe.taken = true;
+  AudioSys.musicStop();
   boss.state = 'fall'; boss.vy = -70; boss.breath = 0;
   if (collapse) { collapse.active = true; collapse.t = 0; collapse.next = collapse.x0; }
   state = 'bossclear'; bossClearT = 0; shakeT = 0.4;
@@ -3091,8 +3284,7 @@ function toggleSound(){
   AudioSys.setEnabled(soundOn);
   refreshSoundBtn();
   if (soundOn) AudioSys.play('coin');
-}
-function startRun(stageIdx){
+}function startRun(stageIdx){
   run = { score: 0, coins: 0, lives: 3, stageIdx: stageIdx, checkpoint: -1 };
   initLevel(stageIdx, -1);
   state = 'play';
@@ -3101,6 +3293,7 @@ function startRun(stageIdx){
   setFireClass();
   clearConfetti = false;
   AudioSys.play('start');
+  AudioSys.musicStart(STAGES_DATA[stageIdx].theme);
 }
 function nextStage(){
   if (run.stageIdx >= STAGES_DATA.length - 1) return;
@@ -3113,6 +3306,7 @@ function nextStage(){
   updateHudAll();
   setFireClass();
   AudioSys.play('start');
+  AudioSys.musicStart(STAGES_DATA[run.stageIdx].theme);
 }
 function toTitle(){
   state = 'title';
@@ -3121,15 +3315,17 @@ function toTitle(){
   initLevel(selectedStage, -1);
   setFireClass();
   showPanel('title');
+  AudioSys.musicStop();
 }
 function pauseGame(){
   if (state !== 'play') return;
   state = 'pause';
   showPanel('pause');
+  AudioSys.musicPause();
 }
 function togglePause(){
   if (state === 'play') pauseGame();
-  else if (state === 'pause') { state = 'play'; hideOverlay(); }
+  else if (state === 'pause') { state = 'play'; hideOverlay(); AudioSys.musicResume(); }
 }
 
 /* ============================ input ============================ */
@@ -3145,11 +3341,11 @@ window.addEventListener('keydown', function(ev){
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') { input.left = true; ev.preventDefault(); }
   else if (k === 'ArrowRight' || k === 'd' || k === 'D') { input.right = true; ev.preventDefault(); }
   else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') {
-    if (!input.jump) input.jumpQueued = 0.12;
+    if (!input.jump) input.jumpQueued = JUMP_BUF;
     input.jump = true; ev.preventDefault();
   }
   else if (k === 'ArrowDown' || k === 's' || k === 'S') {
-    if (!input.pound) input.poundQueued = 0.12;
+    if (!input.pound) { input.poundQueued = 0.12; requestPound(); }
     input.pound = true; ev.preventDefault();
   }
   else if (k === 'z' || k === 'Z' || k === 'Shift') { input.fire = true; ev.preventDefault(); }
@@ -3170,20 +3366,31 @@ window.addEventListener('keyup', function(ev){
   else if (k === 'z' || k === 'Z' || k === 'Shift') input.fire = false;
   else if (k === 'ArrowDown' || k === 's' || k === 'S') input.pound = false;
 });
-window.addEventListener('blur', function(){ input.left = false; input.right = false; input.jump = false; input.fire = false; input.pound = false; input.poundQueued = 0; });
+window.addEventListener('blur', function(){ input.left = false; input.right = false; input.jump = false; input.fire = false; input.pound = false; input.poundQueued = 0; releaseAllHolds(); });
 
+var holdBtns = [];
 function bindHold(el, onDown, onUp){
   var ids = {}, count = 0;
   function down(id){
-    if (!ids[id]) { ids[id] = true; count++; }
-    if (count === 1) el.className += ' on';
-    if (onDown) onDown();
+    var first = !ids[id];
+    if (first) { ids[id] = true; count++; }
+    if (count === 1 && el.className.indexOf(' on') < 0) el.className += ' on';
+    if (first && onDown) onDown();
   }
   function up(id){
     if (!ids[id]) return;
     delete ids[id]; count--;
     if (count <= 0) { count = 0; el.className = el.className.replace(/\s*on/g, ''); if (onUp) onUp(); }
   }
+  function upAll(){
+    var had = count > 0;
+    for (var k in ids) if (ids.hasOwnProperty(k)) delete ids[k];
+    count = 0;
+    el.className = el.className.replace(/\s*on/g, '');
+    if (had && onUp) onUp();
+  }
+  el.__hold = { down: down, up: up, upAll: upAll, has: function(id){ return !!ids[id]; } };
+  holdBtns.push(el);
   el.addEventListener('touchstart', function(ev){
     ev.preventDefault(); AudioSys.ensure();
     var ts = ev.changedTouches;
@@ -3201,15 +3408,49 @@ function bindHold(el, onDown, onUp){
   el.addEventListener('mousedown', function(ev){ ev.preventDefault(); AudioSys.ensure(); down('mouse'); });
   window.addEventListener('mouseup', function(){ up('mouse'); });
 }
+function holdBtnAt(x, y){
+  if (!document.elementFromPoint) return null;
+  var el = document.elementFromPoint(x, y);
+  while (el && el !== document.body) { if (el.__hold) return el; el = el.parentNode; }
+  return null;
+}
+// kid-friendly touch: sliding a thumb from 점프 onto 찧기 (or any pad button) switches buttons
+function slideHoldTouch(id, x, y){
+  var target = holdBtnAt(x, y);
+  for (var i = 0; i < holdBtns.length; i++) {
+    var b = holdBtns[i], h = b.__hold;
+    if (b === target) { if (!h.has(id)) h.down(id); }
+    else if (h.has(id)) h.up(id);
+  }
+}
+function releaseHoldTouch(id){
+  for (var i = 0; i < holdBtns.length; i++) { var h = holdBtns[i].__hold; if (h.has(id)) h.up(id); }
+}
+function releaseAllHolds(){
+  for (var i = 0; i < holdBtns.length; i++) holdBtns[i].__hold.upAll();
+}
 bindHold($('btnLeft'), function(){ input.left = true; }, function(){ input.left = false; });
 bindHold($('btnRight'), function(){ input.right = true; }, function(){ input.right = false; });
-bindHold($('btnJump'), function(){ if (!input.jump) input.jumpQueued = 0.14; input.jump = true; }, function(){ input.jump = false; });
+bindHold($('btnJump'), function(){ if (!input.jump) input.jumpQueued = JUMP_BUF; input.jump = true; }, function(){ input.jump = false; });
 bindHold($('btnFire'), function(){ input.fire = true; }, function(){ input.fire = false; });
-bindHold($('btnPound'), function(){ if (!input.pound) input.poundQueued = 0.14; input.pound = true; }, function(){ input.pound = false; });
+bindHold($('btnPound'), function(){ if (!input.pound) { input.poundQueued = 0.12; requestPound(); } input.pound = true; }, function(){ input.pound = false; });
 
-document.addEventListener('touchmove', function(ev){ if (ev.touches && ev.touches.length >= 1) ev.preventDefault(); }, {passive: false});
+document.addEventListener('touchmove', function(ev){
+  if (ev.touches && ev.touches.length >= 1) ev.preventDefault();
+  var ts = ev.changedTouches;
+  if (ts) for (var i = 0; i < ts.length; i++) slideHoldTouch(ts[i].identifier, ts[i].clientX, ts[i].clientY);
+}, {passive: false});
+document.addEventListener('touchend', function(ev){
+  var ts = ev.changedTouches;
+  if (ts) for (var i = 0; i < ts.length; i++) releaseHoldTouch(ts[i].identifier);
+}, true);
+document.addEventListener('touchcancel', function(ev){
+  var ts = ev.changedTouches;
+  if (ts) for (var i = 0; i < ts.length; i++) releaseHoldTouch(ts[i].identifier);
+}, true);
 document.addEventListener('gesturestart', function(ev){ ev.preventDefault(); }, {passive: false});
 document.addEventListener('pointerdown', function(){ AudioSys.ensure(); });
+document.addEventListener('touchstart', function(){ AudioSys.ensure(); }, {passive: true});
 
 $('btnStart').onclick = function(){ AudioSys.ensure(); startRun(selectedStage); };
 $('btnNext').onclick = function(){ nextStage(); };
@@ -3257,12 +3498,13 @@ window.__marioState = function(){
     state: state, stage: level ? level.stage.id : '', x: player ? Math.round(player.x) : 0, y: player ? Math.round(player.y) : 0,
     score: run.score, coins: run.coins, lives: run.lives, time: Math.floor(timeVal), size: player ? player.size : 0,
     enemies: enemies.length, items: items.length, fireballs: fireballs.length, viewW: viewW, viewH: viewH, camX: Math.round(cam.x),
-    onGround: player ? !!player.onGround : false, pound: player ? player.pound : 0, inv: player ? Math.round(player.inv * 10) / 10 : 0,
+    onGround: player ? !!player.onGround : false, pound: player ? player.pound : 0, poundGrace: player ? Math.round(player.poundGrace * 100) / 100 : 0, inv: player ? Math.round(player.inv * 10) / 10 : 0,
     bolts: bolts.length, axTaken: axe ? !!axe.taken : false, collapse: collapse ? !!collapse.active : false,
     boss: boss ? { hp: boss.hp, state: boss.state, x: Math.round(boss.x), y: Math.round(boss.y), dir: boss.dir, onGround: !!boss.onGround } : null
   };
 };
 window.__marioInput = input;
+window.__marioAudio = function(){ return AudioSys.debug(); };
 window.__marioDebug = {
   player: function(){ return player; },
   run: function(){ return run; },
@@ -3279,7 +3521,7 @@ window.__marioDebug = {
   startRun: function(i){ startRun(i); },
   teleport: function(px, py){
     if (py == null) py = groundRowAt(Math.floor(px / TILE)) * TILE - player.h;
-    player.x = px; player.y = py; player.vx = 0; player.vy = 0; player.pound = 0; player.poundT = 0;
+    player.x = px; player.y = py; player.vx = 0; player.vy = 0; player.pound = 0; player.poundT = 0; player.poundGrace = 0;
     cam.x = clampNum(player.x - viewW * 0.42, 0, Math.max(0, level.w * TILE - viewW));
   },
   calm: function(radius){ for (var i = 0; i < enemies.length; i++) { if (Math.abs(enemies[i].x - player.x) < (radius || 260)) enemies[i].dead = true; } },
