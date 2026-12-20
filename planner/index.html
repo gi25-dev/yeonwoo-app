@@ -99,6 +99,15 @@ em{font-style:normal}
   background:#FFFDF8;font-size:11px;font-weight:800;color:#7A6249;white-space:nowrap;
 }
 .shareBtn:active{background:#F3EBDC}
+.gameBadge{
+  display:inline-block;height:34px;line-height:32px;padding:0 10px;margin-right:6px;
+  border:1px solid #E3D1B5;border-radius:8px;background:#FFF6E2;
+  font-size:11px;font-weight:800;color:#8A5A2B;white-space:nowrap;text-decoration:none;vertical-align:middle;
+}
+.gameBadge:active{background:#FBEBCC}
+.gameBadge b{font-weight:800;color:#B0562B}
+.gameBadge.over{background:#FFE9E6;border-color:#E9B6AE;color:#B4402F}
+.gameBadge.over b{color:#B4402F}
 
 /* ---------- 공통 카드 ---------- */
 .card{background:#FFFDF9;border:1px solid #E5DAC9;border-radius:9px;padding:11px 13px;min-width:0}
@@ -563,6 +572,7 @@ em{font-style:normal}
   .tab{flex:1;text-align:center;padding:5px 2px;font-size:10.5px}
   .statBlock{display:flex;align-items:baseline;margin-right:7px}
   .statNum{font-size:17px}
+  .gameBadge{height:30px;line-height:28px;padding:0 8px;font-size:10px;margin-right:5px}
 }
 @media (max-width:640px){
   body{padding:8px 8px 26px}
@@ -572,6 +582,7 @@ em{font-style:normal}
   .statNum{font-size:19px}
   .statLabel{display:none}
   .shareBtn{height:30px;padding:0 8px;font-size:10px}
+  .gameBadge{height:30px;line-height:28px;padding:0 6px;font-size:9.5px;margin-right:4px}
   .goalRow{padding:7px 10px}
   .goalLabel{margin-right:8px;font-size:8px}
   .card{padding:10px 10px}
@@ -632,6 +643,7 @@ em{font-style:normal}
           <span class="statLabel" id="statLabel">DAILY STUDY TIME</span>
           <b class="statNum" id="statNum">0H 00M</b>
         </div>
+        <a class="gameBadge" id="gameBadge" href="../playtime/" title="오늘 게임 시간 보기">🎮 오늘 게임 <b id="gameBadgeMin">0</b>분</a>
         <button class="shareBtn" data-act="share">공유 / 백업</button>
       </div>
     </header>
@@ -3132,6 +3144,62 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 })();
 
+</script>
+<script id="yw-playtime-badge">
+/* 오늘 게임 시간 배지 — yeonwoo-playtime-v1 을 읽어 10초마다 갱신 */
+(function(){
+  var KEY = 'yeonwoo-playtime-v1';
+  var GAME_APPS = ['mario', 'hamster', 'chiikawa-room', 'chiikawa'];
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function read(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && o.days) ? o : null;
+    } catch(e){ return null; }
+  }
+  function todaySec(){
+    var o = read();
+    if (!o) return 0;
+    var d = o.days[todayKey()];
+    if (!d || !d.apps) return 0;
+    var t = 0, i, v;
+    for (i = 0; i < GAME_APPS.length; i++){
+      v = Number(d.apps[GAME_APPS[i]]);
+      if (isFinite(v) && v > 0) t += v;
+    }
+    if (o.includeColoring){
+      v = Number(d.apps['chiikawa-coloring']);
+      if (isFinite(v) && v > 0) t += v;
+    }
+    return t;
+  }
+  function update(){
+    var minEl = document.getElementById('gameBadgeMin');
+    var badge = document.getElementById('gameBadge');
+    if (!minEl || !badge) return;
+    var s = todaySec(), m = Math.floor(s / 60);
+    var txt = String(m);
+    if (minEl.textContent !== txt) minEl.textContent = txt;
+    var o = read();
+    var lim = (o && typeof o.dailyLimitMin === 'number' && o.dailyLimitMin > 0) ? o.dailyLimitMin : 60;
+    var over = s > lim * 60;
+    var want = over ? 'gameBadge over' : 'gameBadge';
+    if (badge.className !== want) badge.className = want;
+  }
+  update();
+  setInterval(update, 10000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) update(); });
+  window.addEventListener('storage', function(e){ if (!e || e.key === KEY || e.key === null) update(); });
+  window.addEventListener('focus', update);
+  document.addEventListener('touchstart', update, true);
+  document.addEventListener('pointerdown', update, true);
+})();
 </script>
 </body>
 </html>

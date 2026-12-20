@@ -1424,5 +1424,134 @@ fitApp();
 boot();
 })();
 </script>
+<script id="yw-playtime-tracker" data-app="chiikawa">
+/* ── 연우 게임 시간 누적 추적기 (yeonwoo-playtime-v1) ──
+   같은 오리진(localStorage)을 쓰는 게임 앱들이 날짜별(기기 시간대 기준)로
+   앱마다 누적 초를 쌓는다. 화면이 보이고(visible) 마지막 사용자 조작 후
+   60초 이내일 때만 센다. 5초마다 + visibilitychange / pagehide / beforeunload 때
+   read -> add delta -> write 로 병합 저장한다. (구형 크롬 호환 ES5) */
+(function(){
+  var KEY = 'yeonwoo-playtime-v1';
+  var APP = 'chiikawa';
+  var IDLE_MS = 60000;
+  var TICK_MS = 1000;
+  var FLUSH_MS = 5000;
+
+  if (window.__ywPtLoaded && window.__ywPtLoaded[APP]) return;
+  window.__ywPtLoaded = window.__ywPtLoaded || {};
+  window.__ywPtLoaded[APP] = true;
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayKey(d){
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function nowMs(){ return (new Date()).getTime(); }
+  function defStore(){ return { days: {}, dailyLimitMin: 60, includeColoring: false }; }
+  function readStore(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return defStore();
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return defStore();
+      if (!o.days || typeof o.days !== 'object') o.days = {};
+      if (typeof o.dailyLimitMin !== 'number' || !isFinite(o.dailyLimitMin) || o.dailyLimitMin <= 0) o.dailyLimitMin = 60;
+      if (typeof o.includeColoring !== 'boolean') o.includeColoring = false;
+      return o;
+    } catch(e){ return defStore(); }
+  }
+  function writeStore(o){
+    try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch(e){ return false; }
+  }
+  function isHidden(){
+    if (typeof document.hidden === 'boolean') return document.hidden;
+    return document.visibilityState === 'hidden';
+  }
+
+  var lastActive = nowMs();
+  var lastTick = nowMs();
+  var pending = {};
+
+  function markActive(){ lastActive = nowMs(); }
+  var evs = ['pointerdown', 'touchstart', 'keydown', 'mousemove', 'scroll'];
+  for (var i = 0; i < evs.length; i++){
+    try { document.addEventListener(evs[i], markActive, true); } catch(e){}
+  }
+  try {
+    window.addEventListener('touchstart', markActive, true);
+    window.addEventListener('keydown', markActive, true);
+    window.addEventListener('mousedown', markActive, true);
+  } catch(e){}
+
+  function accumulate(forceVisible){
+    var t = nowMs();
+    var dt = (t - lastTick) / 1000;
+    lastTick = t;
+    if (!(dt > 0)) return;
+    if (dt > 2) dt = 2;            /* 잠들었다 깬 사이 폭주 방지 */
+    if (!forceVisible && isHidden()) return;
+    if (t - lastActive > IDLE_MS) return; /* 60초 넘게 조작이 없으면 멈춤 */
+    var k = dayKey();
+    pending[k] = (pending[k] || 0) + dt;
+  }
+
+  function flush(){
+    var keys = [], k;
+    for (k in pending) { if (pending.hasOwnProperty(k)) keys.push(k); }
+    if (!keys.length) return;
+    var store = readStore();
+    var nextPending = {}, changed = false;
+    for (var j = 0; j < keys.length; j++){
+      k = keys[j];
+      var p = pending[k];
+      var whole = Math.floor(p + 0.000001);
+      if (whole > 0){
+        var day = store.days[k];
+        if (!day || typeof day !== 'object') day = store.days[k] = { apps: {}, updatedAt: 0 };
+        if (!day.apps || typeof day.apps !== 'object') day.apps = {};
+        var cur = Number(day.apps[APP]);
+        if (!isFinite(cur) || cur < 0) cur = 0;
+        day.apps[APP] = cur + whole;
+        day.updatedAt = nowMs();
+        changed = true;
+        if (p - whole > 0.000001) nextPending[k] = p - whole;
+      } else {
+        nextPending[k] = p;
+      }
+    }
+    if (!changed) return;
+    if (writeStore(store)) pending = nextPending;
+  }
+
+  function onVisibility(){
+    if (isHidden()){
+      accumulate(true);
+      flush();
+      lastTick = nowMs();
+    } else {
+      lastTick = nowMs();
+    }
+  }
+  function onLeave(){
+    if (!isHidden()) accumulate(true);
+    flush();
+  }
+
+  try { document.addEventListener('visibilitychange', onVisibility); } catch(e){}
+  try {
+    window.addEventListener('pagehide', onLeave);
+    window.addEventListener('beforeunload', onLeave);
+  } catch(e){}
+
+  setInterval(function(){ accumulate(false); }, TICK_MS);
+  setInterval(function(){ flush(); }, FLUSH_MS);
+
+  var api = window.YeonwooPlaytime = window.YeonwooPlaytime || {};
+  api.key = KEY;
+  api.read = readStore;
+  api.flush = flush;
+  api.app = APP;
+})();
+</script>
 </body>
 </html>
