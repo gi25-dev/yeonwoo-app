@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#E8DFD1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>게임 시간 기록 · 연우</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;padding:14px 16px 36px;
+  background:#E8DFD1;
+  background-image:radial-gradient(900px 520px at 50% -8%,#F5EFE4 0%,#E6DBCA 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  color:#44352A;-webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+input{font-family:inherit;color:inherit}
+h1,h2,p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+
+#wrap{max-width:1060px;margin:0 auto}
+
+/* ---------- 상단 ---------- */
+.top{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.topL{display:flex;align-items:center;min-width:0}
+.topL h1{font-size:19px;font-weight:900;letter-spacing:-.3px;color:#4A3A2C;white-space:nowrap}
+.backBtn{display:flex;align-items:center;height:30px;padding:0 10px;margin-right:9px;border:1px solid #DCCFBB;border-radius:8px;background:#FFFDF8;font-size:11px;font-weight:800;color:#7A6249;text-decoration:none;white-space:nowrap}
+.backBtn:active{background:#F3EBDC}
+.topR{margin-left:auto;display:flex;align-items:center}
+.tBtn{display:flex;align-items:center;height:32px;padding:0 11px;margin-left:6px;border:1px solid #DCCFBB;border-radius:8px;background:#FFFDF8;font-size:11px;font-weight:800;color:#6E5A46;white-space:nowrap}
+.tBtn:active{background:#F3EBDC}
+.tBtn.pri{background:#8A6A4E;border-color:#7C5C41;color:#FFF9EF}
+.tBtn.pri:active{background:#75573D}
+.topNote{font-size:10.5px;color:#8E7B66;font-weight:600;margin:0 0 10px 1px;line-height:1.45}
+
+/* ---------- 배치 ---------- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:0 12px;align-items:start}
+.colL,.colR{min-width:0}
+.colL>*,.colR>*{margin-bottom:12px}
+.card{background:#FFFDF9;border:1px solid #E5DAC9;border-radius:12px;padding:13px 15px;min-width:0;box-shadow:0 1px 0 #FFFFFF inset,0 6px 16px rgba(116,90,58,.07)}
+
+/* ---------- 오늘 총 시간 ---------- */
+.hero{background:#FFFDF9;border:1px solid #E5DAC9;border-radius:14px;padding:16px 17px 14px;min-width:0;box-shadow:0 1px 0 #FFFFFF inset,0 6px 16px rgba(116,90,58,.07)}
+.hero.over{background:#FFF4F0;border-color:#E9B6AE}
+.heroTop{display:flex;align-items:center;justify-content:space-between;min-width:0}
+.heroLab{font-size:11px;font-weight:800;letter-spacing:.06em;color:#8B7660}
+.heroDate{font-size:10.5px;font-weight:700;color:#A38F76;white-space:nowrap;margin-left:8px}
+.heroNum{font-family:Georgia,"Times New Roman",serif;font-size:52px;font-weight:900;color:#7E3A2C;line-height:1.12;letter-spacing:-.01em;margin:6px 0 2px;white-space:nowrap}
+.heroNum.long{font-size:34px}
+.hero.over .heroNum{color:#C0392B}
+.heroSub{font-size:12px;font-weight:700;color:#8B7660}
+.goalBar{position:relative;height:12px;border-radius:7px;background:#EFE5D5;margin:10px 0 7px;overflow:hidden}
+.goalFill{height:100%;width:0;border-radius:7px;background:#8A6A4E}
+.hero.warn .goalFill{background:#D99B3E}
+.hero.over .goalFill{background:#D9534F}
+.heroMsg{font-size:11.5px;font-weight:800;color:#7A6249;min-height:16px;line-height:1.4}
+.hero.warn .heroMsg{color:#A56A1B}
+.hero.over .heroMsg{color:#B4402F}
+.limitRow{display:flex;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #E5D8C5}
+.limitLab{font-size:10px;font-weight:800;letter-spacing:.05em;color:#A38F76;margin-right:8px;white-space:nowrap}
+.limitChips{display:flex;align-items:center}
+.chip{height:28px;padding:0 10px;margin-right:5px;border:1px solid #DCCFBB;border-radius:14px;background:#FFFDF8;font-size:11px;font-weight:800;color:#6E5A46;white-space:nowrap}
+.chip:active{background:#F3EBDC}
+.chip.on{background:#8A6A4E;border-color:#7C5C41;color:#FFF9EF}
+.limitCustom{display:flex;align-items:center;margin-left:2px;font-size:11px;font-weight:700;color:#7A6249}
+.limitInput{width:54px;height:28px;margin:0 3px;border:1px solid #DCCFBB;border-radius:7px;background:#FFFDF8;font-size:14px;font-weight:800;text-align:center;color:#4A3A2C;padding:0 2px}
+.chip.save{margin-left:5px;margin-right:0;border-radius:7px;background:#8A6A4E;border-color:#7C5C41;color:#FFF9EF}
+
+/* ---------- 카드 머리 ---------- */
+.cardHead{display:flex;align-items:baseline;flex-wrap:wrap;margin-bottom:8px;min-width:0}
+.cardHead h2{font-size:12.5px;font-weight:900;letter-spacing:.03em;color:#5E4A37;margin-right:7px}
+.hint{font-size:10px;color:#A5947E;font-weight:600;line-height:1.4}
+
+/* ---------- 앱별 ---------- */
+.appRow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;grid-gap:0 8px;align-items:center;padding:7px 0;border-bottom:1px dashed #EFE6D7}
+.appRow:last-child{border-bottom:none}
+.dot{width:10px;height:10px;border-radius:50%;display:block}
+.appName{font-size:12.5px;font-weight:800;color:#4A3A2C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.appName em{font-style:normal;font-size:9px;font-weight:800;color:#9A8770;margin-left:5px;padding:1px 5px;border:1px solid #E3D6C4;border-radius:8px;vertical-align:1px;white-space:nowrap}
+.appTime{font-size:12.5px;font-weight:800;color:#7E3A2C;font-family:Georgia,"Times New Roman",serif;white-space:nowrap}
+.appRow.excluded .appName,.appRow.excluded .appTime{color:#B3A492}
+.appRow.excluded .dot{opacity:.4}
+.appBar{grid-column:1 / -1;height:6px;border-radius:4px;background:#F3EBDD;margin-top:5px;overflow:hidden}
+.appBar i{display:block;height:100%;width:0;border-radius:4px}
+.incToggle{display:flex;align-items:center;margin-top:10px;padding-top:9px;border-top:1px dashed #EFE6D7;font-size:11.5px;font-weight:700;color:#6B563F;cursor:pointer}
+.incToggle input{width:17px;height:17px;margin:0 7px 0 0}
+.emptyMsg{font-size:11.5px;color:#A5947E;padding:8px 2px;line-height:1.5}
+
+/* ---------- 7일 차트 ---------- */
+.chart{display:flex;align-items:flex-end;min-height:170px}
+.cCol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:0 2px}
+.cMin{display:block;height:15px;font-size:9.5px;font-weight:800;color:#7A6249;white-space:nowrap;line-height:15px}
+.cBarArea{position:relative;width:100%;height:120px;display:flex;align-items:flex-end;justify-content:center}
+.cBar{display:block;position:relative;width:66%;max-width:34px;min-height:2px;height:0;border-radius:5px 5px 0 0;background:#E9DFCE;overflow:hidden}
+.cBar i{position:absolute;left:0;right:0;bottom:0;display:block;width:100%}
+.cBar .segGames{background:#8A6A4E}
+.cBar .segColor{background:#F0A6BE}
+.cBar.empty{background:#EFE7DA}
+.cCol.today .cMin{color:#B0562B}
+.cCol.today .cBar{box-shadow:0 0 0 2px rgba(138,106,78,.2)}
+.cCol.sel .cColLab{color:#B0562B;text-decoration:underline}
+.goalTick{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(192,123,99,.65);pointer-events:none;z-index:2}
+.cColLab{display:block;font-size:10px;font-weight:800;color:#6B563F;margin-top:5px;white-space:nowrap;line-height:1.2}
+.cColDow{display:block;font-size:9px;font-weight:700;color:#A5947E;line-height:1.3;white-space:nowrap}
+.cCol.today .cColDow{color:#B0562B}
+.legend{display:flex;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:9.5px;font-weight:700;color:#8B7660}
+.legend span{display:flex;align-items:center;margin-right:11px;white-space:nowrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.legend .lgDash{display:inline-block;width:14px;height:0;border-top:1px dashed rgba(192,123,99,.85);margin-right:4px}
+
+/* ---------- 날짜별 기록 ---------- */
+.dayItem{border:1px solid #EFE4D3;border-radius:9px;margin-bottom:6px;background:#FFFEFA;overflow:hidden}
+.dayItem:last-child{margin-bottom:0}
+.dayItem.on{border-color:#D9C3A2;background:#FFFBF0}
+.dayHead{display:flex;align-items:center;width:100%;padding:8px 10px;text-align:left}
+.dayHead:active{background:#F8F1E3}
+.dDate{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:#4A3A2C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dDate i{font-style:normal;font-weight:700;color:#A5947E;font-size:10.5px;margin-left:2px}
+.dDate em{font-style:normal;font-size:9px;font-weight:800;color:#FFF9EF;background:#8A6A4E;border-radius:8px;padding:1px 6px;margin-left:5px;vertical-align:1px}
+.dTotal{flex:none;font-size:12px;font-weight:800;color:#7E3A2C;font-family:Georgia,"Times New Roman",serif;margin-left:8px;white-space:nowrap}
+.dayItem.on .dTotal{color:#5E3A1F}
+.dTotal.none{color:#B3A492;font-family:inherit;font-weight:700;font-size:11px}
+.dArrow{flex:none;margin-left:7px;font-size:10px;color:#A08D76;width:10px;text-align:center}
+.dayApps{display:none;padding:2px 10px 9px;border-top:1px dashed #EFE4D3}
+.dayItem.on .dayApps{display:block}
+.dRow{display:flex;align-items:center;padding:4px 0;font-size:11.5px;font-weight:700;color:#5E4A37}
+.dRow .dDot{width:8px;height:8px;border-radius:50%;margin-right:6px;flex:none}
+.dRow .dName{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dRow .dTime{flex:none;margin-left:8px;color:#7E3A2C;font-weight:800;font-family:Georgia,"Times New Roman",serif;white-space:nowrap}
+.dRow.excl{color:#B3A492}
+.dRow.excl .dDot{opacity:.4}
+.dRow.excl .dTime{color:#A5947E}
+.dRow em{font-style:normal;font-size:8.5px;font-weight:800;color:#A5947E;margin-left:5px;border:1px solid #E3D6C4;border-radius:7px;padding:0 4px}
+.dSum{margin-top:5px;padding-top:6px;border-top:1px dashed #EFE4D3;font-size:10px;font-weight:700;color:#8B7660;line-height:1.5}
+
+.foot{font-size:10px;color:#8E7B66;font-weight:600;text-align:center;margin-top:14px;line-height:1.5}
+
+/* ---------- 모달 / 토스트 ---------- */
+.modal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:rgba(45,32,20,.46);padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal.on{display:block}
+.mBox{max-width:440px;margin:24px auto 0;background:#FFFDF9;border:1px solid #E2D6C3;border-radius:14px;padding:15px 16px 14px;box-shadow:0 18px 44px rgba(50,35,18,.3)}
+.mBox h3{display:flex;align-items:center;font-size:15px;font-weight:900;color:#4A3A2C;margin:0 0 9px}
+.mBox h3 button{margin-left:auto;height:26px;padding:0 9px;border:1px solid #DCCFBB;border-radius:7px;background:#FFFDF8;font-size:10.5px;font-weight:800;color:#7A6249}
+.mNote{font-size:11.5px;color:#7A6249;font-weight:600;line-height:1.65;margin:0 0 10px}
+.mNote b{color:#4A3A2C}
+.mBtn{display:block;width:100%;text-align:left;border:1px solid #E7DCCB;border-radius:10px;background:#FCF8F0;padding:10px 12px;margin-bottom:8px}
+.mBtn:active{background:#F6EEE0}
+.mBtn b{display:block;font-size:12.5px;font-weight:900;color:#5B4632;margin-bottom:2px}
+.mBtn span{display:block;font-size:10.5px;font-weight:600;color:#94806B;line-height:1.45}
+.mActs{display:flex;justify-content:flex-end;margin-top:11px}
+.mActs button{height:34px;padding:0 13px;margin-left:6px;border-radius:8px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.mActs .btnC{background:#FFFDF8;border:1px solid #DCCFBB;color:#7A6249}
+.mActs .btnP{background:#8A6A4E;border:1px solid #7C5C41;color:#FFF9EF}
+.bkTa{display:block;width:100%;height:92px;margin:0 0 4px;padding:8px 9px;border:1px solid #E0D2BC;border-radius:8px;background:#FFFDF8;font-size:11px;line-height:1.45;color:#5E4A37;word-break:break-all;resize:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);max-width:86%;background:rgba(53,38,24,.92);color:#FFF9EF;font-size:11.5px;font-weight:700;padding:9px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:200;text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast b{display:block;font-size:11px;color:#FFE6B8;font-weight:700;margin-top:1px}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:860px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .heroNum{font-size:46px}
+  .heroNum.long{font-size:30px}
+}
+@media (max-width:480px){
+  body{padding:10px 10px 30px}
+  .topL h1{font-size:16px}
+  .backBtn{height:28px;padding:0 8px;font-size:10px;margin-right:6px}
+  .tBtn{height:28px;padding:0 8px;font-size:10px;margin-left:4px}
+  .topNote{font-size:9.5px}
+  .hero{padding:13px 12px 12px}
+  .heroNum{font-size:40px}
+  .heroNum.long{font-size:26px}
+  .card{padding:11px 11px}
+  .limitLab{width:100%;margin:0 0 6px}
+  .limitCustom{margin-left:0;margin-top:6px}
+  .chip{height:30px;padding:0 11px}
+  .limitInput{height:30px;font-size:16px}
+  .cMin{font-size:8.5px}
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header class="top">
+    <div class="topL">
+      <a class="backBtn" href="../planner/">← 플래너</a>
+      <h1>게임 시간 기록</h1>
+    </div>
+    <div class="topR">
+      <button class="tBtn" id="btnRefresh" type="button">새로고침</button>
+      <button class="tBtn pri" id="btnShare" type="button">공유 / 백업</button>
+    </div>
+  </header>
+  <p class="topNote">연우가 게임한 시간이 이 기기 안에 날짜별로 쌓여요 · 10초마다 저절로 새로 고쳐져요</p>
+
+  <main class="grid">
+    <div class="colL">
+      <section class="hero" id="hero">
+        <div class="heroTop">
+          <span class="heroLab">오늘 총 게임 시간</span>
+          <span class="heroDate" id="todayDate"></span>
+        </div>
+        <div class="heroNum" id="todayTotal">0분 0초</div>
+        <div class="heroSub" id="todaySub">하루 목표 60분</div>
+        <div class="goalBar"><div class="goalFill" id="goalFill"></div></div>
+        <div class="heroMsg" id="heroMsg"></div>
+        <div class="limitRow">
+          <span class="limitLab">하루 목표 시간</span>
+          <div class="limitChips">
+            <button class="chip" type="button" data-min="30">30분</button>
+            <button class="chip" type="button" data-min="60">60분</button>
+            <button class="chip" type="button" data-min="90">90분</button>
+          </div>
+          <div class="limitCustom">
+            <input class="limitInput" id="limitInput" type="number" min="1" max="600" step="5" inputmode="numeric" aria-label="하루 목표 시간(분)">
+            <span>분</span>
+            <button class="chip save" id="limitSave" type="button">저장</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card appsCard">
+        <div class="cardHead"><h2>오늘 앱별 시간</h2><span class="hint">게임 4종 + 색칠공부</span></div>
+        <ul class="appList" id="appList"></ul>
+        <label class="incToggle" for="includeColoring">
+          <input type="checkbox" id="includeColoring">
+          <span>색칠공부 시간도 게임 시간에 포함</span>
+        </label>
+      </section>
+    </div>
+
+    <div class="colR">
+      <section class="card chartCard">
+        <div class="cardHead"><h2>최근 7일</h2><span class="hint">막대를 누르면 그날 기록이 아래에 펼쳐져요</span></div>
+        <div class="chart" id="chart"></div>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <section class="card recCard">
+        <div class="cardHead"><h2>날짜별 기록</h2><span class="hint" id="recCount"></span></div>
+        <ul class="dayList" id="dayList"></ul>
+      </section>
+    </div>
+  </main>
+
+  <p class="foot">게임을 켜 둔 채 자리를 비우면 60초 뒤부터는 세지 않아요 · 화면을 끄면 바로 멈춰요</p>
+</div>
+<div id="modal" class="modal"></div>
+<div id="toast" class="toast"></div>
+<input type="file" id="fileInput" accept="application/json,.json" style="display:none">
+<script>
+/* =========================================================
+   연우 게임 시간 기록 — yeonwoo-playtime-v1 대시보드
+   ========================================================= */
+(function(){
+'use strict';
+
+var KEY = 'yeonwoo-playtime-v1';
+var GAME_APPS = ['mario', 'hamster', 'chiikawa-room', 'chiikawa'];
+var COLOR_APP = 'chiikawa-coloring';
+var APPS = [
+  { id: 'mario', name: '마리오 대모험', color: '#E0503F', kind: 'game' },
+  { id: 'hamster', name: '햄스터 하우스', color: '#D19146', kind: 'game' },
+  { id: 'chiikawa-room', name: '먼작귀 방 꾸미기', color: '#7A6AD8', kind: 'game' },
+  { id: 'chiikawa', name: '치이카와 키우기', color: '#EE7FA8', kind: 'game' },
+  { id: 'chiikawa-coloring', name: '치이카와 색칠공부', color: '#56B6A8', kind: 'color' }
+];
+var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+var state = { store: null, selDay: null, toastTimer: null, pendingData: null };
+
+/* ---------------- 기본 도우미 ---------------- */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function ymd(d){ d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayKey(){ return ymd(new Date()); }
+function parseYmd(ds){ var p = String(ds).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addDays(ds, n){ var d = parseYmd(ds); d.setDate(d.getDate() + n); return ymd(d); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function isKnownApp(id){ for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return true; return false; }
+function $(id){ return document.getElementById(id); }
+
+/* ---------------- 저장소 ---------------- */
+function defStore(){ return { days: {}, dailyLimitMin: 60, includeColoring: false }; }
+function normalize(o){
+  var out = defStore();
+  if (!o || typeof o !== 'object') return out;
+  if (typeof o.dailyLimitMin === 'number' && isFinite(o.dailyLimitMin) && o.dailyLimitMin > 0) {
+    out.dailyLimitMin = Math.max(1, Math.min(600, Math.round(o.dailyLimitMin)));
+  }
+  if (typeof o.includeColoring === 'boolean') out.includeColoring = o.includeColoring;
+  if (o.days && typeof o.days === 'object') {
+    for (var k in o.days) {
+      if (!o.days.hasOwnProperty(k)) continue;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+      var d = o.days[k];
+      if (!d || typeof d !== 'object') continue;
+      var apps = (d.apps && typeof d.apps === 'object') ? d.apps : {};
+      var day = { apps: {}, updatedAt: Number(d.updatedAt) || 0 };
+      var any = false;
+      for (var a in apps) {
+        if (!apps.hasOwnProperty(a)) continue;
+        var v = Number(apps[a]);
+        if (isFinite(v) && v > 0) { day.apps[a] = Math.round(v); any = true; }
+      }
+      if (any) out.days[k] = day;
+    }
+  }
+  return out;
+}
+function readStore(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return defStore();
+    return normalize(JSON.parse(raw));
+  } catch(e){ return defStore(); }
+}
+function writeStore(s){
+  try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch(e){ return false; }
+}
+
+/* ---------------- 계산 ---------------- */
+function appSec(day, id){
+  if (!day || !day.apps) return 0;
+  var v = Number(day.apps[id]);
+  return (isFinite(v) && v > 0) ? v : 0;
+}
+function gamesSec(day){
+  var t = 0;
+  for (var i = 0; i < GAME_APPS.length; i++) t += appSec(day, GAME_APPS[i]);
+  return t;
+}
+function colorSec(day){ return appSec(day, COLOR_APP); }
+function totalSec(day, st){
+  var g = gamesSec(day);
+  return g + (st.includeColoring ? colorSec(day) : 0);
+}
+function fmtDur(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h > 0) return h + '시간 ' + m + '분 ' + s + '초';
+  if (m > 0) return m + '분 ' + s + '초';
+  return s + '초';
+}
+function fmtShort(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h > 0) return h + '시간 ' + m + '분';
+  if (m > 0) return m + '분';
+  return s + '초';
+}
+function fmtChart(sec){
+  sec = Math.max(0, Math.round(sec));
+  if (sec < 60) return sec + '초';
+  var m = Math.round(sec / 60);
+  if (m < 180) return m + '분';
+  var h = Math.floor(m / 60), mm = m % 60;
+  return h + '시간' + (mm > 0 ? ' ' + mm + '분' : '');
+}
+function fmtApp(sec){
+  sec = Math.max(0, Math.round(sec));
+  return sec > 0 ? fmtDur(sec) : '0분';
+}
+
+/* ---------------- 화면 그리기 ---------------- */
+function render(){
+  var st = state.store;
+  var tk = todayKey();
+  var today = st.days[tk] || null;
+  renderHero(today, st, tk);
+  renderApps(today, st);
+  renderChart(st, tk);
+  renderDays(st, tk);
+}
+
+function renderHero(day, st, tk){
+  var sec = totalSec(day, st);
+  var limSec = st.dailyLimitMin * 60;
+  var d = parseYmd(tk);
+  var hero = $('hero');
+  $('todayDate').textContent = tk + ' (' + DOW[d.getDay()] + ')';
+  var numEl = $('todayTotal');
+  var txt = fmtDur(sec);
+  if (numEl.textContent !== txt) numEl.textContent = txt;
+  numEl.className = 'heroNum' + (txt.length > 9 ? ' long' : '');
+  $('todaySub').textContent = '하루 목표 ' + st.dailyLimitMin + '분';
+  var pct = limSec > 0 ? Math.min(100, Math.round(sec / limSec * 100)) : 0;
+  $('goalFill').style.width = pct + '%';
+
+  var cls = 'hero';
+  var msg;
+  if (sec <= 0) {
+    msg = '오늘은 아직 게임 기록이 없어요';
+  } else if (sec > limSec) {
+    cls += ' over';
+    msg = '목표 시간을 ' + fmtDur(sec - limSec) + ' 넘었어요! 오늘은 그만 쉬어 가요';
+  } else if (sec >= limSec * 0.8) {
+    cls += ' warn';
+    msg = '곧 목표 시간이에요 · ' + fmtShort(limSec - sec) + ' 남았어요';
+  } else {
+    msg = '목표까지 ' + fmtShort(limSec - sec) + ' 남았어요';
+  }
+  hero.className = cls;
+  $('heroMsg').textContent = msg;
+
+  var chips = document.querySelectorAll('.limitRow .chip[data-min]');
+  for (var i = 0; i < chips.length; i++) {
+    var on = Number(chips[i].getAttribute('data-min')) === st.dailyLimitMin;
+    chips[i].className = 'chip' + (on ? ' on' : '');
+  }
+  var inp = $('limitInput');
+  if (document.activeElement !== inp && inp.value !== String(st.dailyLimitMin)) inp.value = String(st.dailyLimitMin);
+}
+
+function renderApps(day, st){
+  var list = $('appList');
+  var hasAny = day && (gamesSec(day) + colorSec(day)) > 0;
+  var html = '';
+  if (!hasAny) {
+    html = '<li class="emptyMsg">오늘은 아직 기록이 없어요 · 게임을 열면 저절로 쌓여요</li>';
+  } else {
+    var maxSec = 1, i, a, sec;
+    for (i = 0; i < APPS.length; i++) {
+      sec = appSec(day, APPS[i].id);
+      if ((APPS[i].kind === 'game' || st.includeColoring) && sec > maxSec) maxSec = sec;
+    }
+    for (i = 0; i < APPS.length; i++) {
+      a = APPS[i];
+      sec = appSec(day, a.id);
+      var excluded = (a.kind === 'color' && !st.includeColoring);
+      var tag = (a.kind === 'color') ? '<em>' + (st.includeColoring ? '포함' : '합계 제외') + '</em>' : '';
+      var w = excluded ? 0 : Math.round(sec / maxSec * 100);
+      html += '<li class="appRow' + (excluded ? ' excluded' : '') + '" data-app="' + a.id + '">'
+        + '<span class="dot" style="background:' + a.color + '"></span>'
+        + '<span class="appName">' + esc(a.name) + tag + '</span>'
+        + '<span class="appTime">' + fmtApp(sec) + '</span>'
+        + '<span class="appBar"><i style="width:' + w + '%;background:' + a.color + '"></i></span>'
+        + '</li>';
+    }
+    for (var id in day.apps) {
+      if (!day.apps.hasOwnProperty(id) || isKnownApp(id)) continue;
+      sec = appSec(day, id);
+      if (sec <= 0) continue;
+      w = Math.round(sec / maxSec * 100);
+      html += '<li class="appRow" data-app="' + esc(id) + '">'
+        + '<span class="dot" style="background:#B8A58C"></span>'
+        + '<span class="appName">' + esc(id) + '</span>'
+        + '<span class="appTime">' + fmtApp(sec) + '</span>'
+        + '<span class="appBar"><i style="width:' + w + '%;background:#B8A58C"></i></span>'
+        + '</li>';
+    }
+  }
+  list.innerHTML = html;
+  $('includeColoring').checked = !!st.includeColoring;
+}
+
+function renderChart(st, tk){
+  var chart = $('chart');
+  var days = [];
+  var i, j;
+  for (i = 6; i >= 0; i--) days.push(addDays(tk, -i));
+  var limSec = st.dailyLimitMin * 60;
+  var maxSec = limSec;
+  var vals = {};
+  for (j = 0; j < days.length; j++) {
+    var d0 = st.days[days[j]] || null;
+    var g = gamesSec(d0), c = st.includeColoring ? colorSec(d0) : 0;
+    vals[days[j]] = { g: g, c: c, tot: g + c };
+    if (g + c > maxSec) maxSec = g + c;
+  }
+  var goalPct = maxSec > 0 ? (limSec / maxSec * 100) : 0;
+  var html = '';
+  for (j = 0; j < days.length; j++) {
+    var ds = days[j], v = vals[ds];
+    var dp = parseYmd(ds);
+    var barPct = v.tot > 0 && maxSec > 0 ? (v.tot / maxSec * 100) : 0;
+    var isToday = ds === tk;
+    var cls = 'cCol' + (isToday ? ' today' : '') + (ds === state.selDay ? ' sel' : '');
+    var gPct = v.tot > 0 ? (v.g / v.tot * 100) : 0;
+    var cPct = v.tot > 0 ? (v.c / v.tot * 100) : 0;
+    html += '<button class="' + cls + '" type="button" data-day="' + ds + '" title="' + ds + '">'
+      + '<span class="cMin">' + (v.tot > 0 ? fmtChart(v.tot) : '') + '</span>'
+      + '<span class="cBarArea">'
+      +   '<span class="goalTick" style="bottom:' + goalPct.toFixed(1) + '%"></span>'
+      +   '<span class="cBar' + (v.tot > 0 ? '' : ' empty') + '" style="height:' + (v.tot > 0 ? Math.max(3, barPct).toFixed(1) : 2) + '%">'
+      +     (v.g > 0 ? '<i class="segGames" style="height:' + gPct.toFixed(1) + '%"></i>' : '')
+      +     (v.c > 0 ? '<i class="segColor" style="bottom:' + gPct.toFixed(1) + '%;height:' + cPct.toFixed(1) + '%"></i>' : '')
+      +   '</span>'
+      + '</span>'
+      + '<span class="cColLab">' + (dp.getMonth() + 1) + '/' + dp.getDate() + '</span>'
+      + '<span class="cColDow">' + (isToday ? '오늘' : DOW[dp.getDay()]) + '</span>'
+      + '</button>';
+  }
+  chart.innerHTML = html;
+  var legend = '<span><i style="background:#8A6A4E"></i>게임 4종</span>'
+    + (st.includeColoring ? '<span><i style="background:#F0A6BE"></i>색칠공부</span>' : '')
+    + '<span><i class="lgDash"></i>하루 목표 ' + st.dailyLimitMin + '분</span>';
+  $('legend').innerHTML = legend;
+}
+
+function dayAppsHtml(day, st){
+  if (!day) return '<p class="emptyMsg">이 날은 게임 기록이 없어요</p>';
+  var html = '', i, a, sec, excluded;
+  var g = gamesSec(day), c = colorSec(day);
+  for (i = 0; i < APPS.length; i++) {
+    a = APPS[i];
+    sec = appSec(day, a.id);
+    excluded = (a.kind === 'color' && !st.includeColoring);
+    if (sec <= 0 && excluded) continue;
+    html += '<div class="dRow' + (excluded ? ' excl' : '') + '">'
+      + '<span class="dDot" style="background:' + a.color + '"></span>'
+      + '<span class="dName">' + esc(a.name) + (a.kind === 'color' ? '<em>' + (st.includeColoring ? '포함' : '제외') + '</em>' : '') + '</span>'
+      + '<span class="dTime">' + fmtApp(sec) + '</span>'
+      + '</div>';
+  }
+  html += '<div class="dSum">게임 4종 ' + fmtApp(g) + ' · 색칠공부 ' + fmtApp(c)
+    + (st.includeColoring ? ' → 합계 ' + fmtDur(g + c) : ' (합계 제외)') + '</div>';
+  return html;
+}
+
+function renderDays(st, tk){
+  var list = $('dayList');
+  var seen = {};
+  var keys = [];
+  var k;
+  for (k in st.days) {
+    if (!st.days.hasOwnProperty(k)) continue;
+    if (!seen[k]) { seen[k] = true; keys.push(k); }
+  }
+  var recorded = keys.length;
+  for (var i = 6; i >= 0; i--) {
+    k = addDays(tk, -i);
+    if (!seen[k]) { seen[k] = true; keys.push(k); }
+  }
+  keys.sort().reverse();
+  if (!state.selDay || !seen[state.selDay]) state.selDay = tk;
+  $('recCount').textContent = '기록 ' + recorded + '일 · 날짜를 눌러 펼쳐 보세요';
+
+  var html = '';
+  for (var j = 0; j < keys.length; j++) {
+    var ds = keys[j], d = st.days[ds] || null;
+    var tot = totalSec(d, st);
+    var dp = parseYmd(ds);
+    var isToday = ds === tk;
+    var on = ds === state.selDay;
+    html += '<li class="dayItem' + (on ? ' on' : '') + '" data-day="' + ds + '">'
+      + '<button class="dayHead" type="button" data-day="' + ds + '">'
+      +   '<span class="dDate">' + (dp.getMonth() + 1) + '월 ' + dp.getDate() + '일 <i>' + DOW[dp.getDay()] + '요일</i>' + (isToday ? '<em>오늘</em>' : '') + '</span>'
+      +   '<span class="dTotal' + (tot > 0 ? '' : ' none') + '">' + (tot > 0 ? fmtDur(tot) : '기록 없음') + '</span>'
+      +   '<span class="dArrow">' + (on ? '▴' : '▾') + '</span>'
+      + '</button>'
+      + '<div class="dayApps">' + dayAppsHtml(d, st) + '</div>'
+      + '</li>';
+  }
+  list.innerHTML = html;
+}
+
+/* ---------------- 동작 ---------------- */
+function refreshFromStore(){
+  state.store = readStore();
+  render();
+}
+
+function setLimit(min, quiet){
+  min = Math.round(Number(min));
+  if (!isFinite(min) || min < 1 || min > 600) {
+    toast('목표 시간은 1~600분 사이로 정해 주세요');
+    return false;
+  }
+  var st = readStore();
+  st.dailyLimitMin = min;
+  state.store = st;
+  if (!writeStore(st)) {
+    toast('저장 공간이 부족해요');
+    return false;
+  }
+  render();
+  if (!quiet) toast('하루 목표 시간을 ' + min + '분으로 정했어요');
+  return true;
+}
+
+function selectDay(ds, toggle){
+  if (toggle && state.selDay === ds) state.selDay = null;
+  else state.selDay = ds;
+  render();
+}
+
+function setInclude(v){
+  var st = readStore();
+  st.includeColoring = !!v;
+  state.store = st;
+  writeStore(st);
+  render();
+  toast(st.includeColoring ? '색칠공부 시간도 게임 시간에 포함해요' : '색칠공부 시간은 게임 시간에서 빼요');
+}
+
+/* ---------------- 토스트 / 모달 ---------------- */
+function toast(msg, sub){
+  var t = $('toast');
+  t.innerHTML = esc(msg) + (sub ? '<b>' + esc(sub) + '</b>' : '');
+  t.className = 'toast on';
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(function(){ t.className = 'toast'; }, 2400);
+}
+function openModal(html){
+  var m = $('modal');
+  m.innerHTML = '<div class="mBox">' + html + '</div>';
+  m.className = 'modal on';
+}
+function closeModal(){
+  var m = $('modal');
+  m.className = 'modal';
+  m.innerHTML = '';
+}
+
+/* ---------------- 공유 / 백업 ---------------- */
+function appBaseUrl(){ return String(location.href).split('#')[0]; }
+var B64_URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+var B64_REV = {};
+(function(){ for (var i = 0; i < B64_URL.length; i++) B64_REV[B64_URL.charAt(i)] = i; })();
+function utf8Encode(str){
+  var out = '', i, c, c2;
+  for (i = 0; i < str.length; i++) {
+    c = str.charCodeAt(i);
+    if (c < 0x80) out += String.fromCharCode(c);
+    else if (c < 0x800) {
+      out += String.fromCharCode(0xC0 | (c >> 6));
+      out += String.fromCharCode(0x80 | (c & 0x3F));
+    } else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+      c2 = str.charCodeAt(i + 1);
+      if (c2 >= 0xDC00 && c2 <= 0xDFFF) {
+        i++;
+        var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        out += String.fromCharCode(0xF0 | (cp >> 18));
+        out += String.fromCharCode(0x80 | ((cp >> 12) & 0x3F));
+        out += String.fromCharCode(0x80 | ((cp >> 6) & 0x3F));
+        out += String.fromCharCode(0x80 | (cp & 0x3F));
+      } else {
+        out += String.fromCharCode(0xE0 | (c >> 12));
+        out += String.fromCharCode(0x80 | ((c >> 6) & 0x3F));
+        out += String.fromCharCode(0x80 | (c & 0x3F));
+      }
+    } else {
+      out += String.fromCharCode(0xE0 | (c >> 12));
+      out += String.fromCharCode(0x80 | ((c >> 6) & 0x3F));
+      out += String.fromCharCode(0x80 | (c & 0x3F));
+    }
+  }
+  return out;
+}
+function utf8Decode(bin){
+  var out = '', i = 0, c, c2, c3, c4, cp;
+  while (i < bin.length) {
+    c = bin.charCodeAt(i++);
+    if (c < 0x80) out += String.fromCharCode(c);
+    else if (c >= 0xC0 && c < 0xE0) {
+      c2 = bin.charCodeAt(i++);
+      out += String.fromCharCode(((c & 0x1F) << 6) | (c2 & 0x3F));
+    } else if (c >= 0xE0 && c < 0xF0) {
+      c2 = bin.charCodeAt(i++); c3 = bin.charCodeAt(i++);
+      out += String.fromCharCode(((c & 0x0F) << 12) | ((c2 & 0x3F) << 6) | (c3 & 0x3F));
+    } else if (c >= 0xF0) {
+      c2 = bin.charCodeAt(i++); c3 = bin.charCodeAt(i++); c4 = bin.charCodeAt(i++);
+      cp = ((c & 0x07) << 18) | ((c2 & 0x3F) << 12) | ((c3 & 0x3F) << 6) | (c4 & 0x3F);
+      cp -= 0x10000;
+      out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+    }
+  }
+  return out;
+}
+function b64urlEncode(bin){
+  var out = '', i;
+  for (i = 0; i < bin.length; i += 3) {
+    var b0 = bin.charCodeAt(i);
+    var has1 = i + 1 < bin.length, has2 = i + 2 < bin.length;
+    var b1 = has1 ? bin.charCodeAt(i + 1) : 0;
+    var b2 = has2 ? bin.charCodeAt(i + 2) : 0;
+    out += B64_URL.charAt(b0 >> 2);
+    out += B64_URL.charAt(((b0 & 3) << 4) | (b1 >> 4));
+    if (!has1) break;
+    out += B64_URL.charAt(((b1 & 15) << 2) | (b2 >> 6));
+    if (!has2) break;
+    out += B64_URL.charAt(b2 & 63);
+  }
+  return out;
+}
+function b64urlDecode(str){
+  var out = '', bits = 0, val = 0;
+  for (var i = 0; i < str.length; i++) {
+    var ch = str.charAt(i);
+    if (ch === '+') ch = '-';
+    if (ch === '/') ch = '_';
+    var v = B64_REV[ch];
+    if (v === undefined) continue;
+    val = (val << 6) | v; bits += 6;
+    if (bits >= 8) { bits -= 8; out += String.fromCharCode((val >> bits) & 0xFF); }
+  }
+  return out;
+}
+function copyText(text){
+  return new Promise(function(resolve){
+    var done = false;
+    function finish(ok){ if (!done) { done = true; resolve(ok); } }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ finish(false); });
+        return;
+      }
+    } catch(e){}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      finish(!!ok);
+    } catch(e2){ finish(false); }
+  });
+}
+function storeSummary(st){
+  var n = 0;
+  for (var k in st.days) if (st.days.hasOwnProperty(k)) n++;
+  return '기록 ' + n + '일 · 오늘 ' + fmtDur(totalSec(st.days[todayKey()], st)) + ' · 하루 목표 ' + st.dailyLimitMin + '분';
+}
+function openShare(){
+  openModal('<h3>공유 / 백업 <button type="button" data-act="closeModal">닫기</button></h3>'
+    + '<p class="mNote">연우 기기의 기록을 엄마 폰에서 보고 싶을 때 옮겨요. 보낸 기기의 기록이 이 기기로 복사됩니다.<br>'
+    + '<b>' + esc(storeSummary(state.store)) + '</b></p>'
+    + '<button class="mBtn" type="button" data-act="shareLink"><b>🔗 공유 링크 만들기</b><span>#sync= 링크를 복사해 다른 기기 주소창에 열면 기록이 옮겨져요</span></button>'
+    + '<button class="mBtn" type="button" data-act="exportJson"><b>⬇️ JSON 파일로 내보내기</b><span>기록 전체를 파일로 내려받아 둬요</span></button>'
+    + '<button class="mBtn" type="button" data-act="importJson"><b>⬆️ JSON 파일 불러오기</b><span>저장해 둔 파일에서 기록을 복원해요</span></button>');
+}
+var lastSyncUrl = '';
+function buildSyncUrl(){
+  var payload = JSON.stringify({ app: 'yeonwoo-playtime', v: 1, t: (new Date()).getTime(), data: state.store });
+  return appBaseUrl() + '#sync=' + b64urlEncode(utf8Encode(payload));
+}
+function shareLink(){
+  var url = buildSyncUrl();
+  lastSyncUrl = url;
+  var long = url.length > 70000;
+  openModal('<h3>공유 링크 <button type="button" data-act="closeModal">닫기</button></h3>'
+    + '<p class="mNote" id="syncNote">링크를 복사하고 있어요…</p>'
+    + (long ? '<p class="mNote" style="color:#B4685C">기록이 많아 링크가 아주 길어요. 이럴 때는 JSON 파일로 옮기는 게 안전해요.</p>' : '')
+    + '<textarea class="bkTa" id="syncUrl" readonly>' + esc(url) + '</textarea>'
+    + '<div class="mActs"><button class="btnC" type="button" data-act="closeModal">닫기</button>'
+    + '<button class="btnP" type="button" data-act="copyLink">링크 복사</button></div>');
+  copyText(url).then(function(ok){
+    var n = $('syncNote');
+    if (!n) return;
+    n.innerHTML = ok
+      ? '링크를 복사했어요. 카톡·메모로 보내 다른 기기에서 열면 기록을 불러올 수 있어요.'
+      : '자동 복사가 안 됐어요. 아래 링크를 길게 눌러 <b>전체 선택 → 복사</b> 해 주세요.';
+  });
+}
+function exportJson(){
+  var json;
+  try {
+    json = JSON.stringify({ app: 'yeonwoo-playtime', v: 1, exportedAt: (new Date()).toISOString(), data: state.store }, null, 2);
+  } catch(e){
+    toast('백업을 만들지 못했어요');
+    return;
+  }
+  var name = '연우-게임시간-백업-' + todayKey() + '.json';
+  try {
+    var blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      try { a.parentNode && a.parentNode.removeChild(a); } catch(e){}
+      URL.revokeObjectURL(url);
+    }, 4000);
+    toast('백업 파일을 내려받았어요', name);
+  } catch(e2){
+    openModal('<h3>백업 내용 <button type="button" data-act="closeModal">닫기</button></h3>'
+      + '<p class="mNote">이 브라우저에서는 파일 저장이 안 돼서 내용을 보여 드려요. 복사해서 메모에 붙여 두세요.</p>'
+      + '<textarea class="bkTa" readonly>' + esc(json) + '</textarea>'
+      + '<div class="mActs"><button class="btnC" type="button" data-act="closeModal">닫기</button></div>');
+  }
+}
+function parsePayload(text){
+  try {
+    var obj = JSON.parse(text);
+    var d = (obj && typeof obj === 'object' && obj.data) ? obj.data : obj;
+    if (!d || typeof d !== 'object' || !d.days || typeof d.days !== 'object') return null;
+    return normalize(d);
+  } catch(e){ return null; }
+}
+function askApply(data, fromLink){
+  state.pendingData = data;
+  openModal('<h3>' + (fromLink ? '보내온 기록' : '백업 불러오기') + '</h3>'
+    + '<p class="mNote">이 기기에 <b>불러올까요?</b><br>' + esc(storeSummary(data))
+    + '<br><b>(지금 이 기기 기록은 보내온 기록으로 바뀝니다)</b></p>'
+    + '<div class="mActs"><button class="btnC" type="button" data-act="cancelSync">취소</button>'
+    + '<button class="btnP" type="button" data-act="applySync">불러오기</button></div>');
+}
+function handleSyncHash(){
+  var h = location.hash || '';
+  if (h.indexOf('#sync=') !== 0) return;
+  var data = parsePayload(utf8Decode(b64urlDecode(h.slice(6))));
+  if (!data) {
+    clearHash();
+    toast('링크를 읽지 못했어요', '보낸 링크가 중간에 잘렸는지 확인해 주세요');
+    return;
+  }
+  askApply(data, true);
+}
+function clearHash(){
+  try { history.replaceState(null, '', location.pathname + location.search); }
+  catch(e){ location.hash = ''; }
+}
+function applyPending(){
+  if (!state.pendingData) { closeModal(); return; }
+  state.store = state.pendingData;
+  state.pendingData = null;
+  var ok = writeStore(state.store);
+  state.selDay = null;
+  closeModal();
+  clearHash();
+  render();
+  toast(ok ? '기록을 불러왔어요' : '저장 공간이 부족해 불러오지 못했어요');
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bindEvents(){
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var chip = t.closest('.chip[data-min]');
+    if (chip) { setLimit(chip.getAttribute('data-min')); return; }
+    if (t.closest('#limitSave')) {
+      var v = $('limitInput').value;
+      if (String(v).replace(/\s/g, '') === '') { toast('목표 시간을 숫자로 적어 주세요'); return; }
+      setLimit(v);
+      return;
+    }
+    if (t.closest('#btnRefresh')) { refreshFromStore(); toast('새로 고쳤어요'); return; }
+    if (t.closest('#btnShare')) { openShare(); return; }
+    var col = t.closest('.cCol[data-day]');
+    if (col) { selectDay(col.getAttribute('data-day'), false); return; }
+    var dayHead = t.closest('.dayHead[data-day]');
+    if (dayHead) { selectDay(dayHead.getAttribute('data-day'), true); return; }
+    var modalBg = t.closest('#modal');
+    if (modalBg && t === modalBg) { closeModal(); return; }
+    var actEl = t.closest('[data-act]');
+    if (!actEl) return;
+    var act = actEl.getAttribute('data-act');
+    if (act === 'closeModal' || act === 'cancelSync') { state.pendingData = null; closeModal(); clearHash(); }
+    else if (act === 'shareLink') { shareLink(); }
+    else if (act === 'copyLink') {
+      copyText(lastSyncUrl).then(function(ok){
+        toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요', ok ? '다른 기기 주소창에 붙여 열어 보세요' : '링크 칸을 길게 눌러 복사해 주세요');
+      });
+    }
+    else if (act === 'exportJson') { exportJson(); }
+    else if (act === 'importJson') { try { $('fileInput').click(); } catch(e2){} }
+    else if (act === 'applySync') { applyPending(); }
+  });
+
+  $('includeColoring').addEventListener('change', function(){ setInclude(this.checked); });
+
+  $('limitInput').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.keyCode === 13) {
+      var v = this.value;
+      if (String(v).replace(/\s/g, '') !== '') setLimit(v);
+    }
+  });
+
+  $('fileInput').addEventListener('change', function(){
+    var el = this;
+    var f = el.files && el.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var data = parsePayload(String(reader.result || ''));
+      try { el.value = ''; } catch(e2){}
+      if (!data) { toast('백업 파일을 못 읽었어요', '이 앱에서 내보낸 .json 파일인지 확인해 주세요'); return; }
+      askApply(data, false);
+    };
+    reader.onerror = function(){ try { el.value = ''; } catch(e3){} toast('파일을 열지 못했어요'); };
+    reader.readAsText(f, 'utf-8');
+  });
+}
+
+function boot(){
+  state.store = readStore();
+  render();
+  bindEvents();
+  setInterval(function(){ if (!document.hidden) refreshFromStore(); }, 10000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) refreshFromStore(); });
+  window.addEventListener('storage', function(e){
+    if (!e || e.key === KEY || e.key === null) refreshFromStore();
+  });
+  window.addEventListener('hashchange', handleSyncHash);
+  handleSyncHash();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+})();
+</script>
+</body>
+</html>
