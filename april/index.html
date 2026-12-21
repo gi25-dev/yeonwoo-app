@@ -1109,9 +1109,167 @@ function seedB1L8(){
   };
 }
 
+/* ---------- seed data: B2 Lesson 1 · The Wrong Wish ---------- */
+function seedB2L1(){
+  return {
+    id: 'b2l1',
+    book: DEFAULT_SEED + ' · B2',
+    no: 1,
+    bookCode: 'B2',
+    title: 'The Wrong Wish',
+    passage: [
+      'Antonio plays his violin.',
+      'People [[cover their ears]].',
+      'Antonio is sad.',
+      'One night, Antonio [[sees a shooting star]].',
+      '“I wish everyone loved my music!” he whispers.',
+      'The next day, Antonio plays his violin again.',
+      'Everyone begins to dance.',
+      'They can’t stop.',
+      '“Help!” they shout.',
+      'Antonio is scared and cries, “Stop!”',
+      'Everything [[returns to normal]].',
+      'Antonio [[decides to practice]] hard.',
+      'One day, people stop and listen.',
+      '“Bravo!” someone says.',
+      'Antonio feels proud.'
+    ],
+    dialog: [
+      {who:'A', text:'The big day is coming soon. Are you getting ready?'},
+      {who:'B', text:'It’s going well! I practice every day.'},
+      {who:'A', text:'That’s good! Practice helps a lot.'},
+      {who:'B', text:'Yeah, it helps me stay calm.'}
+    ],
+    expr: [
+      ['The big day is coming soon.', '중요한 날이 곧 다가오네.'],
+      ['Are you getting ready?', '준비는 잘 되어가?'],
+      ['helps me stay calm', '내가 침착함을 유지하는 데 도움이 된다']
+    ],
+    vocab: [
+      {w:'begin', m:'시작하다', bold:true},
+      {w:'cover', m:'막다, 가리다', bold:true},
+      {w:'cry', m:'외치다', bold:false},
+      {w:'dance', m:'춤추다', bold:false},
+      {w:'decide', m:'결심하다', bold:true},
+      {w:'hard', m:'열심히', bold:false},
+      {w:'listen', m:'듣다', bold:false},
+      {w:'music', m:'음악', bold:false},
+      {w:'normal', m:'정상, 보통', bold:true},
+      {w:'play', m:'연주하다', bold:true},
+      {w:'practice', m:'연습하다', bold:true},
+      {w:'proud', m:'자랑스러운', bold:true},
+      {w:'return', m:'돌아오다', bold:true},
+      {w:'scared', m:'겁먹은', bold:false},
+      {w:'shooting star', m:'별똥별', bold:false},
+      {w:'shout', m:'소리치다', bold:false},
+      {w:'stop', m:'멈추다', bold:false},
+      {w:'violin', m:'바이올린', bold:true},
+      {w:'whisper', m:'속삭이다', bold:false},
+      {w:'wish', m:'~이면 좋겠다', bold:true}
+    ],
+    keyVoca: [
+      {word:'begin', phrase:'begins to dance', m:'춤추기 시작한다'},
+      {word:'cover', phrase:'cover their ears', m:'그들의 귀를 막는다'},
+      {word:'decide', phrase:'decides to practice', m:'연습하기로 결심한다'},
+      {word:'normal', phrase:'returns to normal', m:'정상으로 돌아온다'},
+      {word:'play', phrase:'plays his violin', m:'그의 바이올린을 연주한다'},
+      {word:'practice', phrase:'practice hard', m:'열심히 연습하다'},
+      {word:'proud', phrase:'feels proud', m:'자랑스럽게 느낀다'},
+      {word:'return', phrase:'returns to normal', m:'정상으로 돌아온다'},
+      {word:'violin', phrase:'plays his violin', m:'그의 바이올린을 연주한다'},
+      {word:'wish', phrase:'“I wish everyone loved my music!”', m:'“모두가 내 음악을 좋아했으면 좋겠어!”'}
+    ],
+    chunk: [
+      {s:'People [[cover their ears]].', m:'사람들이 그들의 귀를 막는다.'},
+      {s:'One night, Antonio [[sees a shooting star]].', m:'어느 날 밤, Antonio는 별똥별을 본다.'},
+      {s:'Everything [[returns to normal]].', m:'모든 것이 정상으로 돌아온다.'},
+      {s:'Antonio [[decides to practice]] hard.', m:'Antonio는 열심히 연습하기로 결심한다.'}
+    ],
+    created: '2026-12-21'
+  };
+}
+
+/* ---------- seed data: B2 Lesson 2 · Music Apps ---------- */
+function seedB2L2(){
+  return {
+    id: 'b2l2',
+    book: DEFAULT_SEED + ' · B2',
+    no: 2,
+    bookCode: 'B2',
+    title: 'Music Apps',
+    passage: [
+      'Can you [[create songs]]?',
+      'Now, anyone can create them.',
+      'You don’t need instruments.',
+      'Use your computer, tablet, or smartphone.',
+      'Just install a music app.',
+      'Using [[a music app]] is simple.',
+      'First, pick sounds.',
+      'There are many.',
+      'Some are real instruments.',
+      'Others are beeps and buzzes.',
+      'Then, draw notes.',
+      'Just click your mouse or [[tap the screen]].',
+      'You can [[record your voice]], too.',
+      'Send your songs to friends!',
+      'They’ll love them!'
+    ],
+    dialog: [
+      {who:'A', text:'Can I create songs on my phone?'},
+      {who:'B', text:'Yes! Just download a music app.'},
+      {who:'A', text:'What do I do with it?'},
+      {who:'B', text:'It’s easy. You can pick your favorite sounds.'}
+    ],
+    expr: [
+      ['Just download a music app.', '음악 앱을 내려받기만 하면 돼.']
+    ],
+    vocab: [
+      {w:'app', m:'앱 (응용 프로그램)', bold:false},
+      {w:'beep', m:'삐 소리', bold:false},
+      {w:'buzz', m:'윙윙 소리', bold:false},
+      {w:'click', m:'(마우스를) 클릭하다', bold:true},
+      {w:'computer', m:'컴퓨터', bold:false},
+      {w:'create', m:'만들다, 창작하다', bold:true},
+      {w:'draw', m:'그리다', bold:false},
+      {w:'install', m:'설치하다', bold:true},
+      {w:'instrument', m:'악기', bold:false},
+      {w:'mouse', m:'(컴퓨터) 마우스', bold:false},
+      {w:'note', m:'음표', bold:true},
+      {w:'pick', m:'고르다, 선택하다', bold:true},
+      {w:'record', m:'녹음하다', bold:true},
+      {w:'screen', m:'화면', bold:false},
+      {w:'send', m:'보내다', bold:true},
+      {w:'simple', m:'간단한', bold:false},
+      {w:'song', m:'노래', bold:false},
+      {w:'tablet', m:'태블릿 컴퓨터', bold:true},
+      {w:'tap', m:'가볍게 두드리다', bold:true},
+      {w:'voice', m:'목소리', bold:true}
+    ],
+    keyVoca: [
+      {word:'click', phrase:'click your mouse', m:'여러분의 마우스를 클릭하다'},
+      {word:'create', phrase:'create songs', m:'노래를 만들다'},
+      {word:'install', phrase:'install a music app', m:'음악 앱을 설치하다'},
+      {word:'note', phrase:'draw notes', m:'음표를 그리다'},
+      {word:'pick', phrase:'pick sounds', m:'소리를 고르다'},
+      {word:'record', phrase:'record your voice', m:'여러분의 목소리를 녹음하다'},
+      {word:'send', phrase:'send your songs', m:'여러분의 노래들을 보내다'},
+      {word:'tablet', phrase:'use your tablet', m:'여러분의 태블릿 컴퓨터를 사용하다'},
+      {word:'tap', phrase:'tap the screen', m:'화면을 가볍게 두드리다'},
+      {word:'voice', phrase:'record your voice', m:'여러분의 목소리를 녹음하다'}
+    ],
+    chunk: [
+      {s:'Can you [[create songs]]?', m:'여러분은 노래를 만들 수 있나요?'},
+      {s:'Using [[a music app]] is simple.', m:'음악 앱을 사용하는 것은 간단합니다.'},
+      {s:'Just click your mouse or [[tap the screen]].', m:'여러분의 마우스를 클릭하거나 화면을 가볍게 두드리기만 하면 됩니다.'},
+      {s:'You can [[record your voice]], too.', m:'여러분은 여러분의 목소리를 녹음할 수도 있습니다.'}
+    ],
+    created: '2026-12-21'
+  };
+}
+
 /* 기본 내장 레슨 — 앱을 열 때 저장된 기록에 빠진 레슨은 자동으로 합쳐요 */
 function builtinLessons(){
-  return [seedLesson7(), seedLesson8(), seedB1L1(), seedB1L2(), seedB1L3(), seedB1L4(), seedB1L5(), seedB1L6(), seedB1L7(), seedB1L8()];
+  return [seedLesson7(), seedLesson8(), seedB1L1(), seedB1L2(), seedB1L3(), seedB1L4(), seedB1L5(), seedB1L6(), seedB1L7(), seedB1L8(), seedB2L1(), seedB2L2()];
 }
 
 /* 저장된 데이터는 그대로 두고, 없는 내장 레슨만 뒤에 덧붙입니다 */
@@ -1218,7 +1376,8 @@ function freshDB(){
     lessons: builtinLessons(),
     books: [
       {id:'b1', name: DEFAULT_BOOK, scores:{}, max10:false},
-      {id:'bb1', name: DEFAULT_SEED + ' · B1', scores:{}, max10:false}
+      {id:'bb1', name: DEFAULT_SEED + ' · B1', scores:{}, max10:false},
+      {id:'bb2', name: DEFAULT_SEED + ' · B2', scores:{}, max10:false}
     ],
     progress: {},
     games: {match:{best:0, plays:0}, blank:{best:0, plays:0}},
