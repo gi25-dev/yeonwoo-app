@@ -178,6 +178,10 @@ input,select,textarea{font:inherit;color:inherit}
 .stem b{color:var(--blue);font-weight:800}
 .stem .no{display:inline-block;font-size:15px;font-weight:800;color:#fff;background:var(--accent);border-radius:7px;padding:1px 8px;margin-right:9px;vertical-align:2px;letter-spacing:0}
 .stem .tag{display:inline-block;font-size:11.5px;font-weight:800;color:#b8431c;background:var(--accent-soft);border:1px solid #f7c9b5;border-radius:6px;padding:2px 6px;margin-right:8px;vertical-align:3px}
+/* number line figure */
+.nl{flex:none;margin:10px 0 0;display:flex;justify-content:center}
+.nl svg{display:block;width:100%;max-width:548px;height:auto}
+.nl text{font-family:inherit}
 .expr{
   flex:none;margin:14px 0 4px;display:flex;justify-content:center;
 }
@@ -279,6 +283,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
   .paper{padding:12px 13px 10px}
   .stem{font-size:15px;line-height:1.55}
   .stem .no{font-size:12px;padding:0 6px}
+  .nl{margin:8px 0 0}
   .ansline{font-size:14px;gap:10px;margin-top:9px}
   .bl{min-width:54px}
   .expr .bx{font-size:16px;padding:7px 14px}
@@ -738,6 +743,247 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     };
   }
 
+  /* ---------------- 9) 수직선 위에서 — 시간의 덧셈·뺄셈 (130·131쪽) ---------------- */
+  function hms(t) {
+    return { h: Math.floor(t / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
+  }
+  function fmtClock(t) { var p = hms(t); return p.h + '시 ' + p.m + '분 ' + p.s + '초'; }
+  function fmtDur(t) {
+    var p = hms(t), out = [];
+    if (p.h > 0) out.push(p.h + '시간');
+    if (p.m > 0) out.push(p.m + '분');
+    if (p.s > 0 || !out.length) out.push(p.s + '초');
+    return out.join(' ');
+  }
+  function fmtNl(node) { return node.k === 'clock' ? fmtClock(node.t) : fmtDur(node.t); }
+  function escSvg(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function txtW(str, fs) {
+    var w = 0;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c === 32) w += fs * 0.3;
+      else if (c > 0x2E80) w += fs * 0.96;
+      else if (c >= 48 && c <= 57) w += fs * 0.58;
+      else w += fs * 0.5;
+    }
+    return w;
+  }
+  function nlText(cx, base, str, fs) {
+    fs = fs || 16;
+    var w = txtW(str, fs) + 14;
+    return '<rect x="' + (cx - w / 2).toFixed(1) + '" y="' + (base - fs * 1.05).toFixed(1) +
+      '" width="' + w.toFixed(1) + '" height="' + (fs * 1.45).toFixed(1) + '" rx="5" fill="#fffdf7"/>' +
+      '<text x="' + cx.toFixed(1) + '" y="' + base.toFixed(1) + '" text-anchor="middle" font-size="' + fs +
+      '" font-weight="700" fill="#1d2833">' + escSvg(str) + '</text>';
+  }
+  function nlLine(y) {
+    return '<line x1="14" y1="' + y + '" x2="466" y2="' + y + '" stroke="#1d2833" stroke-width="2.2" stroke-linecap="round"/>';
+  }
+  function nlTick(x, y) {
+    return '<line x1="' + x + '" y1="' + (y - 9) + '" x2="' + x + '" y2="' + (y + 9) + '" stroke="#1d2833" stroke-width="2"/>';
+  }
+  function nlArc(x1, y1, cx, cy, x2, y2) {
+    return '<path d="M ' + x1 + ' ' + y1 + ' Q ' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 +
+      '" fill="none" stroke="#94a1ad" stroke-width="1.9" stroke-dasharray="4 4" stroke-linecap="round"/>';
+  }
+  function nlHead(tx, ty, fromX, fromY) {
+    var dx = tx - fromX, dy = ty - fromY, L = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / L, uy = dy / L, px = -uy, py = ux, s = 10;
+    var bx = tx - ux * s, by = ty - uy * s;
+    return '<polygon points="' + tx.toFixed(1) + ',' + ty.toFixed(1) + ' ' +
+      (bx + px * s * 0.5).toFixed(1) + ',' + (by + py * s * 0.5).toFixed(1) + ' ' +
+      (bx - px * s * 0.5).toFixed(1) + ',' + (by - py * s * 0.5).toFixed(1) + '" fill="#2f6fe0"/>';
+  }
+  function nlBox(x, y, w, h) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+      '" rx="13" fill="#fbfdff" stroke="#8fa0b1" stroke-width="1.8"/>';
+  }
+  /* nl: {kind:'add1'|'add2'|'sub1'|'sub2', ...값 노드 {k:'clock'|'dur', t:초}} → 깨끗한 수직선 SVG */
+  function nlSVG(nl) {
+    if (!nl || !nl.kind) return '';
+    var s = '', y, xL, xM, xR, cx, cy, my;
+    if (nl.kind === 'add1') {
+      /* 왼쪽 값 + (위 점선 호, 오른쪽 화살표) → 오른쪽 아래 빈칸 */
+      y = 82; xL = 78; xR = 402;
+      cx = (xL + xR) / 2; cy = 8;
+      s += nlLine(y) + nlTick(xL, y) + nlTick(xR, y);
+      s += nlArc(xL, y - 2, cx, cy, xR - 7, y - 3);
+      s += nlHead(xR - 2, y - 1, cx, cy);
+      my = 0.25 * (y - 2) + 0.5 * cy + 0.25 * (y - 3);
+      s += nlText(cx, my + 6, fmtNl(nl.arc), 16);
+      s += nlText(xL + 26, y + 30, fmtNl(nl.l), 16);
+      s += nlBox(xR - 100, y + 14, 156, 34);
+    } else if (nl.kind === 'add2') {
+      /* 눈금 3개: 아래 두 조각(왼→가운데, 가운데→오른쪽) + 위 전체 호 → 위 가운데 빈칸 */
+      y = 70; xL = 44; xM = 240; xR = 436;
+      s += nlLine(y) + nlTick(xL, y) + nlTick(xM, y) + nlTick(xR, y);
+      s += nlArc(xL, y - 2, 240, -4, xR, y - 2);
+      s += nlBox(148, 8, 184, 34);
+      s += nlArc(xL, y + 2, 142, 134, xM - 7, y + 2);
+      s += nlHead(xM - 2, y + 2, 142, 134);
+      s += nlArc(xM, y + 2, 338, 134, xR - 7, y + 2);
+      s += nlHead(xR - 2, y + 2, 338, 134);
+      s += nlText(142, 116, fmtNl(nl.a), 16);
+      s += nlText(338, 116, fmtNl(nl.b), 16);
+    } else if (nl.kind === 'sub1') {
+      /* 오른쪽 값 ← (위 점선 호, 왼쪽 화살표) → 왼쪽 아래 빈칸 */
+      y = 82; xL = 78; xR = 402;
+      cx = (xL + xR) / 2; cy = 8;
+      s += nlLine(y) + nlTick(xL, y) + nlTick(xR, y);
+      s += nlArc(xR, y - 2, cx, cy, xL + 7, y - 3);
+      s += nlHead(xL + 2, y - 1, cx, cy);
+      my = 0.25 * (y - 2) + 0.5 * cy + 0.25 * (y - 3);
+      s += nlText(cx, my + 6, fmtNl(nl.arc), 16);
+      s += nlText(xR - 14, y + 30, fmtNl(nl.r), 16);
+      s += nlBox(xL - 14, y + 14, 172, 34);
+    } else if (nl.kind === 'sub2') {
+      /* 눈금 3개: 아래 전체 호(왼→오른쪽) + 위 오른쪽 조각 호(오른쪽→가운데) → 위 왼쪽 빈칸 */
+      y = 70; xL = 44; xM = 240; xR = 436;
+      s += nlLine(y) + nlTick(xL, y) + nlTick(xM, y) + nlTick(xR, y);
+      s += nlArc(xL, y + 2, 240, 148, xR - 7, y + 3);
+      s += nlHead(xR - 2, y + 2, 240, 148);
+      s += nlArc(xR, y - 2, 338, 6, xM + 7, y - 3);
+      s += nlHead(xM + 2, y - 1, 338, 6);
+      s += nlText(338, 44, fmtNl(nl.p), 16);
+      s += nlText(240, 126, fmtNl(nl.w), 16);
+      s += nlBox(60, 8, 170, 34);
+    } else {
+      return '';
+    }
+    return '<svg viewBox="0 0 480 150" width="480" height="150" xmlns="http://www.w3.org/2000/svg" aria-label="수직선">' + s + '</svg>';
+  }
+  /* 받아올림 세로셈 풀이 */
+  function addSteps(a, b, ans, isClock) {
+    var A = hms(a), B = hms(b), R = hms(ans);
+    var hu = isClock ? '시' : '시간';
+    var sc = (A.s + B.s >= 60) ? 1 : 0;
+    var mc = (A.m + B.m + sc >= 60) ? 1 : 0;
+    var st = [];
+    var l1 = '초: ' + A.s + '초 + ' + B.s + '초 = ' + (A.s + B.s) + '초';
+    if (sc) l1 += ' → ' + (A.s + B.s - 60) + '초 쓰고 1분 올림';
+    st.push(l1);
+    var l2 = '분: ' + A.m + '분 + ' + B.m + '분' + (sc ? ' + 1분(올림)' : '') + ' = ' + (A.m + B.m + sc) + '분';
+    if (mc) l2 += ' → ' + (A.m + B.m + sc - 60) + '분 쓰고 1시간 올림';
+    st.push(l2);
+    var l3 = '시: ' + A.h + hu;
+    if (B.h) l3 += ' + ' + B.h + '시간';
+    if (mc) l3 += ' + 1시간(올림)';
+    if (!B.h && !mc) l3 += ' 그대로';
+    l3 += ' = ' + R.h + hu;
+    st.push(l3);
+    st.push('답: <b>' + (isClock ? fmtClock(ans) : fmtDur(ans)) + '</b>');
+    return st;
+  }
+  /* 받아내림 세로셈 풀이 */
+  function subSteps(big, small, ans, isClock) {
+    var E = hms(big), D = hms(small);
+    var hu = isClock ? '시' : '시간';
+    var st = [];
+    var bs = E.s < D.s ? 1 : 0;
+    var so = E.s - D.s + (bs ? 60 : 0);
+    st.push('초: ' + E.s + '초 - ' + D.s + '초' + (bs ? ' (1분을 빌려 ' + (E.s + 60) + '초 - ' + D.s + '초 = ' + so + '초)' : ' = ' + so + '초'));
+    var mb = E.m - bs;
+    var bm = mb < D.m ? 1 : 0;
+    var mo = mb - D.m + (bm ? 60 : 0);
+    st.push('분: ' + mb + '분 - ' + D.m + '분' + (bm ? ' (1시간을 빌려 ' + (mb + 60) + '분 - ' + D.m + '분 = ' + mo + '분)' : ' = ' + mo + '분'));
+    var ho = E.h - D.h - bm;
+    var l3 = '시: ' + E.h + hu;
+    if (D.h) l3 += ' - ' + D.h + '시간';
+    if (bm) l3 += ' - 1시간(빌림)';
+    if (!D.h && !bm) l3 += ' 그대로';
+    l3 += ' = ' + ho + hu;
+    st.push(l3);
+    st.push('답: <b>' + (isClock ? fmtClock(ans) : fmtDur(ans)) + '</b>');
+    return st;
+  }
+
+  function genTimelineAdd() {
+    for (var tries = 0; tries < 300; tries++) {
+      var variant = pick(['add1', 'add1', 'add2']);
+      if (variant === 'add1') {
+        var sh = ri(1, 10), sm = ri(0, 59), ss = ri(1, 59);
+        var dh = pick([0, 0, 0, 1, 1, 2]), dm = ri(12, 59), ds = ri(1, 59);
+        var a = sh * 3600 + sm * 60 + ss, b = dh * 3600 + dm * 60 + ds;
+        var ans = a + b;
+        if (ans >= 13 * 3600) continue;
+        var sc = (ss + ds >= 60) ? 1 : 0;
+        var mc = (sm + dm + sc >= 60) ? 1 : 0;
+        if (!sc && !mc) continue;
+        return {
+          type: 'timeline-add',
+          stemHTML: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+          nl: { kind: 'add1', l: { k: 'clock', t: a }, arc: { k: 'dur', t: b } },
+          answerHTML: '답 <i class="bl wide"></i>',
+          answerText: fmtClock(ans),
+          steps: addSteps(a, b, ans, true),
+          params: { kind: 'add1', a: a, b: b, ans: ans }
+        };
+      }
+      /* add2: 두 시간을 더해 전체 시간 구하기 */
+      var ah = ri(0, 7), am = ri(10, 59), as = ri(1, 59);
+      var bh = ri(0, 3), bm = ri(10, 59), bs = ri(1, 59);
+      var A = ah * 3600 + am * 60 + as, B = bh * 3600 + bm * 60 + bs, S = A + B;
+      if (S >= 12 * 3600) continue;
+      var sc2 = (as + bs >= 60) ? 1 : 0;
+      var mc2 = (am + bm + sc2 >= 60) ? 1 : 0;
+      if (!sc2 && !mc2) continue;
+      return {
+        type: 'timeline-add',
+        stemHTML: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+        nl: { kind: 'add2', a: { k: 'dur', t: A }, b: { k: 'dur', t: B } },
+        answerHTML: '답 <i class="bl wide"></i>',
+        answerText: fmtDur(S),
+        steps: addSteps(A, B, S, false),
+        params: { kind: 'add2', a: A, b: B, ans: S }
+      };
+    }
+    return null;
+  }
+
+  function genTimelineSub() {
+    for (var tries = 0; tries < 300; tries++) {
+      var variant = pick(['sub1', 'sub1', 'sub2']);
+      if (variant === 'sub1') {
+        var eh = ri(2, 12), em = ri(0, 59), es = ri(1, 59);
+        var dh = pick([0, 0, 0, 1, 1, 2]), dm = ri(10, 59), ds = ri(1, 59);
+        var end = eh * 3600 + em * 60 + es, d = dh * 3600 + dm * 60 + ds;
+        var start = end - d;
+        if (start < 3600) continue;
+        var bs = es < ds ? 1 : 0;
+        var bm = (em - bs) < dm ? 1 : 0;
+        if (!bs && !bm) continue;
+        return {
+          type: 'timeline-sub',
+          stemHTML: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+          nl: { kind: 'sub1', r: { k: 'clock', t: end }, arc: { k: 'dur', t: d } },
+          answerHTML: '답 <i class="bl wide"></i>',
+          answerText: fmtClock(start),
+          steps: subSteps(end, d, start, true),
+          params: { kind: 'sub1', a: end, b: d, ans: start }
+        };
+      }
+      /* sub2: 전체 시간에서 오른쪽 조각을 빼 왼쪽 조각 구하기 */
+      var wh = ri(2, 9), wm = ri(0, 59), ws = ri(1, 59);
+      var ph = ri(0, 3), pm = ri(10, 59), ps = ri(1, 59);
+      var W = wh * 3600 + wm * 60 + ws, P = ph * 3600 + pm * 60 + ps;
+      var ans = W - P;
+      if (ans < 600) continue;
+      var bs2 = ws < ps ? 1 : 0;
+      var bm2 = (wm - bs2) < pm ? 1 : 0;
+      if (!bs2 && !bm2) continue;
+      return {
+        type: 'timeline-sub',
+        stemHTML: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+        nl: { kind: 'sub2', w: { k: 'dur', t: W }, p: { k: 'dur', t: P } },
+        answerHTML: '답 <i class="bl wide"></i>',
+        answerText: fmtDur(ans),
+        steps: subSteps(W, P, ans, false),
+        params: { kind: 'sub2', a: W, b: P, ans: ans }
+      };
+    }
+    return null;
+  }
+
   /* ---------------- 검산 ---------------- */
   function checkGen(g) {
     if (!g || !g.params) return false;
@@ -802,6 +1048,36 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
         if (g.answerText !== String(p.p)) return false;
         return true;
       }
+      case 'timeline-add': {
+        if (!(p.a > 0 && p.b > 0)) return false;
+        if (p.a + p.b !== p.ans) return false;
+        if (!g.nl) return false;
+        if (p.kind === 'add1') {
+          if (p.a >= 13 * 3600 || p.ans >= 24 * 3600) return false;
+          if (hms(p.a).h < 1) return false;
+          if (g.answerText !== fmtClock(p.ans)) return false;
+          if (g.nl.kind !== 'add1' || g.nl.l.t !== p.a || g.nl.arc.t !== p.b) return false;
+        } else if (p.kind === 'add2') {
+          if (p.ans >= 24 * 3600) return false;
+          if (g.answerText !== fmtDur(p.ans)) return false;
+          if (g.nl.kind !== 'add2' || g.nl.a.t !== p.a || g.nl.b.t !== p.b) return false;
+        } else return false;
+        return true;
+      }
+      case 'timeline-sub': {
+        if (!(p.a > 0 && p.b > 0)) return false;
+        if (p.a - p.b !== p.ans || p.ans <= 0) return false;
+        if (!g.nl) return false;
+        if (p.kind === 'sub1') {
+          if (p.ans < 3600) return false;
+          if (g.answerText !== fmtClock(p.ans)) return false;
+          if (g.nl.kind !== 'sub1' || g.nl.r.t !== p.a || g.nl.arc.t !== p.b) return false;
+        } else if (p.kind === 'sub2') {
+          if (g.answerText !== fmtDur(p.ans)) return false;
+          if (g.nl.kind !== 'sub2' || g.nl.w.t !== p.a || g.nl.p.t !== p.b) return false;
+        } else return false;
+        return true;
+      }
       default:
         return false;
     }
@@ -815,7 +1091,9 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     'consecutive': genConsecutive,
     'consecutive-even': genConsecutiveEven,
     'palindrome2': genPalindrome2,
-    'palindrome3': genPalindrome3
+    'palindrome3': genPalindrome3,
+    'timeline-add': genTimelineAdd,
+    'timeline-sub': genTimelineSub
   };
 
   const TYPE_LABEL = {
@@ -826,7 +1104,9 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
     'consecutive': '연속하는 세 수',
     'consecutive-even': '연속하는 세 짝수',
     'palindrome2': '회문 세 자리 수 — 두 수의 합',
-    'palindrome3': '회문 세 자리 수 — 세 수의 합'
+    'palindrome3': '회문 세 자리 수 — 세 수의 합',
+    'timeline-add': '수직선 — 시간의 덧셈',
+    'timeline-sub': '수직선 — 시간의 뺄셈'
   };
 
   /* 5문제 생성: 검산을 통과한 문제만, 서로 다른 문제로 */
@@ -852,7 +1132,8 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
 
   global.WNGen = {
     GENS: GENS, TYPE_LABEL: TYPE_LABEL, genSet: genSet, checkGen: checkGen,
-    PALS: PALS, nearestPal: nearestPal, isPal: isPal
+    PALS: PALS, nearestPal: nearestPal, isPal: isPal,
+    svg: nlSVG, fmtClock: fmtClock, fmtDur: fmtDur, hms: hms
   };
 })(window);
 
@@ -864,6 +1145,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
   'use strict';
 
   /* ---------------------------------------------------------- 문제 데이터 */
+  const TS = function (h, m, s) { return h * 3600 + m * 60 + s; };
   const BUILTIN = [
     {
       id: 'w2-1', unit: '1. 덧셈과 뺄셈', page: '15', no: '2-1',
@@ -962,6 +1244,188 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
         '354 + 268 = <b>622</b>,  800 - 622 = <b>178</b>',
         '백의 자리 수와 일의 자리 수가 같은 세 자리 수 중 178에 가장 가까운 수는 <b>181</b>입니다.',
         '확인: 354 + 181 + 268 = 803 (800과의 차 3)'
+      ]
+    },
+    {
+      id: 'w130-01', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '01',
+      title: '수직선 — 시각과 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+      nl: { kind: 'add1', l: { k: 'clock', t: TS(1, 16, 17) }, arc: { k: 'dur', t: TS(0, 51, 39) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '2시 7분 56초',
+      steps: [
+        '초: 17초 + 39초 = 56초',
+        '분: 16분 + 51분 = 67분 → 7분 쓰고 1시간 올림',
+        '시: 1시 + 1시간(올림) = 2시',
+        '답: <b>2시 7분 56초</b>'
+      ]
+    },
+    {
+      id: 'w130-02', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '02',
+      title: '수직선 — 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+      nl: { kind: 'add2', a: { k: 'dur', t: TS(0, 57, 55) }, b: { k: 'dur', t: TS(0, 19, 27) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '1시간 17분 22초',
+      steps: [
+        '초: 55초 + 27초 = 82초 → 22초 쓰고 1분 올림',
+        '분: 57분 + 19분 + 1분(올림) = 77분 → 17분 쓰고 1시간 올림',
+        '시간: 1시간(올림) → 1시간 17분 22초',
+        '답: <b>1시간 17분 22초</b>'
+      ]
+    },
+    {
+      id: 'w130-03', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '03',
+      title: '수직선 — 시각과 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+      nl: { kind: 'add1', l: { k: 'clock', t: TS(8, 21, 30) }, arc: { k: 'dur', t: TS(0, 29, 49) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '8시 51분 19초',
+      steps: [
+        '초: 30초 + 49초 = 79초 → 19초 쓰고 1분 올림',
+        '분: 21분 + 29분 + 1분(올림) = 51분',
+        '시: 8시 그대로',
+        '답: <b>8시 51분 19초</b>'
+      ]
+    },
+    {
+      id: 'w130-05', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '05',
+      title: '수직선 — 시각과 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+      nl: { kind: 'add1', l: { k: 'clock', t: TS(2, 38, 23) }, arc: { k: 'dur', t: TS(0, 35, 40) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '3시 14분 3초',
+      steps: [
+        '초: 23초 + 40초 = 63초 → 3초 쓰고 1분 올림',
+        '분: 38분 + 35분 + 1분(올림) = 74분 → 14분 쓰고 1시간 올림',
+        '시: 2시 + 1시간(올림) = 3시',
+        '답: <b>3시 14분 3초</b>'
+      ]
+    },
+    {
+      id: 'w130-06', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '06',
+      title: '수직선 — 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+      nl: { kind: 'add2', a: { k: 'dur', t: TS(1, 8, 41) }, b: { k: 'dur', t: TS(0, 38, 26) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '1시간 47분 7초',
+      steps: [
+        '초: 41초 + 26초 = 67초 → 7초 쓰고 1분 올림',
+        '분: 8분 + 38분 + 1분(올림) = 47분',
+        '시: 1시간 그대로',
+        '답: <b>1시간 47분 7초</b>'
+      ]
+    },
+    {
+      id: 'w130-07', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '07',
+      title: '수직선 — 시각과 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+      nl: { kind: 'add1', l: { k: 'clock', t: TS(6, 37, 21) }, arc: { k: 'dur', t: TS(2, 12, 53) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '8시 50분 14초',
+      steps: [
+        '초: 21초 + 53초 = 74초 → 14초 쓰고 1분 올림',
+        '분: 37분 + 12분 + 1분(올림) = 50분',
+        '시: 6시 + 2시간 = 8시',
+        '답: <b>8시 50분 14초</b>'
+      ]
+    },
+    {
+      id: 'w130-09', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '09',
+      title: '수직선 — 시각과 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+      nl: { kind: 'add1', l: { k: 'clock', t: TS(3, 48, 38) }, arc: { k: 'dur', t: TS(4, 12, 36) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '8시 1분 14초',
+      steps: [
+        '초: 38초 + 36초 = 74초 → 14초 쓰고 1분 올림',
+        '분: 48분 + 12분 + 1분(올림) = 61분 → 1분 쓰고 1시간 올림',
+        '시: 3시 + 4시간 + 1시간(올림) = 8시',
+        '답: <b>8시 1분 14초</b>'
+      ]
+    },
+    {
+      id: 'w130-10', unit: 'PART 4. 길이와 시간의 계산', page: '130', no: '10',
+      title: '수직선 — 시간의 덧셈', type: 'timeline-add', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+      nl: { kind: 'add2', a: { k: 'dur', t: TS(8, 44, 29) }, b: { k: 'dur', t: TS(2, 15, 31) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '11시간',
+      steps: [
+        '초: 29초 + 31초 = 60초 → 0초 쓰고 1분 올림',
+        '분: 44분 + 15분 + 1분(올림) = 60분 → 0분 쓰고 1시간 올림',
+        '시: 8시간 + 2시간 + 1시간(올림) = 11시간',
+        '답: <b>11시간</b> (11시간 0분 0초)'
+      ]
+    },
+    {
+      id: 'w131-01', unit: 'PART 4. 길이와 시간의 계산', page: '131', no: '01',
+      title: '수직선 — 시각과 시간의 뺄셈', type: 'timeline-sub', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+      nl: { kind: 'sub1', r: { k: 'dur', t: TS(0, 55, 13) }, arc: { k: 'dur', t: TS(0, 22, 37) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '32분 36초',
+      steps: [
+        '초: 13초 - 37초는 못 빼므로 1분을 빌려 73초 - 37초 = 36초',
+        '분: 55분이 54분이 되어 54분 - 22분 = 32분',
+        '시간: 남는 시 없음 → 32분 36초',
+        '답: <b>32분 36초</b>'
+      ]
+    },
+    {
+      id: 'w131-03', unit: 'PART 4. 길이와 시간의 계산', page: '131', no: '03',
+      title: '수직선 — 시각과 시간의 뺄셈', type: 'timeline-sub', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시각</b>을 써넣으세요.',
+      nl: { kind: 'sub1', r: { k: 'clock', t: TS(2, 17, 19) }, arc: { k: 'dur', t: TS(0, 36, 55) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '1시 40분 24초',
+      steps: [
+        '초: 19초 - 55초는 못 빼므로 1분을 빌려 79초 - 55초 = 24초',
+        '분: 17분이 16분이 되어 16분 - 36분은 못 빼므로 1시간을 빌려 76분 - 36분 = 40분',
+        '시: 2시에서 1시간을 빌렸으므로 1시',
+        '답: <b>1시 40분 24초</b>'
+      ]
+    },
+    {
+      id: 'w131-04', unit: 'PART 4. 길이와 시간의 계산', page: '131', no: '04',
+      title: '수직선 — 시간의 뺄셈', type: 'timeline-sub', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+      nl: { kind: 'sub2', w: { k: 'dur', t: TS(1, 18, 5) }, p: { k: 'dur', t: TS(0, 22, 54) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '55분 11초',
+      steps: [
+        '초: 5초 - 54초는 못 빼므로 1분을 빌려 65초 - 54초 = 11초',
+        '분: 18분이 17분이 되어 17분 - 22분은 못 빼므로 1시간을 빌려 77분 - 22분 = 55분',
+        '시: 1시간을 빌렸으므로 남는 시간 없음',
+        '답: <b>55분 11초</b>'
+      ]
+    },
+    {
+      id: 'w131-06', unit: 'PART 4. 길이와 시간의 계산', page: '131', no: '06',
+      title: '수직선 — 시간의 뺄셈', type: 'timeline-sub', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+      nl: { kind: 'sub2', w: { k: 'dur', t: TS(1, 16, 9) }, p: { k: 'dur', t: TS(0, 52, 30) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '23분 39초',
+      steps: [
+        '초: 9초 - 30초는 못 빼므로 1분을 빌려 69초 - 30초 = 39초',
+        '분: 16분이 15분이 되어 15분 - 52분은 못 빼므로 1시간을 빌려 75분 - 52분 = 23분',
+        '시: 1시간을 빌렸으므로 남는 시간 없음',
+        '답: <b>23분 39초</b>'
+      ]
+    },
+    {
+      id: 'w131-08', unit: 'PART 4. 길이와 시간의 계산', page: '131', no: '08',
+      title: '수직선 — 시간의 뺄셈', type: 'timeline-sub', badge: 'again',
+      stem: '수직선을 보고 □ 안에 알맞은 <b>시간</b>을 써넣으세요.',
+      nl: { kind: 'sub2', w: { k: 'dur', t: TS(8, 16, 33) }, p: { k: 'dur', t: TS(3, 18, 25) } },
+      answerHTML: '답 <i class="bl wide"></i>',
+      answerText: '4시간 58분 8초',
+      steps: [
+        '초: 33초 - 25초 = 8초',
+        '분: 16분 - 18분은 못 빼므로 1시간을 빌려 76분 - 18분 = 58분',
+        '시: 8시간에서 1시간을 빌렸으므로 7시간 - 3시간 = 4시간',
+        '답: <b>4시간 58분 8초</b>'
       ]
     }
   ];
@@ -1168,7 +1632,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
           sub: p.no + ' · ' + p.title,
           badgeText: '응용문제', badgeClass: 'ex',
           unitLine: p.unit + (p.page ? ' · ' + p.page + '쪽' : ''),
-          stem: it.stemHTML, expr: it.expr || '', essay: !!it.essay,
+          stem: it.stemHTML, expr: it.expr || '', essay: !!it.essay, nl: it.nl || null,
           answerHTML: it.answerHTML, answerText: it.answerText, steps: it.steps
         };
       }
@@ -1179,7 +1643,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
       badgeText: p.badge === 'custom' ? '직접 추가' : '다시 풀기',
       badgeClass: p.badge === 'custom' ? 'mini' : 'again',
       unitLine: p.unit + (p.page ? ' · ' + p.page + '쪽' : ''),
-      stem: p.stem, expr: p.expr || '', essay: !!p.essay,
+      stem: p.stem, expr: p.expr || '', essay: !!p.essay, nl: p.nl || null,
       answerHTML: p.answerHTML, answerText: p.answerText, steps: p.steps
     };
   }
@@ -1263,6 +1727,7 @@ canvas.ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:no
         (v.isEx ? '<span class="tag">응용</span>' : '') +
         v.stem +
       '</div>' +
+      (v.nl ? '<div class="nl">' + window.WNGen.svg(v.nl) + '</div>' : '') +
       (v.expr ? '<div class="expr"><div class="bx">' + v.expr + '</div></div>' : '') +
       (v.essay ? '<div class="essay"><span class="lab">풀이</span><div class="lines"></div></div>' : '') +
       '<div class="ansline">' + v.answerHTML + '</div>' +
