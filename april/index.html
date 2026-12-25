@@ -1267,9 +1267,157 @@ function seedB2L2(){
   };
 }
 
+/* ---------- seed data: B2 Lesson 3 · The Junk Band (Part 1) ---------- */
+function seedB2L3(){
+  return {
+    id: 'b2l3',
+    book: DEFAULT_SEED + ' · B2',
+    no: 3,
+    bookCode: 'B2',
+    title: 'The Junk Band (Part 1)',
+    passage: [
+      'The students are in the music room.',
+      '“These instruments are broken,” Mike says. “They [[don’t work]].”',
+      '“Let’s get more,” Rob says.',
+      '“How?” Sarah asks sadly. “They [[cost money]]!”',
+      '“Let’s have a concert,” Rob says. “We can [[sell tickets]].”',
+      '“But we have no instruments,” Mike says.',
+      '“Let’s look around,” Rob says.',
+      'They find [[a bunch of bottles]], buckets, and pots.',
+      '“They’re just [[junk]]!” says Sarah.',
+      'She’s disappointed.',
+      '“No!” says Rob. “We can use these!”'
+    ],
+    dialog: [
+      {who:'A', text:'Do we have cymbals?'},
+      {who:'B', text:'No, but we can make some!'},
+      {who:'A', text:'How? There’s nothing but trash here.'},
+      {who:'B', text:'We can use these lids and this ribbon!'}
+    ],
+    expr: [
+      ['There’s nothing but trash here.', '여기에는 쓰레기밖에 없어.']
+    ],
+    vocab: [
+      {w:'bottle', m:'병', bold:true},
+      {w:'broken', m:'고장 난', bold:true},
+      {w:'bucket', m:'양동이', bold:true},
+      {w:'bunch', m:'다량, 많음', bold:false},
+      {w:'concert', m:'콘서트, 공연', bold:false},
+      {w:'cost', m:'(돈이) 들다', bold:true},
+      {w:'cymbals', m:'심벌즈', bold:false},
+      {w:'disappointed', m:'실망한', bold:true},
+      {w:'find', m:'발견하다', bold:false},
+      {w:'junk', m:'고물, 잡동사니', bold:true},
+      {w:'lid', m:'뚜껑', bold:false},
+      {w:'look around', m:'둘러보다', bold:false},
+      {w:'money', m:'돈', bold:false},
+      {w:'music room', m:'음악실', bold:false},
+      {w:'pot', m:'냄비', bold:true},
+      {w:'ribbon', m:'리본 끈', bold:false},
+      {w:'sadly', m:'슬프게', bold:false},
+      {w:'sell', m:'팔다', bold:true},
+      {w:'ticket', m:'표', bold:true},
+      {w:'work', m:'작동하다', bold:true}
+    ],
+    keyVoca: [
+      {word:'bottle', phrase:'a bunch of bottles', m:'다량의 병'},
+      {word:'broken', phrase:'these instruments are broken', m:'이 악기들은 고장 났다'},
+      {word:'bucket', phrase:'a bunch of bottles, buckets, and pots', m:'다량의 병, 양동이, 그리고 냄비'},
+      {word:'cost', phrase:'cost money', m:'돈이 든다'},
+      {word:'disappointed', phrase:'She’s disappointed.', m:'그녀는 실망한다.'},
+      {word:'junk', phrase:'just junk', m:'그냥 고물'},
+      {word:'pot', phrase:'a bunch of bottles, buckets, and pots', m:'다량의 병, 양동이, 그리고 냄비'},
+      {word:'sell', phrase:'sell tickets', m:'표를 팔다'},
+      {word:'ticket', phrase:'sell tickets', m:'표를 팔다'},
+      {word:'work', phrase:'don’t work', m:'작동하지 않다'}
+    ],
+    chunk: [
+      {s:'“These instruments [[don’t work]].”', m:'이 악기들은 작동하지 않아.'},
+      {s:'“They [[cost money]]!”', m:'그것들은 돈이 들잖아!'},
+      {s:'“We can [[sell tickets]].”', m:'우리는 표를 팔 수 있어.'},
+      {s:'They find [[a bunch of bottles]], buckets, and pots.', m:'그들은 다량의 병, 양동이, 그리고 냄비를 발견한다.'}
+    ],
+    created: '2026-12-25'
+  };
+}
+
+/* ---------- seed data: B2 Lesson 4 · The Junk Band (Part 2) ---------- */
+function seedB2L4(){
+  return {
+    id: 'b2l4',
+    book: DEFAULT_SEED + ' · B2',
+    no: 4,
+    bookCode: 'B2',
+    title: 'The Junk Band (Part 2)',
+    passage: [
+      'It’s concert night.',
+      'Lots of people [[show up]].',
+      'The band is [[on stage]].',
+      'Rob plays his rice shakers.',
+      'Chick-a, chick-a!',
+      'Mike [[beats on plastic buckets]].',
+      'Boom-boom-bang!',
+      'The bass is a big pot with strings.',
+      'Sarah plucks them.',
+      'Dum-dum-dum!',
+      'The homemade instruments make lively music.',
+      'The crowd claps. They love it!',
+      '“Do they have plans for more concerts?” a man asks.',
+      'The concert is a success.',
+      'There’s [[plenty of money]] for new instruments.'
+    ],
+    dialog: [
+      {who:'A', text:'Do you want to go to a concert this Friday?'},
+      {who:'B', text:'Oh! That classical music concert?'},
+      {who:'A', text:'Yes! They’re going to play violins and pianos.'},
+      {who:'B', text:'I want to go. Let’s get our tickets!'}
+    ],
+    expr: [],
+    vocab: [
+      {w:'band', m:'(음악) 밴드', bold:false},
+      {w:'bass', m:'베이스 기타', bold:true},
+      {w:'beat on', m:'~을 두드리다', bold:true},
+      {w:'clap', m:'박수를 치다', bold:true},
+      {w:'classical music', m:'클래식 음악', bold:false},
+      {w:'crowd', m:'사람들, 군중', bold:true},
+      {w:'homemade', m:'손수 만든', bold:false},
+      {w:'lively', m:'활기 넘치는', bold:false},
+      {w:'plan', m:'계획', bold:false},
+      {w:'plastic', m:'플라스틱', bold:false},
+      {w:'plenty of', m:'충분한, 많은', bold:true},
+      {w:'pluck', m:'퉁기다', bold:true},
+      {w:'rice', m:'쌀', bold:false},
+      {w:'shaker', m:'셰이커', bold:true},
+      {w:'show up', m:'나타나다', bold:true},
+      {w:'stage', m:'무대', bold:true},
+      {w:'string', m:'줄, 끈', bold:true},
+      {w:'success', m:'성공', bold:false}
+    ],
+    keyVoca: [
+      {word:'bass', phrase:'The bass is a big pot with strings.', m:'베이스 기타는 줄이 달린 큰 냄비이다.'},
+      {word:'beat on', phrase:'beats on plastic buckets', m:'플라스틱 양동이들을 두드린다'},
+      {word:'clap', phrase:'The crowd claps.', m:'사람들이 박수를 친다.'},
+      {word:'crowd', phrase:'The crowd claps.', m:'사람들이 박수를 친다.'},
+      {word:'plenty of', phrase:'plenty of money', m:'충분한 돈'},
+      {word:'pluck', phrase:'plucks them', m:'그것들을 퉁긴다'},
+      {word:'shaker', phrase:'rice shakers', m:'쌀 셰이커들'},
+      {word:'show up', phrase:'show up', m:'나타나다'},
+      {word:'stage', phrase:'on stage', m:'무대에'},
+      {word:'string', phrase:'The bass is a big pot with strings.', m:'베이스 기타는 줄이 달린 큰 냄비이다.'}
+    ],
+    chunk: [
+      {s:'Lots of people [[show up]].', m:'많은 사람들이 나타난다.'},
+      {s:'The band is [[on stage]].', m:'밴드가 무대에 있다.'},
+      {s:'Mike [[beats on plastic buckets]].', m:'Mike가 플라스틱 양동이들을 두드린다.'},
+      {s:'There’s [[plenty of money]] for new instruments.', m:'새로운 악기들을 살 충분한 돈이 있다.'}
+    ],
+    created: '2026-12-25'
+  };
+}
+
 /* 기본 내장 레슨 — 앱을 열 때 저장된 기록에 빠진 레슨은 자동으로 합쳐요 */
 function builtinLessons(){
-  return [seedLesson7(), seedLesson8(), seedB1L1(), seedB1L2(), seedB1L3(), seedB1L4(), seedB1L5(), seedB1L6(), seedB1L7(), seedB1L8(), seedB2L1(), seedB2L2()];
+  return [seedLesson7(), seedLesson8(), seedB1L1(), seedB1L2(), seedB1L3(), seedB1L4(), seedB1L5(), seedB1L6(), seedB1L7(), seedB1L8(), seedB2L1(), seedB2L2(), seedB2L3(), seedB2L4()];
 }
 
 /* 저장된 데이터는 그대로 두고, 없는 내장 레슨만 뒤에 덧붙입니다 */
