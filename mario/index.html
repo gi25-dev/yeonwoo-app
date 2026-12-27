@@ -3440,7 +3440,7 @@ function pipeTopStand(){
 function checkPipeEntry(){
   if (!pipeReady || !warp || state !== 'play' || !player) return;
   var p = player;
-  if (p.x + p.w <= warp.x0 || p.x >= warp.x1) return;
+  if (p.x + p.w < warp.x0 - 0.5 || p.x > warp.x1 + 0.5) return;
   if (pipeTopStand() && input.pound) { enterPipe(); return; }
   if (p.y + p.h > warp.topY + 24 && p.y < warp.topY + warp.h + 4) enterPipe();
 }
