@@ -71,6 +71,9 @@ body.hasfire .tbtn.fire{visibility:visible}
 .bestRow{font-size:14px;color:#c9d4ff;margin-bottom:4px}
 .bestRow b{color:#ffd447;font-family:"Courier New",Courier,monospace;font-size:17px}
 .todayPlay{display:inline-block;margin:4px auto 2px;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(159,176,255,.28);color:#c9d4ff;font-size:12px;font-weight:800;letter-spacing:.2px;line-height:1.4}
+.m2Ico{font-size:46px;line-height:1.1;margin:2px 0 2px}
+.m2Note{font-size:13px;color:#ffe9a8;font-weight:800;margin:6px 0 2px}
+.m2Prev{background:#1f4a34;border-color:#ffd447;color:#ffe98a;margin-top:8px}
 .stages{display:flex;gap:8px;margin:12px 0 10px}
 .stageCard{flex:1 1 0;min-width:0;padding:10px 6px;border-radius:13px;background:#2a3472;border:2px solid #3a48a0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff}
 .stageCard.sel{border-color:#ffd447;background:#3b48a8;box-shadow:0 0 0 2px rgba(255,212,71,.25)}
@@ -216,6 +219,7 @@ body.hasfire .tbtn.fire{visibility:visible}
           <button class="stageCard bossCard" data-i="3" type="button"><span class="stNum">1-4</span><span class="stName">쿠파성</span><span class="stMeta" id="stMeta3">도전!</span></button>
         </div>
         <button class="bigBtn" id="btnStart" type="button">게임 시작</button>
+        <button class="subBtn m2Prev" id="btnM2Preview" type="button" hidden>🍄 마리오 대모험 2 (준비중)</button>
         <div class="guide">
           <div><b>PC 키보드</b> ← → 또는 A D 이동 · Space / ↑ / W 점프 · ↓ / S 공중에서 <b>찧기</b> · Z / Shift 불꽃 · P 일시정지</div>
           <div><b>태블릿·폰</b> 왼쪽 ◀ ▶ 이동, 오른쪽 <b>점프</b>·<b>찧기</b> 버튼! 불꽃을 먹으면 <b>불꽃</b> 버튼이 생겨요.</div>
@@ -223,6 +227,7 @@ body.hasfire .tbtn.fire{visibility:visible}
           <div><b>꿀팁</b> 적을 위에서 밟으면 점수! 거북이 등껍질은 차서 굴리세요. 큰 상태에서는 ? 블록 위에서 머리로 치면 벽돌이 깨져요.</div>
           <div><b>몬스터</b> <b>가시돌이</b>는 밟거나 찧으면 아파요 — 불꽃이나 굴린 등껍질로 처치! <b>가시 거북이</b>는 밟으면 가시 등껍질이 돼요 — 그 등껍질은 밟거나 찧으면 아파요! 불꽃이나 굴린 등껍질로 처치! <b>마귀</b>는 마법 탄을 쏘고, 밟기·찧기·불꽃으로 처치! 날개 거북이는 밟으면 날개가 사라져요. 뻐끔플라워는 파이프 옆에 있으면 안 나와요.</div>
           <div><b>슈퍼 스타</b> 가끔 ? 박스에서 반짝이는 별이 톡 튀어나와요! 먹으면 30초 동안 무지개빛 무적으로 닿는 몬스터를 모두 처치(+200)! <b>체크포인트</b> 깃발에 닿으면 목숨이 +1 늘어나요!</div>
+          <div><b>1-4 쿠파성</b> <b>와르르</b>(해골 거북이)는 밟거나 찧으면 뼈 더미로 무너졌다가 약 4초 뒤 다시 일어나요. 불꽃은 잠깐 무너뜨리고, 슈퍼 스타로 부딪치면 완전히 날려 버려요! 빙글빙글 도는 <b>불꽃 막대</b>는 잘 보고 타이밍에 맞춰 통과하세요. <b>보스전</b>에 들어가면 특수 효과는 모두 사라지고 다리 위에 <b>? 블록</b>이 나타나요. 거기서 파이어 플라워·슈퍼 스타를 얻어 <b>쿠파</b>를 물리치세요! 쿠파를 쓰러뜨리면 <b>마리오 대모험 2</b>로 가는 배관이 열려요!</div>
         </div>
       </div>
 
@@ -264,6 +269,21 @@ body.hasfire .tbtn.fire{visibility:visible}
         </div>
       </div>
 
+      <!-- mario adventure 2 (다음 모험 예고) -->
+      <div class="panel" id="pnM2" hidden>
+        <div class="m2Ico">🍄</div>
+        <div class="clrTitle">마리오 대모험 2</div>
+        <div class="clrSub">곧 열려요!</div>
+        <div class="m2Note">연우가 다음 맵을 구상 중이에요 ✨</div>
+        <div class="statBox">
+          <div class="statRow"><span>모은 코인</span><span id="m2Coins">×00</span></div>
+          <div class="statRow"><span>점수</span><span id="m2Score">0</span></div>
+          <div class="statRow"><span>클리어 배지</span><span id="m2Badge">🏆 1-4 쿠파성 클리어!</span></div>
+        </div>
+        <div class="btnRow"><button class="bigBtn" id="btnM2Home" type="button">처음으로</button></div>
+        <div class="btnRow"><button class="subBtn" id="btnM2Stages" type="button">스테이지 선택</button></div>
+      </div>
+
       <!-- game over -->
       <div class="panel" id="pnOver" hidden>
         <div class="clrTitle">게임 오버</div>
@@ -299,17 +319,24 @@ body.hasfire .tbtn.fire{visibility:visible}
 if (('ontouchstart' in window) || (navigator.maxTouchPoints > 0)) {
   document.documentElement.className += ' touch';
 }
-var STAGES_DATA = [{"id": "1-1", "name": "푸른 초원", "theme": "grass", "time": 300, "w": 212, "start": 2, "checkpoint": 98, "flag": 190, "castle": 195, "rows": ["                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "        ooo                                                           ooo                 o?o                  S  S                                                                  S                              ", "            ? ?   B?BMB         B?Bc             B?BB                           BFB?B     SSS       ?BM       SS  SS   ooo                  B?B?B        ooo     ooo  BcB?B         SS                              ", "     ?B                  ?B []        ? []            ?     []             ??           ?       ?B     ?     SSS  SSS      ?        [] ?              ?                      B?    SSS  ??                          ", "                            {}          {}                  {}                                              SSSS  SSSS              {}                                            SSSS                              ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 21, "y": 13}, {"t": "goomba", "x": 24, "y": 13}, {"t": "goomba", "x": 34, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "goomba", "x": 45, "y": 13}, {"t": "goomba", "x": 47, "y": 13}, {"t": "koopa", "x": 56, "y": 13}, {"t": "goomba", "x": 78, "y": 13}, {"t": "goomba", "x": 81, "y": 13}, {"t": "koopa", "x": 86, "y": 13}, {"t": "goomba", "x": 105, "y": 13}, {"t": "goomba", "x": 106, "y": 13}, {"t": "goomba", "x": 125, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "piranha", "x": 132, "y": 11}, {"t": "koopa", "x": 137, "y": 13}, {"t": "para", "x": 145, "y": 13, "red": false}, {"t": "goomba", "x": 147, "y": 13}, {"t": "goomba", "x": 151, "y": 13}, {"t": "spiny", "x": 154, "y": 13}, {"t": "koopa", "x": 157, "y": 13}, {"t": "goomba", "x": 167, "y": 13}, {"t": "goomba", "x": 171, "y": 13}, {"t": "koopa", "x": 175, "y": 13}], "platforms": []}, {"id": "1-2", "name": "별빛 동굴", "theme": "cave", "time": 320, "w": 196, "start": 2, "checkpoint": 80, "flag": 183, "castle": 188, "rows": ["RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "      RR       R        RR           R            RR                R             RR           R            RR            RR                RR               R            RR            RR          ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                  oo?                                                                                                                                               ", "            ooo               ooo            oooo SSSS        ooo                              ooo      ?M?                        oooo                ooooo                   S                    ", "        F ?     B?BcB               oo       SSSS        M            B?BcB                                                  B?B?B                           B?BMB            SS                    ", "     ??                           ? []                     ?       ?        ? B       []      SS     MSS                 [] ?       SS  ?       ?                  ?         SSS                    ", "                                    {}                                                {}                                 {}                                                 SSSS                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 19, "y": 13}, {"t": "goomba", "x": 22, "y": 13}, {"t": "spiny", "x": 24, "y": 13}, {"t": "koopa", "x": 26, "y": 13}, {"t": "piranha", "x": 36, "y": 11}, {"t": "goomba", "x": 41, "y": 13}, {"t": "goomba", "x": 44, "y": 13}, {"t": "spiny", "x": 48, "y": 13}, {"t": "koopa", "x": 55, "y": 13}, {"t": "thorn", "x": 58, "y": 13}, {"t": "para", "x": 68, "y": 13, "red": false}, {"t": "goomba", "x": 74, "y": 13}, {"t": "goomba", "x": 77, "y": 13}, {"t": "spiny", "x": 79, "y": 13}, {"t": "koopa", "x": 82, "y": 13, "red": true}, {"t": "piranha", "x": 86, "y": 11}, {"t": "goomba", "x": 89, "y": 13}, {"t": "spiny", "x": 91, "y": 13}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 117, "y": 13, "red": true}, {"t": "piranha", "x": 121, "y": 11}, {"t": "goomba", "x": 128, "y": 13}, {"t": "goomba", "x": 139, "y": 13}, {"t": "goomba", "x": 142, "y": 13}, {"t": "para", "x": 137, "y": 13, "red": false}, {"t": "koopa", "x": 147, "y": 13}, {"t": "spiny", "x": 149, "y": 13}, {"t": "thorn", "x": 154, "y": 13}, {"t": "goomba", "x": 165, "y": 13}, {"t": "goomba", "x": 168, "y": 13}, {"t": "spiny", "x": 170, "y": 13}], "platforms": [{"x": 29, "y": 11, "w": 2, "ax": "x", "amp": 2.5, "speed": 1.1}, {"x": 61, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.4}, {"x": 97, "y": 10, "w": 2, "ax": "x", "amp": 1.5, "speed": 1.1}]}, {"id": "1-3", "name": "성 앞 하늘다리", "theme": "sky", "time": 320, "w": 208, "start": 2, "checkpoint": 68, "flag": 180, "castle": 185, "rows": ["                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                     oooo                                     oo                                       ooo                                                                      ", "                   ooo         ooo       ooo                             oo                   DD                          ooooo                          oo           ooo    S                                  ", "                        DDDD            M            DDDD         F                       DD                B?BcB                      DDD            M                     SS                                  ", "    ?      DDDDDD  DDD               ?       DDDDDD                  ??     DDDDDDDD  DD                   ?      ?[]    DDDDDDDD  DD                ?      DDDDDDDD       SSS ?                                ", "                                                                                                                   {}                                                     SSSS                                  ", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL"], "enemies": [{"t": "thorn", "x": 20, "y": 11}, {"t": "spiny", "x": 38, "y": 13}, {"t": "goomba", "x": 42, "y": 13}, {"t": "koopa", "x": 47, "y": 11, "red": true}, {"t": "goomba", "x": 71, "y": 13}, {"t": "goomba", "x": 79, "y": 11}, {"t": "koopa", "x": 82, "y": 11}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "piranha", "x": 115, "y": 11}, {"t": "spiny", "x": 117, "y": 13}, {"t": "koopa", "x": 119, "y": 13}, {"t": "goomba", "x": 124, "y": 11}, {"t": "koopa", "x": 127, "y": 11, "red": true}, {"t": "spiny", "x": 148, "y": 13}, {"t": "goomba", "x": 152, "y": 13}, {"t": "goomba", "x": 158, "y": 11}, {"t": "koopa", "x": 161, "y": 11}, {"t": "thorn", "x": 165, "y": 13}, {"t": "para", "x": 168, "y": 13, "red": true}, {"t": "magi", "x": 172, "y": 7, "amp": 20}, {"t": "goomba", "x": 176, "y": 13}, {"t": "spiny", "x": 178, "y": 13}], "platforms": [{"x": 30, "y": 11, "w": 3, "ax": "x", "amp": 2, "speed": 1.2}, {"x": 59, "y": 10, "w": 2, "ax": "y", "amp": 2, "speed": 1.1}, {"x": 98, "y": 10, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.3}, {"x": 140, "y": 11, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.5}]}, {"id": "1-4", "name": "쿠파성", "theme": "castle", "time": 400, "w": 230, "start": 2, "checkpoint": 122, "flag": 229, "castle": 226, "rows": ["                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "       ooo                      oooo                                    oooo                                    oooo   oo                                                                                                             ", "           ?  B?BMB                              B?B?B                            S S             B?BFB                      B?BMB                                                                                                    ", "    ??                ?B              ? []  ?B M                ?                SS SS    []  ??         ?                           ??    []   [] ?   ==============================================                                 ", "                                        {}                                      SSS SSS   {}                                               {}   {}                                                                                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 17, "y": 13}, {"t": "goomba", "x": 20, "y": 13}, {"t": "spiny", "x": 26, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "thorn", "x": 43, "y": 13}, {"t": "goomba", "x": 55, "y": 13}, {"t": "spiny", "x": 58, "y": 13}, {"t": "koopa", "x": 62, "y": 13}, {"t": "magi", "x": 66, "y": 8, "amp": 20}, {"t": "spiny", "x": 88, "y": 13}, {"t": "piranha", "x": 90, "y": 11}, {"t": "goomba", "x": 96, "y": 13}, {"t": "magi", "x": 101, "y": 6, "amp": 26}, {"t": "spiny", "x": 104, "y": 13}, {"t": "koopa", "x": 107, "y": 13}, {"t": "thorn", "x": 120, "y": 13}, {"t": "goomba", "x": 126, "y": 13}, {"t": "spiny", "x": 131, "y": 13}, {"t": "magi", "x": 136, "y": 7, "amp": 22}, {"t": "piranha", "x": 139, "y": 11}, {"t": "koopa", "x": 142, "y": 13}, {"t": "piranha", "x": 144, "y": 11}, {"t": "spiny", "x": 146, "y": 13}, {"t": "goomba", "x": 149, "y": 13}], "platforms": [{"x": 31, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.2}, {"x": 71, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.3}, {"x": 111, "y": 11, "w": 2, "ax": "x", "amp": 2.4, "speed": 1.2}], "boss": {"x": 174, "y": 11, "hp": 5}, "axe": 199, "bridge": [151, 196, 11]}];
+var STAGES_DATA = [{"id": "1-1", "name": "푸른 초원", "theme": "grass", "time": 300, "w": 212, "start": 2, "checkpoint": 98, "flag": 190, "castle": 195, "rows": ["                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "                                                                                                                                                                                                                    ", "        ooo                                                           ooo                 o?o                  S  S                                                                  S                              ", "            ? ?   B?BMB         B?Bc             B?BB                           BFB?B     SSS       ?BM       SS  SS   ooo                  B?B?B        ooo     ooo  BcB?B         SS                              ", "     ?B                  ?B []        ? []            ?     []             ??           ?       ?B     ?     SSS  SSS      ?        [] ?              ?                      B?    SSS  ??                          ", "                            {}          {}                  {}                                              SSSS  SSSS              {}                                            SSSS                              ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 21, "y": 13}, {"t": "goomba", "x": 24, "y": 13}, {"t": "goomba", "x": 34, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "goomba", "x": 45, "y": 13}, {"t": "goomba", "x": 47, "y": 13}, {"t": "koopa", "x": 56, "y": 13}, {"t": "goomba", "x": 78, "y": 13}, {"t": "goomba", "x": 81, "y": 13}, {"t": "koopa", "x": 86, "y": 13}, {"t": "goomba", "x": 105, "y": 13}, {"t": "goomba", "x": 106, "y": 13}, {"t": "goomba", "x": 125, "y": 13}, {"t": "goomba", "x": 128, "y": 13}, {"t": "piranha", "x": 132, "y": 11}, {"t": "koopa", "x": 137, "y": 13}, {"t": "para", "x": 145, "y": 13, "red": false}, {"t": "goomba", "x": 147, "y": 13}, {"t": "goomba", "x": 151, "y": 13}, {"t": "spiny", "x": 154, "y": 13}, {"t": "koopa", "x": 157, "y": 13}, {"t": "goomba", "x": 167, "y": 13}, {"t": "goomba", "x": 171, "y": 13}, {"t": "koopa", "x": 175, "y": 13}], "platforms": [], "firebars": []}, {"id": "1-2", "name": "별빛 동굴", "theme": "cave", "time": 320, "w": 196, "start": 2, "checkpoint": 80, "flag": 183, "castle": 188, "rows": ["RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR", "      RR       R        RR           R            RR                R             RR           R            RR            RR                RR               R            RR            RR          ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                                                                                                                                                                    ", "                                                  oo?                                                                                                                                               ", "            ooo               ooo            oooo SSSS        ooo                              ooo      ?M?                        oooo                ooooo                   S                    ", "        F ?     B?BcB               oo       SSSS        M            B?BcB                                                  B?B?B                           B?BMB            SS                    ", "     ??                           ? []                     ?       ?        ? B       []      SS     MSS                 [] ?       SS  ?       ?                  ?         SSS                    ", "                                    {}                                                {}                                 {}                                                 SSSS                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXX     XXXXXXXXXXXXXXXXXXXXXXXXXXX       XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX    XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "goomba", "x": 19, "y": 13}, {"t": "goomba", "x": 22, "y": 13}, {"t": "spiny", "x": 24, "y": 13}, {"t": "koopa", "x": 26, "y": 13}, {"t": "piranha", "x": 36, "y": 11}, {"t": "goomba", "x": 41, "y": 13}, {"t": "goomba", "x": 44, "y": 13}, {"t": "spiny", "x": 48, "y": 13}, {"t": "koopa", "x": 55, "y": 13}, {"t": "thorn", "x": 58, "y": 13}, {"t": "para", "x": 68, "y": 13, "red": false}, {"t": "goomba", "x": 74, "y": 13}, {"t": "goomba", "x": 77, "y": 13}, {"t": "spiny", "x": 79, "y": 13}, {"t": "koopa", "x": 82, "y": 13, "red": true}, {"t": "piranha", "x": 86, "y": 11}, {"t": "goomba", "x": 89, "y": 13}, {"t": "spiny", "x": 91, "y": 13}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "koopa", "x": 117, "y": 13, "red": true}, {"t": "piranha", "x": 121, "y": 11}, {"t": "goomba", "x": 128, "y": 13}, {"t": "goomba", "x": 139, "y": 13}, {"t": "goomba", "x": 142, "y": 13}, {"t": "para", "x": 137, "y": 13, "red": false}, {"t": "koopa", "x": 147, "y": 13}, {"t": "spiny", "x": 149, "y": 13}, {"t": "thorn", "x": 154, "y": 13}, {"t": "goomba", "x": 165, "y": 13}, {"t": "goomba", "x": 168, "y": 13}, {"t": "spiny", "x": 170, "y": 13}], "platforms": [{"x": 29, "y": 11, "w": 2, "ax": "x", "amp": 2.5, "speed": 1.1}, {"x": 61, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.4}, {"x": 97, "y": 10, "w": 2, "ax": "x", "amp": 1.5, "speed": 1.1}], "firebars": []}, {"id": "1-3", "name": "성 앞 하늘다리", "theme": "sky", "time": 320, "w": 208, "start": 2, "checkpoint": 68, "flag": 180, "castle": 185, "rows": ["                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                                                                                                                                                                                ", "                                                     oooo                                     oo                                       ooo                                                                      ", "                   ooo         ooo       ooo                             oo                   DD                          ooooo                          oo           ooo    S                                  ", "                        DDDD            M            DDDD         F                       DD                B?BcB                      DDD            M                     SS                                  ", "    ?      DDDDDD  DDD               ?       DDDDDD                  ??     DDDDDDDD  DD                   ?      ?[]    DDDDDDDD  DD                ?      DDDDDDDD       SSS ?                                ", "                                                                                                                   {}                                                     SSSS                                  ", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL", "XXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLL"], "enemies": [{"t": "thorn", "x": 20, "y": 11}, {"t": "spiny", "x": 38, "y": 13}, {"t": "goomba", "x": 42, "y": 13}, {"t": "koopa", "x": 47, "y": 11, "red": true}, {"t": "goomba", "x": 71, "y": 13}, {"t": "goomba", "x": 79, "y": 11}, {"t": "koopa", "x": 82, "y": 11}, {"t": "goomba", "x": 110, "y": 13}, {"t": "goomba", "x": 113, "y": 13}, {"t": "piranha", "x": 115, "y": 11}, {"t": "spiny", "x": 117, "y": 13}, {"t": "koopa", "x": 119, "y": 13}, {"t": "goomba", "x": 124, "y": 11}, {"t": "koopa", "x": 127, "y": 11, "red": true}, {"t": "spiny", "x": 148, "y": 13}, {"t": "goomba", "x": 152, "y": 13}, {"t": "goomba", "x": 158, "y": 11}, {"t": "koopa", "x": 161, "y": 11}, {"t": "thorn", "x": 165, "y": 13}, {"t": "para", "x": 168, "y": 13, "red": true}, {"t": "magi", "x": 172, "y": 7, "amp": 20}, {"t": "goomba", "x": 176, "y": 13}, {"t": "spiny", "x": 178, "y": 13}], "platforms": [{"x": 30, "y": 11, "w": 3, "ax": "x", "amp": 2, "speed": 1.2}, {"x": 59, "y": 10, "w": 2, "ax": "y", "amp": 2, "speed": 1.1}, {"x": 98, "y": 10, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.3}, {"x": 140, "y": 11, "w": 3, "ax": "x", "amp": 2.5, "speed": 1.5}], "firebars": []}, {"id": "1-4", "name": "쿠파성", "theme": "castle", "time": 400, "w": 230, "start": 2, "checkpoint": 122, "flag": 229, "castle": 226, "rows": ["                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                                                                      ", "                                                                                                                                                                                              W                                       ", "       ooo                      oooo                                    oooo                                    oooo   oo                                                                                                             ", "           ?  B?BMB         W                    B?B?B      W                     S S        W    B?BFB                      B?BMB       W                                                                                            ", "    ??                ?B              ? []  ?B M                ?                SS SS    []  ??         ?                           ??    []   [] ?   ==============================================                                 ", "                                        {}                                      SSS SSS   {}                                               {}   {}                                                                                    ", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"], "enemies": [{"t": "dry", "x": 9, "y": 13}, {"t": "goomba", "x": 17, "y": 13}, {"t": "goomba", "x": 20, "y": 13}, {"t": "dry", "x": 23, "y": 13}, {"t": "spiny", "x": 26, "y": 13}, {"t": "piranha", "x": 40, "y": 11}, {"t": "thorn", "x": 43, "y": 13}, {"t": "dry", "x": 51, "y": 13}, {"t": "goomba", "x": 55, "y": 13}, {"t": "spiny", "x": 58, "y": 13}, {"t": "koopa", "x": 62, "y": 13}, {"t": "magi", "x": 66, "y": 8, "amp": 20}, {"t": "dry", "x": 68, "y": 13}, {"t": "dry", "x": 78, "y": 13}, {"t": "spiny", "x": 88, "y": 13}, {"t": "piranha", "x": 90, "y": 11}, {"t": "goomba", "x": 96, "y": 13}, {"t": "magi", "x": 101, "y": 6, "amp": 26}, {"t": "spiny", "x": 104, "y": 13}, {"t": "koopa", "x": 107, "y": 13}, {"t": "dry", "x": 109, "y": 13}, {"t": "thorn", "x": 120, "y": 13}, {"t": "goomba", "x": 126, "y": 13}, {"t": "spiny", "x": 131, "y": 13}, {"t": "magi", "x": 136, "y": 7, "amp": 22}, {"t": "dry", "x": 135, "y": 13}, {"t": "piranha", "x": 139, "y": 11}, {"t": "dry", "x": 142, "y": 13}, {"t": "piranha", "x": 144, "y": 11}, {"t": "spiny", "x": 146, "y": 13}, {"t": "goomba", "x": 149, "y": 13}], "platforms": [{"x": 31, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.2}, {"x": 71, "y": 11, "w": 2, "ax": "x", "amp": 3, "speed": 1.3}, {"x": 111, "y": 11, "w": 2, "ax": "x", "amp": 2.4, "speed": 1.2}], "firebars": [{"x": 28, "y": 10, "len": 5, "speed": 92, "phase": 0}, {"x": 60, "y": 10, "len": 5, "speed": -96, "phase": 30}, {"x": 93, "y": 10, "len": 5, "speed": 100, "phase": 0}, {"x": 137, "y": 10, "len": 5, "speed": 100, "phase": 180}, {"x": 190, "y": 8, "len": 5, "speed": -94, "phase": 90}], "boss": {"x": 174, "y": 11, "hp": 7}, "axe": 199, "bridge": [151, 196, 11]}];
 
 var TILE = 16, ROWS = 15, WORLD_H = 240;
 var GRAV = 640, JUMP_V = -275, JUMP_CUT = -215, MAX_FALL = 310, MAX_RUN = 116, ACC = 900, TURN_ACC = 2300, AIR_ACC = 560, AIR_TURN_ACC = 1100, FRIC = 3200, AIR_FRIC = 620, COYOTE_T = 0.09, JUMP_BUF = 0.12;
 var ENEMY_SPEED = 30, SHELL_SPEED = 215;
 var PARA_HOP = -186, PIR_H = 20, PIR_RISE = 54, PIR_DOWN = 62;
 var POUND_HANG = 0.08, POUND_V = 520, POUND_GRAV = 2600, POUND_MAX = 780, POUND_R = 44, POUND_GRACE = 0.24, POUND_HOP = -200;
-var MAGI_BOLT = 88, BOSS_HP = 5;
+var MAGI_BOLT = 88, BOSS_HP = 7;
 var STAR_TIME = 30.0, STAR_WARN = 4.0, STAR_CHANCE = 0.10, STAR_SPEED = 46, STAR_HOP = -190;
 var POUND_CD = 2.0, MAX_LIVES = 9;
 var BOSS_W = 40, BOSS_H = 44, BOSS_DRAW = 48;
+/* --- v7: 와르르 · 불꽃 막대 · 보스전 ? 블록 · 쿠파주니어 · 마리오 대모험 2 배관 --- */
+var DRY_REVIVE = 4.0, DRY_FIRE_REVIVE = 2.2, DRY_SHAKE = 0.9;
+var FIREBAR_SPACE = 13, FIREBAR_HIT = 5;
+var BOSS_BLOCK_REGEN = 11.0, STAR_BOSS_DMG = 3, STAR_BOSS_CD = 1.2;
+var BOSS_BLOCKS = [{ tx: 152, ty: 8, kind: 'flower' }, { tx: 153, ty: 8, kind: 'flower' }, { tx: 154, ty: 8, kind: 'roll' }];
+var BOSS_X0_OFF = 6, BOSS_X1_OFF = 8;
+var WARP_C0 = 203, WARP_C1 = 205, WARP_R0 = 10, WARP_R1 = 12;
 var BUMP_DUR = 0.18;
 var STORE_KEY = 'yeonwoo-mario-v1';
 var FLOOR_Y = 13 * TILE;
@@ -793,7 +820,20 @@ var AudioSys = (function(){
     starAppear: function(){ var ns = [784, 988, 1175, 1568, 1976, 2093]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.05, 0.14, 'triangle', 0.13); note(1319, 0.06, 0.2, 'sine', 0.08); },
     star: function(){ var ns = [523, 659, 784, 1047, 1319, 1568, 2093, 1568, 2093, 2637]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.05, 0.13, 'pulse', 0.12); for (var j = 0; j < 6; j++) note(ns[j] * 0.5, j * 0.05, 0.11, 'square', 0.06); },
     starTick: function(){ note(1046, 0, 0.05, 'square', 0.085); },
-    starEnd: function(){ var ns = [1568, 1319, 1047, 784]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.06, 0.12, 'triangle', 0.11); }
+    starEnd: function(){ var ns = [1568, 1319, 1047, 784]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.06, 0.12, 'triangle', 0.11); },
+    dryDown: function(){ noise(0, 0.16, 0.22); note(210, 0, 0.08, 'square', 0.14, 120); note(140, 0.07, 0.1, 'square', 0.13, 80); },
+    dryUp: function(){ note(180, 0, 0.07, 'square', 0.13, 320); noise(0.02, 0.1, 0.12); note(520, 0.08, 0.08, 'triangle', 0.1); },
+    dryRattle: function(){ for (var i = 0; i < 5; i++) note(300 + (i % 2) * 180, i * 0.045, 0.035, 'square', 0.07); noise(0.05, 0.12, 0.06); },
+    bossStart: function(){ note(98, 0, 0.5, 'sawtooth', 0.2, 65); note(196, 0, 0.34, 'square', 0.11, 130); noise(0, 0.3, 0.18); note(392, 0.24, 0.18, 'square', 0.1); note(311, 0.42, 0.32, 'square', 0.12); },
+    starBreak: function(){ var ns = [1568, 1319, 1047, 784, 523]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.04, 0.07, 'square', 0.1); noise(0, 0.12, 0.12); },
+    blockSpawn: function(){ note(660, 0, 0.06, 'square', 0.11); note(880, 0.07, 0.07, 'square', 0.11); note(1175, 0.15, 0.1, 'square', 0.11); },
+    blockRegen: function(){ note(880, 0, 0.05, 'triangle', 0.09); note(1175, 0.06, 0.09, 'triangle', 0.09); },
+    bossDefeat: function(){ var ns = [523, 659, 784, 1047, 1319, 1568]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.07, 0.16, 'square', 0.14); },
+    jrLand: function(){ note(140, 0, 0.1, 'square', 0.16, 70); noise(0, 0.1, 0.14); },
+    jrCry: function(){ note(880, 0, 0.16, 'triangle', 0.14, 620); note(660, 0.18, 0.3, 'square', 0.12, 440); note(740, 0.5, 0.24, 'triangle', 0.12, 520); },
+    jrCry2: function(){ note(784, 0, 0.12, 'triangle', 0.12, 560); note(988, 0.14, 0.22, 'square', 0.1, 660); },
+    pipeAppear: function(){ var ns = [392, 523, 659, 784, 1047]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.06, 0.14, 'square', 0.12); },
+    pipe: function(){ note(520, 0, 0.3, 'square', 0.14, 130); note(260, 0.12, 0.5, 'triangle', 0.14, 90); noise(0.1, 0.3, 0.1); }
   };
   function play(name){
     if (!enabled) return;
@@ -845,7 +885,7 @@ var AudioSys = (function(){
 
 /* ============================ dom ============================ */
 var stageEl = $('stage'), cv = $('cv'), mctx = cv.getContext('2d');
-var overlay = $('overlay'), pnTitle = $('pnTitle'), pnPause = $('pnPause'), pnClear = $('pnClear'), pnOver = $('pnOver');
+var overlay = $('overlay'), pnTitle = $('pnTitle'), pnPause = $('pnPause'), pnClear = $('pnClear'), pnOver = $('pnOver'), pnM2 = $('pnM2');
 var hScore = $('hScore'), hCoins = $('hCoins'), hLives = $('hLives'), hWorld = $('hWorld'), hTime = $('hTime'), hBest = $('hBest');
 var btnSound = $('btnSound'), btnPause = $('btnPause');
 var buf = document.createElement('canvas'), bx = buf.getContext('2d');
@@ -861,6 +901,9 @@ var level = null, staticCv = null, sctx = null;
 var player = null;
 var bumps = {}, items = [], fireballs = [], particles = [], pops = [], platforms = [], enemies = [], bolts = [];
 var boss = null, axe = null, collapse = null, bossClearT = 0, shakeT = 0;
+var fireBars = [], bossFight = { started: false }, blockTimers = {}, blockFx = {}, toast = null, axePopT = 0;
+var jr = null, jrT = 0, jrSkipT = 0;
+var warp = null, pipeReady = false, pipeT = 0;
 var flagDrop = 0, flagStartY = 0, flagBonus = 0, clearPhase = '', clearT = 0, deathT = 0, timeAcc = 0, timeVal = 300, poleCX = 0;
 var checkpointX = -1, checkpointHit = false, cpY = 0;
 var fireCd = 0, clearConfetti = false;
@@ -1653,6 +1696,106 @@ var STAR_B = [
 'ZZZZZ......ZZZZZ'
 ];
 
+/* --- v7: 와르르 (해골 거북이 Dry Bones) 16x16 — 하얀 해골·붉은 눈·노란/회색 등껍질 --- */
+var DRY_A = [
+'................',
+'.....WWWWW......',
+'...WWWWWWWWW....',
+'..WWWWWWWWWWW...',
+'..WWkkkWWWWWW...',
+'..WWkRkWWWWWW...',
+'..WWkkkWWWWWY...',
+'.WWWWWWWWWWYyY..',
+'.WwWwWwWwWWgYYg.',
+'..WWWWWWWgYyyYg.',
+'...WWWWWWWgGGGg.',
+'....WW..WW.gGg..',
+'....WW..WW..g...',
+'...WWW..WWW.....',
+'..WWWW..WWWW....',
+'................'
+];
+var DRY_B = [
+'................',
+'.....WWWWW......',
+'...WWWWWWWWW....',
+'..WWWWWWWWWWW...',
+'..WWkkkWWWWWW...',
+'..WWkRkWWWWWW...',
+'..WWkkkWWWWWY...',
+'.WWWWWWWWWWYyY..',
+'.WwWwWwWwWWgYYg.',
+'..WWWWWWWgYyyYg.',
+'...WWWWWWWgGGGg.',
+'....WW..WW.gGg..',
+'...WW....WW.....',
+'..WWW....WWW....',
+'..WW......WW....',
+'................'
+];
+/* --- 와르르 뼈 더미 (무너진 상태) --- */
+var DRY_PILE = [
+'................',
+'......WWWW......',
+'....WWWWWWWW....',
+'...WWkRkWWWWgG..',
+'..WWWWWWWWWWYYg.',
+'.WwWwWwWwWWWYyg.',
+'..WWWWWWWWWWgGg.',
+'...WW..WW..gGg..',
+'..WWW..WWW......',
+'................'
+];
+/* --- v7: 쿠파주니어 (Bowser Jr.) 22x22 — 초록 껍질·하얀 턱받이·빨간 입·귀여운 뿔, 우는 두 프레임 --- */
+var JR_A = [
+'......................',
+'......OOOo............',
+'.....OOOOo............',
+'....ooOOOo............',
+'...HHPPPPP...HH.......',
+'..HHHPPPPPPP.Hhh......',
+'..HPPPPPPPPP.Hhh......',
+'..PPBBPPPPPPPPPP......',
+'.PPPBBEEPPPPPPPPgg....',
+'.PPPpETEEPPPPPPgLLg...',
+'.PPPpEEEEPPPPPgLLLLG..',
+'.PPllPPPPPPPPPGLGGGGG.',
+'.PPPPPPPlppllPGDGGGGG.',
+'..PPKKKKKKKPPPGDGGGGG.',
+'..PKKWKWKWKKPGGDDGGGG.',
+'.ppWWWWWWWWWppGDDGGGG.',
+'.pWWWRRRRRWWWpGGDDGGG.',
+'.pWWWRWWWRWWWp.GGDGG..',
+'.pwwWWWWWWWwwp..DD....',
+'..ppwwwwwwwpp.........',
+'..ppp.....ppp.........',
+'..CCCC....CCCC........'
+];
+var JR_B = [
+'......................',
+'......OOOo............',
+'.....OOOOo............',
+'....ooOOOo............',
+'...HHPPPPP...HH.......',
+'..HHHPPPPPPP.Hhh......',
+'..HPPPPPPPPP.Hhh......',
+'..PPBPPBPPPPPPP.......',
+'.PPPBBPBBPPPPPPPgg....',
+'.PPPpEppEPPPPPPPgLLg..',
+'.PPpAEAAEPPPPPPPgLLLG.',
+'.PPllPPPPPPPPPpGLGGGGG',
+'.PPPPPPPlppllPGDGGGGG.',
+'..PPKKKKKKKPPPGDGGGGG.',
+'..PKKKKKKKKKPPGGDDGGGG',
+'.ppWWWWWWWWWppGDDGGGG.',
+'.pWWWRRRRRWWWpGGDDGGG.',
+'.pWWWRRRRRWWWp.GGDGG..',
+'.pwwWWWWWWWwwp..DD....',
+'..ppwwwwwwwpp.........',
+'..ppp.....ppp.........',
+'..CCCC....CCCC........'
+];
+
 function makeSprite(rows, pal){
   var c = mkCv(rows[0].length, rows.length), g = c.getContext('2d');
   for (var y = 0; y < rows.length; y++) {
@@ -1682,6 +1825,8 @@ var SPR = (function(){
   var TP = { O:'#2a1238', Y:'#f8d95c', W:'#ffffff', K:'#2a1207', G:'#8a3ad0', L:'#c890ff', D:'#4a1a78', V:'#fff6d0', S:'#d8c8ff', F:'#ff9a2a', C:'#ffb84a' };
   var ST = { Z:'#a86200', Y:'#ffe14a', W:'#fff6b8', K:'#4a2408' };
   var AX = { W:'#dfe4f0', S:'#8a94ac', R:'#8a5a2a', r:'#5a3616' };
+  var DP = { W:'#f8f5ea', w:'#c6c2d4', k:'#141018', R:'#ff3b4e', Y:'#e8c84a', y:'#fff08a', G:'#7a7e98', g:'#a4aac4' };
+  var JP = { K:'#1a1218', P:'#f7ad3c', p:'#d8841c', l:'#ffd47a', H:'#fff4d8', h:'#c9cfe0', E:'#ffffff', T:'#1a1014', B:'#7a2a10', W:'#ffffff', w:'#ccd6e8', R:'#e2342a', r:'#9c1a16', G:'#3fae3c', L:'#7ee06a', D:'#1e6a28', O:'#ff7a2a', o:'#c94e12', C:'#ffe066', A:'#8fe0ff' };
   function set(rowsList, pal){
     return { idle: makeSprite(rowsList[0], pal), walkA: makeSprite(rowsList[1], pal), walkB: makeSprite(rowsList[2], pal), jump: makeSprite(rowsList[3], pal) };
   }
@@ -1700,6 +1845,8 @@ var SPR = (function(){
     magiA: makeSprite(MAGI_A, MG), magiB: makeSprite(MAGI_B, MG),
     thornA: makeSprite(THORN_A, TP), thornB: makeSprite(THORN_B, TP), thornShell: makeSprite(THORN_SHELL, TP),
     starA: makeSprite(STAR_A, ST), starB: makeSprite(STAR_B, ST),
+    dryA: makeSprite(DRY_A, DP), dryB: makeSprite(DRY_B, DP), dryPile: makeSprite(DRY_PILE, DP),
+    jrCry: makeSprite(JR_A, JP), jrSad: makeSprite(JR_B, JP),
     bowser: makeSprite(BOWSER_A, BS2), bowserB: makeSprite(BOWSER_B, BS2), axe: makeSprite(AXE, AX)
   };
 })();
@@ -1832,11 +1979,60 @@ function buildTiles(theme){
   px(brg, 2, 6, 1, 2, '#9a6a34'); px(brg, 8, 8, 1, 2, '#9a6a34'); px(brg, 13, 6, 1, 2, '#9a6a34');
   px(brg, 0, 13, 2, 3, '#3a2210'); px(brg, 14, 13, 2, 3, '#3a2210');
   t.bridge = br;
+  // ---- v7: fire bar anchor block (iron block with glowing core)
+  var fb = mkCv(16, 16), fg = fb.getContext('2d');
+  px(fg, 0, 0, 16, 16, '#1a1420'); px(fg, 1, 1, 14, 14, '#3a3244'); px(fg, 1, 1, 14, 2, '#5c5478'); px(fg, 1, 1, 2, 13, '#5c5478');
+  px(fg, 13, 3, 2, 11, '#221c2a'); px(fg, 1, 13, 14, 2, '#221c2a');
+  px(fg, 3, 3, 2, 2, '#ffd447'); px(fg, 11, 3, 2, 2, '#ffd447'); px(fg, 3, 11, 2, 2, '#ffd447'); px(fg, 11, 11, 2, 2, '#ffd447');
+  px(fg, 5, 5, 6, 6, '#a83a10'); px(fg, 6, 6, 4, 4, '#ff7a1a'); px(fg, 7, 7, 2, 2, '#ffe066');
+  t.fbar = fb;
+  // ---- v7: golden-green warp pipe tiles (3 wide x 3 tall) — '마리오 대모험 2' 연결 배관
+  function warpTile(col, row){
+    var c = mkCv(16, 16), w = c.getContext('2d');
+    var left = col === 0, right = col === 2, mid = col === 1;
+    if (row === 0) {
+      px(w, 0, 0, 16, 13, '#ffd447');
+      px(w, 0, 0, 16, 2, '#fff6b0');
+      px(w, 0, 10, 16, 3, '#7a5a00');
+      if (left) { px(w, 0, 2, 2, 8, '#fff6b0'); px(w, 0, 9, 3, 4, '#b8860b'); }
+      if (right) { px(w, 13, 2, 3, 11, '#b8860b'); px(w, 14, 2, 1, 6, '#fff6b0'); }
+      if (mid) {
+        w.save(); w.translate(8, 4.5); w.scale(1, 0.3); w.beginPath(); w.arc(0, 0, 16, 0, 6.29); w.restore();
+        w.fillStyle = '#0b2414'; w.fill();
+        w.save(); w.translate(8, 4.5); w.scale(1, 0.2); w.beginPath(); w.arc(0, 0, 12, 0, 6.29); w.restore();
+        w.fillStyle = '#1f7a34'; w.fill();
+        px(w, 3, 4, 4, 1, '#7dff8e'); px(w, 9, 5, 4, 1, '#3fbf52');
+      }
+      if (left) { px(w, 4, 13, 12, 3, '#2fa83a'); px(w, 4, 13, 2, 3, '#5ee06a'); px(w, 3, 13, 1, 3, '#b8860b'); }
+      else if (right) { px(w, 0, 13, 12, 3, '#2fa83a'); px(w, 8, 13, 4, 3, '#1e7a2e'); px(w, 12, 13, 1, 3, '#b8860b'); }
+      else { px(w, 0, 13, 16, 3, '#2fa83a'); px(w, 0, 13, 2, 3, '#5ee06a'); px(w, 12, 13, 4, 3, '#257f33'); }
+    } else if (left) {
+      px(w, 4, 0, 12, 16, '#2fa83a');
+      px(w, 3, 0, 2, 16, '#b8860b'); px(w, 3, 0, 1, 16, '#ffe07a');
+      px(w, 6, 0, 2, 16, '#8ff08a'); px(w, 5, 0, 1, 16, '#5ee06a');
+      if (row === 2) px(w, 4, 14, 12, 2, '#14521f');
+    } else if (right) {
+      px(w, 0, 0, 12, 16, '#2fa83a');
+      px(w, 8, 0, 4, 16, '#1e7a2e');
+      px(w, 11, 0, 2, 16, '#b8860b'); px(w, 12, 0, 1, 16, '#ffe07a');
+      if (row === 2) px(w, 0, 14, 12, 2, '#14521f');
+    } else {
+      px(w, 0, 0, 16, 16, '#2fa83a');
+      px(w, 0, 0, 2, 16, '#5ee06a');
+      px(w, 5, 0, 3, 16, '#4fd45a');
+      px(w, 12, 0, 4, 16, '#257f33');
+      if (row === 2) px(w, 0, 14, 16, 2, '#14521f');
+    }
+    return c;
+  }
+  t.warpP = warpTile(0, 0); t.warpI = warpTile(1, 0); t.warpJ = warpTile(2, 0);
+  t.warpU = warpTile(0, 1); t.warpN = warpTile(1, 1); t.warpV = warpTile(2, 1);
+  t.warpUB = warpTile(0, 2); t.warpNB = warpTile(1, 2); t.warpVB = warpTile(2, 2);
   return t;
 }
 
 /* ============================ level helpers ============================ */
-var SOLID_CHARS = 'XSRBc?MFQ[]{}=';
+var SOLID_CHARS = 'XSRBc?MFQW[]{}=' + 'PIJUNV';
 function isSolid(ch){ return ch !== ' ' && SOLID_CHARS.indexOf(ch) >= 0; }
 function isOneWay(ch){ return ch === 'D'; }
 function tileAt(tx, ty){
@@ -1869,6 +2065,13 @@ function paintTile(g, ch, tx, ty, px0, py0){
   else if (ch === ']') g.drawImage(T.pipeTR, px0, py0);
   else if (ch === '{') g.drawImage(T.pipeBL, px0, py0);
   else if (ch === '}') g.drawImage(T.pipeBR, px0, py0);
+  else if (ch === 'W') g.drawImage(T.fbar, px0, py0);
+  else if (ch === 'P') g.drawImage(T.warpP, px0, py0);
+  else if (ch === 'I') g.drawImage(T.warpI, px0, py0);
+  else if (ch === 'J') g.drawImage(T.warpJ, px0, py0);
+  else if (ch === 'U') g.drawImage(ty === WARP_R1 ? T.warpUB : T.warpU, px0, py0);
+  else if (ch === 'N') g.drawImage(ty === WARP_R1 ? T.warpNB : T.warpN, px0, py0);
+  else if (ch === 'V') g.drawImage(ty === WARP_R1 ? T.warpVB : T.warpV, px0, py0);
 }
 function drawTileTo(g, tx, ty){
   g.clearRect(tx * TILE, ty * TILE, TILE, TILE);
@@ -1944,7 +2147,7 @@ function mkEnemy(spec, idx){
   var h = spec.t === 'goomba' ? 12 : (spec.t === 'spiny' ? 13 : 16), w = 12;
   return {
     t: isPara ? 'koopa' : spec.t, x: spec.x * TILE + 2, y: spec.y * TILE - h, w: w, h: h,
-    vx: 0, vy: 0, dir: -1, speed: spec.t === 'goomba' ? ENEMY_SPEED : (spec.t === 'spiny' ? ENEMY_SPEED + 4 : (spec.t === 'thorn' ? ENEMY_SPEED - 6 : ENEMY_SPEED - 2)),
+    vx: 0, vy: 0, dir: -1, speed: spec.t === 'goomba' ? ENEMY_SPEED : (spec.t === 'spiny' ? ENEMY_SPEED + 4 : (spec.t === 'thorn' ? ENEMY_SPEED - 6 : (spec.t === 'dry' ? ENEMY_SPEED - 4 : ENEMY_SPEED - 2))),
     state: 'walk', timer: 0, grace: 0, onGround: false, active: false, dead: false, hitWall: 0, anim: idx * 0.37,
     wing: isPara, red: !!spec.red
   };
@@ -1972,12 +2175,21 @@ function initLevel(stageIdx, checkpointCol){
     platforms.push({ x0: p.x * TILE, y0: p.y * TILE, w: p.w * TILE, h: 8, ax: p.ax, amp: p.amp * TILE, speed: p.speed * TILE, t: 0, x: p.x * TILE, y: p.y * TILE, dx: 0, dy: 0 });
   }
   items = []; fireballs = []; particles = []; pops = []; bolts = [];
+  fireBars = [];
+  var fbs = st.firebars || [];
+  for (var fi = 0; fi < fbs.length; fi++) {
+    var f0 = fbs[fi];
+    fireBars.push({ cx: f0.x * TILE + 8, cy: f0.y * TILE + 8, len: f0.len || 5, spd: (f0.speed || 100) * Math.PI / 180, ang: (f0.phase || 0) * Math.PI / 180, on: true });
+  }
+  bossFight = { started: false };
+  blockTimers = {}; blockFx = {}; toast = null; axePopT = 0;
+  jr = null; jrT = 0; jrSkipT = 0; warp = null; pipeReady = false; pipeT = 0;
   boss = null; axe = null; collapse = null; bossClearT = 0; shakeT = 0;
   if (st.boss) {
     var bs = st.boss;
     boss = { x: bs.x * TILE, y: bs.y * TILE - BOSS_H, w: BOSS_W, h: BOSS_H, baseY: bs.y * TILE - BOSS_H, dir: -1, hp: bs.hp || BOSS_HP, maxHp: bs.hp || BOSS_HP,
-             vy: 0, onGround: true, jumpT: 1.8, fireT: 1.3, breath: 0, anim: 0, flash: 0, state: 'fight', x0: bs.x * TILE, x1: bs.x * TILE, y0: bs.y * TILE };
-    boss.x0 = (st.bridge[0] + 2) * TILE; boss.x1 = (st.bridge[1] - 1) * TILE - boss.w;
+             vy: 0, onGround: true, jumpT: 1.8, fireT: 1.3, breath: 0, anim: 0, flash: 0, starCd: 0, state: 'fight', x0: bs.x * TILE, x1: bs.x * TILE, y0: bs.y * TILE };
+    boss.x0 = (st.bridge[0] + BOSS_X0_OFF) * TILE; boss.x1 = (st.bridge[1] - BOSS_X1_OFF) * TILE - boss.w;
     if (boss.x < boss.x0) boss.x = boss.x0; if (boss.x > boss.x1) boss.x = boss.x1;
     axe = { tx: st.axe, x: st.axe * TILE + 1, y: groundRowAt(st.axe) * TILE - 16, w: 14, h: 16, taken: false, t: 0 };
     collapse = { active: false, t: 0, x0: st.bridge[0], x1: st.bridge[1], row: st.bridge[2], next: st.bridge[0] };
@@ -2032,7 +2244,7 @@ function addCoin(){
 }
 function popup(x, y, text){ pops.push({ x: x, y: y, text: text, t: 0 }); }
 function setFireClass(){
-  var on = (state !== 'title' && state !== 'gameover' && player && player.size === 2);
+  var on = ((state === 'play' || state === 'pause') && player && player.size === 2);
   if (document.body.classList) document.body.classList.toggle('hasfire', !!on);
   else document.body.className = on ? 'hasfire' : '';
 }
@@ -2058,7 +2270,7 @@ function updateParticles(dt){
     var p = particles[i];
     p.life -= dt;
     if (p.life <= 0) { particles.splice(i, 1); continue; }
-    if (p.type === 'debris') p.vy += 520 * dt;
+    if (p.type === 'debris' || p.type === 'bone') p.vy += 520 * dt;
     else if (p.type === 'plank') p.vy += 420 * dt;
     else if (p.type === 'spark') p.vx *= 0.94, p.vy *= 0.94;
     p.x += p.vx * dt; p.y += p.vy * dt;
@@ -2118,9 +2330,118 @@ function killEnemiesOn(tx, ty){
     }
   }
 }
+/* ============================ v7: boss blocks / fire bars / dry bones ============================ */
+function bossBlockByTile(tx, ty){
+  for (var i = 0; i < BOSS_BLOCKS.length; i++) { if (BOSS_BLOCKS[i].tx === tx && BOSS_BLOCKS[i].ty === ty) return BOSS_BLOCKS[i]; }
+  return null;
+}
+function bossBlockHit(tx, ty){
+  if (!bossFight.started) return false;
+  var b = bossBlockByTile(tx, ty);
+  if (!b) return false;
+  if (tileAt(tx, ty) !== '?') return false;
+  var kind = b.kind;
+  if (kind === 'roll') kind = (Math.random() < 0.5) ? 'star' : 'flower';
+  setTile(tx, ty, 'Q'); startBump(tx, ty);
+  spawnItem(tx, ty, kind);
+  blockTimers[tx + ',' + ty] = 0;
+  blockFx[tx + ',' + ty] = { flash: 0.35 };
+  popup(tx * TILE + 8, ty * TILE - 6, kind === 'star' ? '스타!' : '파이어!');
+  return true;
+}
+function updateBossBlocks(dt){
+  for (var key in blockFx) {
+    if (!blockFx.hasOwnProperty(key)) continue;
+    var fx = blockFx[key];
+    if (fx.drop > 0) fx.drop -= dt; if (fx.flash > 0) fx.flash -= dt;
+    if (!(fx.drop > 0) && !(fx.flash > 0)) delete blockFx[key];
+  }
+  if (!bossFight.started || !boss) return;
+  for (var i = 0; i < BOSS_BLOCKS.length; i++) {
+    var b = BOSS_BLOCKS[i], bkey = b.tx + ',' + b.ty;
+    if (boss.state !== 'fight') continue;
+    if (tileAt(b.tx, b.ty) === 'Q') {
+      blockTimers[bkey] = (blockTimers[bkey] || 0) + dt;
+      if (blockTimers[bkey] >= BOSS_BLOCK_REGEN) {
+        setTile(b.tx, b.ty, '?');
+        blockTimers[bkey] = 0;
+        blockFx[bkey] = { flash: 0.45 };
+        AudioSys.play('blockRegen');
+        sparkle(b.tx * TILE + 8, b.ty * TILE + 8);
+        popup(b.tx * TILE + 8, b.ty * TILE - 4, '?');
+      }
+    } else if (tileAt(b.tx, b.ty) === '?') {
+      blockTimers[bkey] = 0;
+    }
+  }
+}
+function startBossFight(){
+  if (bossFight.started) return;
+  bossFight.started = true;
+  var p = player;
+  var hadStar = p.star > 0, hadFire = p.size === 2;
+  p.star = 0; p.starT = 0;
+  if (p.size === 2) p.size = 1;       // 파이어 -> 일반 큰 마리오로 내려간다
+  fireballs = []; items = [];          // 남아 있던 불꽃·아이템도 모두 정리
+  setFireClass();
+  for (var i = 0; i < 16; i++) {
+    var a = i / 16 * Math.PI * 2;
+    particles.push({ x: p.x + p.w / 2, y: p.y + p.h / 2, vx: Math.cos(a) * (40 + (i % 3) * 22), vy: Math.sin(a) * (40 + (i % 4) * 16) - 20, life: 0.6, max: 0.6, type: 'spark', col: hadFire ? (i % 2 ? '#ff8a2a' : '#ffe066') : (i % 2 ? '#ffffff' : STAR_COLS[i % STAR_COLS.length]) });
+  }
+  sparkle(p.x + p.w / 2, p.y + p.h / 2);
+  shakeT = 0.3;
+  AudioSys.play('bossStart');
+  if (hadStar || hadFire) AudioSys.play('starBreak');
+  toast = { text: '보스전 시작! 특수 효과 해제!', sub: '? 블록으로 파이어·스타를 얻어 쿠파를 이겨요!', t: 0, dur: 3.4 };
+  popup(p.x + p.w / 2, p.y - 10, hadStar || hadFire ? '특수 효과 해제!' : '보스전 시작!');
+  for (var k = 0; k < BOSS_BLOCKS.length; k++) {
+    var b = BOSS_BLOCKS[k];
+    setTile(b.tx, b.ty, '?');
+    blockFx[b.tx + ',' + b.ty] = { drop: 0.45, flash: 0.45 };
+    blockTimers[b.tx + ',' + b.ty] = 0;
+  }
+  AudioSys.play('blockSpawn');
+}
+function updateFireBars(dt){
+  for (var i = 0; i < fireBars.length; i++) {
+    var fb = fireBars[i];
+    if (!fb.on) continue;
+    fb.ang += fb.spd * dt;
+    if (state === 'play' && player && player.inv <= 0) {
+      for (var k = 1; k <= fb.len; k++) {
+        var r = k * FIREBAR_SPACE;
+        var bx = fb.cx + Math.cos(fb.ang) * r, by = fb.cy + Math.sin(fb.ang) * r;
+        var qx = clampNum(bx, player.x, player.x + player.w), qy = clampNum(by, player.y, player.y + player.h);
+        var ddx = bx - qx, ddy = by - qy;
+        if (ddx * ddx + ddy * ddy < FIREBAR_HIT * FIREBAR_HIT) {
+          hurtPlayer({ x: bx - 6, y: by - 6, w: 12, h: 12 });
+          if (state !== 'play') return;
+          break;
+        }
+      }
+    }
+  }
+}
+function dryCollapse(e, dur){
+  if (e.state !== 'walk') return;
+  e.state = 'pile';
+  e.timer = dur || DRY_REVIVE;
+  e.dir = 0; e.vx = 0; e.grace = 0.3;
+  for (var i = 0; i < 6; i++) particles.push({ x: e.x + 3 + (i % 3) * 3, y: e.y + 5 + Math.floor(i / 3) * 5, vx: (i % 2 ? 1 : -1) * (28 + i * 7), vy: -70 - (i % 3) * 28, life: 0.55, max: 0.55, type: 'bone', col: i % 2 ? '#f8f5ea' : '#c6c2d4', sz: 2 });
+  puff(e.x + 6, e.y + 12);
+  AudioSys.play('dryDown');
+}
+function dryRevive(e){
+  e.state = 'walk'; e.grace = 0.5; e.timer = 0;
+  e.dir = (player && (player.x + player.w / 2) < (e.x + e.w / 2)) ? -1 : 1;
+  AudioSys.play('dryUp');
+  puff(e.x + 6, e.y + 10);
+  if (player && aabb(player, e)) { player.y = e.y - player.h - 0.5; player.vy = -170; player.onGround = false; player.jumping = false; }
+}
+
 function bumpBlock(tx, ty){
   var ch = tileAt(tx, ty);
-  if (ch === '?') { setTile(tx, ty, 'Q'); startBump(tx, ty); if (!starRoll(tx, ty)) coinPop(tx, ty); }
+  if (ch === '?') { if (bossBlockHit(tx, ty)) return; setTile(tx, ty, 'Q'); startBump(tx, ty); if (!starRoll(tx, ty)) coinPop(tx, ty); }
   else if (ch === 'c') { setTile(tx, ty, 'Q'); startBump(tx, ty); if (!starRoll(tx, ty)) coinPop(tx, ty); }
   else if (ch === 'F') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, 'flower'); }
   else if (ch === 'M') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, player.size === 0 ? 'mush' : 'flower'); }
@@ -2263,6 +2584,7 @@ function startPound(hopV){
 function requestPound(){
   var p = player;
   if (!p || state !== 'play' || p.pound !== 0) return;
+  if (pipeReady && pipeTopStand()) { enterPipe(); return; }
   if (poundCd > 0) { input.poundQueued = 0; return; }
   if (!p.onGround) startPound(0);
   else startPound(POUND_HOP);
@@ -2275,7 +2597,7 @@ function poundKill(e){
 }
 function poundBlock(tx, ty){
   var ch = tileAt(tx, ty);
-  if (ch === '?') { setTile(tx, ty, 'Q'); startBump(tx, ty); if (!starRoll(tx, ty)) coinPop(tx, ty); }
+  if (ch === '?') { if (bossBlockHit(tx, ty)) return; setTile(tx, ty, 'Q'); startBump(tx, ty); if (!starRoll(tx, ty)) coinPop(tx, ty); }
   else if (ch === 'c') { setTile(tx, ty, 'Q'); startBump(tx, ty); if (!starRoll(tx, ty)) coinPop(tx, ty); }
   else if (ch === 'F') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, 'flower'); }
   else if (ch === 'M') { setTile(tx, ty, 'Q'); startBump(tx, ty); spawnItem(tx, ty, player.size === 0 ? 'mush' : 'flower'); }
@@ -2315,7 +2637,9 @@ function poundLand(){
     var ex = e.x + e.w / 2, ey = e.y + e.h;
     var dx = Math.abs(ex - cx);
     if (dx <= POUND_R && Math.abs(ey - cy) <= 28) {
-      if (e.t === 'thorn') {
+      if (e.t === 'dry') {
+        if (e.state === 'walk') { dryCollapse(e, DRY_REVIVE); addScore(100, e.x + 6, e.y - 2); }
+      } else if (e.t === 'thorn') {
         // 가시 거북이는 찧기 충격파로 등껍질 상태가 된다 (이미 등껍질이면 그대로)
         if (e.state === 'walk') { thornToShell(e); e.grace = 0.3; addScore(100, e.x + 6, e.y - 2); AudioSys.play('stomp'); puff(e.x + 6, e.y + 4); }
       } else poundKill(e);
@@ -2439,8 +2763,20 @@ function collideEnemies(){
     if (!aabb(p, e)) continue;
     // 0) 슈퍼 스타 무적: 닿기만 해도 마리오는 안 다치고 몬스터가 튕겨 나가 처치(+200)
     if (p.star > 0) { starKill(e); continue; }
+    // 0.5) 와르르: 뼈 더미로 무너져 있는 동안은 안전하게 지나갈 수 있다 (갓 일어난 직후는 잠깐 무해)
+    if (e.t === 'dry' && (e.state !== 'walk' || e.grace > 0)) continue;
     // 1) 찧기 최우선: 내리꽂는 중이거나 착지 직후 충격파 프레임이면 일반 몬스터는 무조건 처치 (역피격 없음)
     if (p.pound === 2 || p.poundGrace > 0) {
+      if (e.t === 'dry') {
+        if (p.pound === 2) {
+          p.y = e.y - p.h - 0.5;
+          p.pound = 0; p.poundT = 0; p.vy = -130; p.onGround = false; p.jumping = false;
+          p.poundGrace = POUND_GRACE;
+        }
+        dryCollapse(e, DRY_REVIVE);
+        addScore(100, e.x + 6, e.y - 2);
+        continue;
+      }
       if (e.t === 'spiny') { hurtPlayer(e); continue; }
       if (e.t === 'thorn' && e.state === 'shell') { if (e.grace > 0) continue; hurtPlayer(e); continue; }
       if (e.t === 'thorn') {
@@ -2471,6 +2807,10 @@ function collideEnemies(){
       } else if (e.t === 'magi') {
         e.state = 'flip'; e.vy = -200; e.vx = 0;
         stompBounce(); addScore(300, e.x + 6, e.y - 2); AudioSys.play('stomp'); puff(e.x + 6, e.y + 4);
+      } else if (e.t === 'dry') {
+        // 밟으면 뼈 더미로 무너진다 — 잠시 후 다시 일어난다
+        dryCollapse(e, DRY_REVIVE);
+        stompBounce(); addScore(100, e.x + 6, e.y - 2);
       } else if (e.t === 'thorn') {
         if (e.state === 'walk') {
           // 걷고 있을 때 밟으면 가시 돋은 등껍질로 변신!
@@ -2740,6 +3080,18 @@ function updateEnemies(dt){
     if (e.x > cam.x + viewW + 300) continue;
     if (e.grace > 0) e.grace -= dt;
     e.anim += dt;
+    if (e.t === 'dry') {
+      if (e.state === 'pile') {
+        e.timer -= dt;
+        if (e.timer <= DRY_SHAKE) { e.state = 'shake'; AudioSys.play('dryRattle'); }
+        continue;
+      }
+      if (e.state === 'shake') {
+        e.timer -= dt;
+        if (e.timer <= 0) dryRevive(e);
+        continue;
+      }
+    }
     if (e.state === 'walk') e.vx = e.dir * e.speed;
     else if (e.state === 'shellmove') e.vx = e.dir * SHELL_SPEED;
     else e.vx = 0;
@@ -2853,7 +3205,15 @@ function updateFireballs(dt){
       var e = enemies[j];
       if (e.dead || !e.active || e.state === 'squash' || e.state === 'flip') continue;
       if (e.t === 'piranha' && (e.state === 'hidden' || e.p < 7)) continue;
+      if (e.t === 'dry' && e.state !== 'walk') continue;
       if (aabb(f, e)) {
+        if (e.t === 'dry') {
+          // 와르르는 불꽃에 잠시만 무너진다 (완전히 죽지 않음)
+          dryCollapse(e, DRY_FIRE_REVIVE);
+          popup(e.x + 6, e.y - 6, '덜컥!');
+          puff(f.x + 4, f.y + 4);
+          hit = true; break;
+        }
         e.state = 'flip'; e.vy = -180; e.vx = signOf(f.vx) * 40;
         addScore(e.t === 'magi' ? 300 : 200, e.x + 6, e.y - 4); AudioSys.play('kick'); puff(e.x + 6, e.y + 4);
         hit = true; break;
@@ -2879,29 +3239,56 @@ function updateBolts(dt){
     }
   }
 }
-function damageBoss(){
+function damageBoss(dmg, srcLabel){
   if (!boss || boss.state !== 'fight') return;
-  boss.hp--; boss.flash = 0.32;
-  AudioSys.play('bossHit'); puff(boss.x + 10, boss.y + 12);
-  popup(boss.x + boss.w / 2, boss.y - 4, '쿵!');
-  if (boss.hp <= 0) defeatBoss('fire');
+  dmg = dmg || 1;
+  boss.hp -= dmg;
+  if (boss.hp < 0) boss.hp = 0;
+  boss.flash = 0.34;
+  // 넉백: 마리오 반대 방향으로 밀려난다
+  var away = (player && (player.x + player.w / 2) < (boss.x + boss.w / 2)) ? 1 : -1;
+  boss.x += away * (dmg >= 2 ? 14 : 7);
+  if (boss.x < boss.x0) boss.x = boss.x0;
+  if (boss.x > boss.x1) boss.x = boss.x1;
+  AudioSys.play('bossHit');
+  puff(boss.x + 10, boss.y + 12); puff(boss.x + boss.w - 8, boss.y + 14);
+  popup(boss.x + boss.w / 2, boss.y - 4, dmg >= 2 ? '쾅!' : '쿵!');
+  if (boss.hp <= 0) defeatBoss(srcLabel || 'fire');
 }
 function defeatBoss(reason){
   if (!boss || boss.state !== 'fight') return;
   if (axe) axe.taken = true;
   AudioSys.musicStop();
+  for (var i = 0; i < fireBars.length; i++) fireBars[i].on = false;
+  bolts = []; fireballs = [];
   boss.state = 'fall'; boss.vy = -70; boss.breath = 0;
-  if (collapse) { collapse.active = true; collapse.t = 0; collapse.next = collapse.x0; }
+  if (collapse) collapse.active = false;
   state = 'bossclear'; bossClearT = 0; shakeT = 0.4;
-  player.vx = 0; player.vy = 0; player.pound = 0;
-  AudioSys.play(reason === 'axe' ? 'axe' : 'bossFall');
+  player.vx = 0; player.vy = 0; player.pound = 0; player.star = 0; player.starT = 0;
+  jr = null; jrT = 0; warp = null; pipeReady = false;
   AudioSys.play('bossFall');
-  popup(boss.x + boss.w / 2, boss.y - 6, reason === 'axe' ? '다리가 무너진다!' : '쿠파 격파!');
+  AudioSys.play('bossDefeat');
+  popup(boss.x + boss.w / 2, boss.y - 6, '쿠파 격파!');
+  toast = { text: '쿠파 격파!', sub: '용암 속으로 떨어진 쿠파...', t: 0, dur: 1.8 };
+  if (level.stage.boss) awardBossClear();
+}
+function awardBossClear(){
+  var st = level.stage;
+  var timeBonus = Math.max(0, Math.floor(timeVal)) * 50;
+  flagBonus = 5000;
+  run.score += flagBonus + timeBonus;
+  if (run.score > save.best) save.best = run.score;
+  if (!save.stageBest[st.id] || run.score > save.stageBest[st.id]) save.stageBest[st.id] = run.score;
+  save.cleared[st.id] = true;
+  writeSave();
+  updateHudAll();
+  return timeBonus;
 }
 function updateBoss(dt){
   if (!boss) return;
   boss.anim += dt;
   if (boss.flash > 0) boss.flash -= dt;
+  if (boss.starCd > 0) boss.starCd -= dt;
   if (state !== 'play' || boss.state !== 'fight') return;
   var p = player;
   var pcx = p.x + p.w / 2, bcx = boss.x + boss.w / 2;
@@ -2928,8 +3315,23 @@ function updateBoss(dt){
     var bx0 = boss.dir > 0 ? boss.x + boss.w - 6 : boss.x - 6;
     bolts.push({ kind: 'boss', x: bx0, y: boss.y + Math.round(boss.h * 0.42), w: 12, h: 8, vx: boss.dir * 112, vy: 0, life: 3.4, t: 0 });
   }
-  if (state === 'play' && aabb(p, boss)) hurtPlayer(boss);
-  if (axe && !axe.taken && state === 'play' && aabb(p, axe)) defeatBoss('axe');
+  if (state === 'play' && aabb(p, boss)) {
+    if (p.star > 0) {
+      // 슈퍼 스타 무적: 몸통으로 부딪치면 큰 대미지(3) — 별이 끝나기 전에 3번 부딪히면 격파!
+      if (boss.starCd <= 0) {
+        boss.starCd = STAR_BOSS_CD;
+        p.vx = -boss.dir * 150; p.vy = -170; p.onGround = false; p.jumping = false;
+        shakeT = 0.24;
+        damageBoss(STAR_BOSS_DMG, 'star');
+      }
+    } else hurtPlayer(boss);
+  }
+  if (axe && !axe.taken && state === 'play' && aabb(p, axe)) {
+    if (boss.state === 'fight' && boss.hp > 0) {
+      // 도끼는 쿠파를 이기기 전까지 잠겨 있다 — 파이어 플라워/스타로 쿠파를 물리쳐야 열린다
+      if (axePopT <= 0) { popup(axe.x + 4, axe.y - 8, '파이어·스타로 먼저!'); AudioSys.play('bump'); axePopT = 1.5; }
+    } else defeatBoss('axe');
+  }
 }
 function updateBossClear(dt){
   bossClearT += dt;
@@ -2961,14 +3363,130 @@ function updateBossClear(dt){
     }
     if (boss.y > WORLD_H + 40) boss.dead = true;
   }
-  if (bossClearT > 2.3) {
-    bossClearT = 0;
-    state = 'clear';
-    finishClear();
+  if (bossClearT > 1.7) startJrScene();
+}
+/* ---------- v7: 쿠파주니어 "안 돼, 아빠!" 컷신 ---------- */
+function jrGroundY(){
+  var st = level.stage;
+  if (st && st.bridge) return st.bridge[2] * TILE;
+  return 176;
+}
+function startJrScene(){
+  if (state !== 'bossclear') return;
+  state = 'jrscene'; jrT = 0;
+  var gy = jrGroundY();
+  var jx = boss ? boss.x + boss.w / 2 : 174 * TILE;
+  if (jx < 158 * TILE) jx = 158 * TILE;
+  jr = { x: jx, feetY: gy - 84, vy: -30, landed: false, landT: 0, bubble: '안 돼, 아빠!', bubbleT: 0, cried: false };
+  toast = null;
+  AudioSys.play('jrCry');
+}
+function updateJrScene(dt){
+  jrT += dt;
+  if (!jr) return;
+  var gy = jrGroundY();
+  if (!jr.landed) {
+    jr.vy += 560 * dt; jr.feetY += jr.vy * dt;
+    if (jr.feetY >= gy) {
+      jr.feetY = gy; jr.landed = true; jr.landT = jrT; jr.bubbleT = 0;
+      shakeT = 0.2;
+      AudioSys.play('jrLand');
+      puff(jr.x - 8, gy - 2); puff(jr.x + 8, gy - 2); puff(jr.x, gy - 4);
+    }
+  } else {
+    jr.bubbleT += dt;
+    if (jr.bubbleT > 0.25 && !jr.cried) { jr.cried = true; AudioSys.play('jrCry2'); }
+    if (jr.bubbleT > 0.2 && jr.bubbleT < 2.8 && Math.random() < dt * 7) {
+      particles.push({ x: jr.x - 8 + Math.random() * 4, y: gy - 50 + Math.random() * 26, vx: -24 - Math.random() * 26, vy: 20 + Math.random() * 20, life: 0.5, max: 0.5, type: 'spark', col: Math.random() < 0.5 ? '#8fe0ff' : '#c8f2ff' });
+    }
   }
+  if (jr.landed && jrT >= jr.landT + 3.6) proceedToPipe();
+}
+function trySkipJr(){
+  if (state !== 'jrscene' || !jr || !jr.landed) return;
+  if (jrT < jr.landT + 0.7) return;
+  proceedToPipe();
+}
+/* ---------- v7: 마리오 대모험 2로 가는 배관 ---------- */
+function proceedToPipe(){
+  if (state !== 'jrscene' && state !== 'bossclear') return;
+  jr = null;
+  if (!warp) {
+    warp = { c0: WARP_C0, c1: WARP_C1, r0: WARP_R0, r1: WARP_R1, x0: WARP_C0 * TILE, x1: (WARP_C1 + 1) * TILE, topY: WARP_R0 * TILE, h: (WARP_R1 - WARP_R0 + 1) * TILE };
+    for (var r = warp.r0; r <= warp.r1; r++) {
+      for (var c = warp.c0; c <= warp.c1; c++) {
+        var ch;
+        if (r === warp.r0) ch = (c === warp.c0) ? 'P' : (c === warp.c1 ? 'J' : 'I');
+        else ch = (c === warp.c0) ? 'U' : (c === warp.c1 ? 'V' : 'N');
+        setTile(c, r, ch);
+      }
+    }
+    for (var i = 0; i < 14; i++) {
+      particles.push({ x: warp.x0 + Math.random() * (warp.x1 - warp.x0), y: warp.topY + Math.random() * warp.h, vx: (Math.random() - 0.5) * 70, vy: -40 - Math.random() * 80, life: 0.7, max: 0.7, type: 'spark', col: (i % 2) ? '#ffe066' : '#8cff7a' });
+    }
+    AudioSys.play('pipeAppear');
+  }
+  state = 'play'; pipeReady = true; pipeT = 0;
+  toast = { text: '배관이 열렸어요!', sub: '배관 위에서 ↓(찧기)! 또는 배관으로 걸어가요', t: 0, dur: 3.8 };
+  hideOverlay();
+  setFireClass();
+  AudioSys.musicStart(level.stage.theme);
+}
+function pipeTopStand(){
+  if (!warp || !player) return false;
+  var p = player;
+  return p.onGround && Math.abs((p.y + p.h) - warp.topY) <= 2.5 && p.x + p.w > warp.x0 + 6 && p.x < warp.x1 - 6;
+}
+function checkPipeEntry(){
+  if (!pipeReady || !warp || state !== 'play' || !player) return;
+  var p = player;
+  if (p.x + p.w <= warp.x0 || p.x >= warp.x1) return;
+  if (pipeTopStand() && input.pound) { enterPipe(); return; }
+  if (p.y + p.h > warp.topY + 24 && p.y < warp.topY + warp.h + 4) enterPipe();
+}
+function enterPipe(){
+  if (state !== 'play' || !pipeReady || !warp) return;
+  state = 'pipein'; pipeT = 0;
+  var p = player;
+  p.vx = 0; p.vy = 0; p.pound = 0; p.poundT = 0; p.poundGrace = 0;
+  p.x = warp.x0 + (warp.x1 - warp.x0) / 2 - p.w / 2;
+  p.y = warp.topY - p.h;
+  p.onGround = true; p.plat = null;
+  toast = null;
+  AudioSys.play('pipe');
+  AudioSys.musicStop();
+}
+function updatePipeIn(dt){
+  pipeT += dt;
+  if (player) player.y += 30 * dt;
+  if (pipeT > 1.15) openM2(false);
+}
+function openM2(fromTitle){
+  var coins, score, badge;
+  if (fromTitle) {
+    score = Math.max(save.stageBest['1-4'] || 0, save.best || 0);
+    coins = '—';
+  } else {
+    score = run.score;
+    coins = '×' + pad0(run.coins, 2);
+  }
+  badge = save.cleared['1-4'] ? '🏆 1-4 쿠파성 클리어!' : '—';
+  $('m2Coins').textContent = coins;
+  $('m2Score').textContent = '' + score;
+  $('m2Badge').textContent = badge;
+  state = 'm2';
+  clearConfetti = false;
+  showPanel('m2');
+  AudioSys.musicStop();
+  setFireClass();
 }
 function updateCamera(dt){
-  var target = player.x + player.w / 2 - viewW * 0.42;
+  var target;
+  if ((state === 'bossclear' || state === 'jrscene') && boss) {
+    target = (jr ? jr.x : boss.x + boss.w / 2) - viewW * 0.5;
+  } else {
+    target = player.x + player.w / 2 - viewW * 0.42;
+  }
   if (target < 0) target = 0;
   var maxX = level.w * TILE - viewW; if (maxX < 0) maxX = 0;
   if (target > maxX) target = maxX;
@@ -2977,7 +3495,9 @@ function updateCamera(dt){
   if (cam.x > maxX) cam.x = maxX;
 }
 function update(dt){
-  if (state === 'play') {
+  if (toast) { toast.t += dt; if (toast.t >= toast.dur) toast = null; }
+  if (axePopT > 0) axePopT -= dt;
+  if (state === 'play' && !pipeReady) {
     timeAcc += dt;
     while (timeAcc >= 1) {
       timeAcc -= 1; timeVal -= 1;
@@ -2991,9 +3511,17 @@ function update(dt){
     if (state === 'bossclear') updateBossClear(dt);
     else if (state === 'clearwalk') updateFlag(dt);
     else updatePlayer(dt);
+    // 보스전 구간(다리)에 들어서는 순간: 특수 효과 해제 + 다리 위 ? 블록 등장
+    if (state === 'play' && level.stage.boss && !bossFight.started && player.x + player.w >= level.stage.bridge[0] * TILE + 2) startBossFight();
     if (state !== 'dying') { updateEnemies(dt); updateItems(dt); updateFireballs(dt); updateBolts(dt); }
     if (state === 'play' || state === 'dying') updateBoss(dt);
+    if (state === 'play') { updateFireBars(dt); updateBossBlocks(dt); if (pipeReady) checkPipeEntry(); }
     updateCamera(dt);
+  } else if (state === 'jrscene') {
+    updateJrScene(dt);
+    updateCamera(dt);
+  } else if (state === 'pipein') {
+    updatePipeIn(dt);
   }
   if (shakeT > 0) shakeT -= dt;
   updateParticles(dt);
@@ -3310,17 +3838,65 @@ function drawBackground(g){
     var a0 = Math.floor(ao / perA) - 1;
     for (var ai = a0; ai < a0 + Math.ceil(W / perA) + 3; ai++) {
       var axc = ai * perA - ao + 30;
-      // arch window
-      g2.fillStyle = '#0d050e';
-      g2.beginPath(); g2.moveTo(axc + 26, gy - 20); g2.lineTo(axc + 26, gy - 96); g2.quadraticCurveTo(axc + 50, gy - 128, axc + 74, gy - 96); g2.lineTo(axc + 74, gy - 20); g2.closePath(); g2.fill();
-      // eerie glow inside the window
-      g2.fillStyle = 'rgba(140,30,54,0.55)';
-      g2.beginPath(); g2.moveTo(axc + 32, gy - 24); g2.lineTo(axc + 32, gy - 92); g2.quadraticCurveTo(axc + 50, gy - 116, axc + 68, gy - 92); g2.lineTo(axc + 68, gy - 24); g2.closePath(); g2.fill();
-      // mullions
-      g2.fillStyle = '#1c0c1c'; g2.fillRect(axc + 48, gy - 112, 3, 90); g2.fillRect(axc + 26, gy - 62, 48, 3);
-      // arch stone frame
-      g2.strokeStyle = '#3e1c36'; g2.lineWidth = 4;
-      g2.beginPath(); g2.moveTo(axc + 24, gy - 18); g2.lineTo(axc + 24, gy - 97); g2.quadraticCurveTo(axc + 50, gy - 132, axc + 76, gy - 97); g2.lineTo(axc + 76, gy - 18); g2.stroke();
+      var par = ((ai % 2) + 2) % 2;
+      if (par === 0) {
+        /* v7: 큰 스테인드글라스 창문 — 보석빛 유리 조각 + 황금 별 문양 + 석조 창틀 */
+        var sx0 = axc + 22, sw2 = 88, sy0 = gy - 160, sy1 = gy - 20, sArch = sy0 + 48;
+        g2.fillStyle = '#150912';
+        g2.beginPath();
+        g2.moveTo(sx0 - 6, sy1); g2.lineTo(sx0 - 6, sArch);
+        g2.quadraticCurveTo(sx0 - 4, sy0 + 12, sx0 + sw2 / 2, sy0 - 8);
+        g2.quadraticCurveTo(sx0 + sw2 + 4, sy0 + 12, sx0 + sw2 + 6, sArch);
+        g2.lineTo(sx0 + sw2 + 6, sy1); g2.closePath(); g2.fill();
+        g2.save();
+        g2.beginPath();
+        g2.moveTo(sx0, sy1); g2.lineTo(sx0, sArch);
+        g2.quadraticCurveTo(sx0 + 2, sy0 + 14, sx0 + sw2 / 2, sy0);
+        g2.quadraticCurveTo(sx0 + sw2 - 2, sy0 + 14, sx0 + sw2, sArch);
+        g2.lineTo(sx0 + sw2, sy1); g2.closePath();
+        g2.clip();
+        var paneCols = ['#c8203c', '#2a4fd0', '#f0a81c', '#1f9a52', '#8a2ec8', '#2a4fd0', '#c8203c', '#f0a81c'];
+        var pcols = 4, prows = 8;
+        var ppw = sw2 / pcols, pph = (sy1 - sy0) / prows;
+        for (var pr = 0; pr < prows; pr++) for (var pc = 0; pc < pcols; pc++) {
+          g2.fillStyle = paneCols[(((pr * 3 + pc * 2 + ai) % paneCols.length) + paneCols.length) % paneCols.length];
+          g2.fillRect(sx0 + pc * ppw, sy0 + pr * pph, ppw + 0.5, pph + 0.5);
+          g2.fillStyle = 'rgba(255,255,255,0.10)';
+          g2.fillRect(sx0 + pc * ppw + 3, sy0 + pr * pph + 2, ppw - 10, 2);
+        }
+        var ecx2 = sx0 + sw2 / 2, ecy2 = sy0 + 74;
+        g2.fillStyle = 'rgba(255,226,110,0.95)';
+        g2.beginPath();
+        for (var sp = 0; sp < 10; sp++) {
+          var sa = -Math.PI / 2 + sp * Math.PI / 5, sr = (sp % 2 === 0) ? 22 : 9;
+          if (sp === 0) g2.moveTo(ecx2 + Math.cos(sa) * sr, ecy2 + Math.sin(sa) * sr); else g2.lineTo(ecx2 + Math.cos(sa) * sr, ecy2 + Math.sin(sa) * sr);
+        }
+        g2.closePath(); g2.fill();
+        g2.fillStyle = 'rgba(200,32,60,0.95)'; g2.beginPath(); g2.arc(ecx2, ecy2, 5, 0, 6.29); g2.fill();
+        g2.fillStyle = '#140a12';
+        for (var lc = 1; lc < pcols; lc++) g2.fillRect(sx0 + lc * ppw - 1, sy0, 2, sy1 - sy0);
+        for (var lr = 1; lr < prows; lr++) g2.fillRect(sx0, sy0 + lr * pph - 1, sw2, 2);
+        g2.fillStyle = 'rgba(255,240,200,' + (0.09 + 0.07 * Math.sin(now * 1.7 + ai * 1.3)).toFixed(2) + ')';
+        g2.fillRect(sx0, sy0, sw2 / 2, sy1 - sy0);
+        g2.restore();
+        g2.fillStyle = '#1c0c1c'; g2.fillRect(sx0 + sw2 / 2 - 2, sy0 + 12, 4, sy1 - sy0 - 12);
+        g2.fillRect(sx0 - 1, sy0 + 98, sw2 + 2, 4);
+        g2.fillStyle = '#3e1c36'; g2.fillRect(sx0 - 10, sy1, sw2 + 20, 5);
+        g2.fillStyle = 'rgba(255,214,150,0.06)';
+        g2.beginPath(); g2.moveTo(sx0 + 12, sy1); g2.lineTo(sx0 + sw2 - 12, sy1); g2.lineTo(sx0 + sw2 + 26, gy + 26); g2.lineTo(sx0 - 34, gy + 26); g2.closePath(); g2.fill();
+      } else {
+        // arch window
+        g2.fillStyle = '#0d050e';
+        g2.beginPath(); g2.moveTo(axc + 26, gy - 20); g2.lineTo(axc + 26, gy - 96); g2.quadraticCurveTo(axc + 50, gy - 128, axc + 74, gy - 96); g2.lineTo(axc + 74, gy - 20); g2.closePath(); g2.fill();
+        // eerie glow inside the window
+        g2.fillStyle = 'rgba(140,30,54,0.55)';
+        g2.beginPath(); g2.moveTo(axc + 32, gy - 24); g2.lineTo(axc + 32, gy - 92); g2.quadraticCurveTo(axc + 50, gy - 116, axc + 68, gy - 92); g2.lineTo(axc + 68, gy - 24); g2.closePath(); g2.fill();
+        // mullions
+        g2.fillStyle = '#1c0c1c'; g2.fillRect(axc + 48, gy - 112, 3, 90); g2.fillRect(axc + 26, gy - 62, 48, 3);
+        // arch stone frame
+        g2.strokeStyle = '#3e1c36'; g2.lineWidth = 4;
+        g2.beginPath(); g2.moveTo(axc + 24, gy - 18); g2.lineTo(axc + 24, gy - 97); g2.quadraticCurveTo(axc + 50, gy - 132, axc + 76, gy - 97); g2.lineTo(axc + 76, gy - 18); g2.stroke();
+      }
       // column
       var cgp = g2.createLinearGradient(axc - 4, 0, axc + 10, 0);
       cgp.addColorStop(0, '#3a1a32'); cgp.addColorStop(0.45, '#5a2e4c'); cgp.addColorStop(1, '#2a1024');
@@ -3348,6 +3924,66 @@ function drawBackground(g){
       g2.beginPath(); g2.moveTo(tx2 - 1, ty2 + 1); g2.quadraticCurveTo(tx2 - 1, ty2 - 3, tx2, ty2 - 5); g2.quadraticCurveTo(tx2 + 2, ty2 - 3, tx2 + 2, ty2 + 1); g2.closePath(); g2.fill();
       // spark
       if (Math.floor(now * 6 + ti) % 2) px(g2, tx2 + 1, ty2 - 16 - (Math.floor(now * 9 + ti * 3) % 8), 1, 1, '#ffd447');
+    }
+    // v7: royal crimson & gold banners (parallax 0.42)
+    var bo = cam.x * 0.42, perB = 152;
+    var b0 = Math.floor(bo / perB) - 1;
+    for (var bi = b0; bi < b0 + Math.ceil(W / perB) + 3; bi++) {
+      var bxc = bi * perB - bo + 44;
+      var bTop = 8 + ((((bi % 2) + 2) % 2) === 0 ? 0 : 14);
+      var bLen = 74 + ((((bi % 3) + 3) % 3) * 10);
+      var sway = Math.sin(now * 1.6 + bi * 1.9) * 2.2;
+      var bwid = 26;
+      g2.fillStyle = '#6a4a10'; g2.fillRect(bxc - bwid / 2 - 4, bTop, bwid + 8, 3);
+      g2.fillStyle = '#ffd447'; g2.fillRect(bxc - bwid / 2 - 5, bTop, 3, 3); g2.fillRect(bxc + bwid / 2 + 2, bTop, 3, 3);
+      g2.fillStyle = '#b0162e';
+      g2.beginPath();
+      g2.moveTo(bxc - bwid / 2, bTop + 3);
+      g2.lineTo(bxc + bwid / 2, bTop + 3);
+      g2.lineTo(bxc + bwid / 2 + sway, bTop + bLen - 12);
+      g2.lineTo(bxc + sway * 1.4, bTop + bLen - 22);
+      g2.lineTo(bxc - bwid / 2 + sway, bTop + bLen - 12);
+      g2.closePath(); g2.fill();
+      g2.fillStyle = 'rgba(80,8,24,0.45)';
+      g2.beginPath();
+      g2.moveTo(bxc + 3, bTop + 3); g2.lineTo(bxc + bwid / 2, bTop + 3);
+      g2.lineTo(bxc + bwid / 2 + sway, bTop + bLen - 12); g2.lineTo(bxc + 3 + sway * 1.2, bTop + bLen - 24); g2.closePath(); g2.fill();
+      g2.fillStyle = '#ffd447';
+      g2.fillRect(bxc - bwid / 2, bTop + 3, 2, bLen - 16);
+      g2.fillRect(bxc + bwid / 2 - 2, bTop + 3, 2, bLen - 16);
+      g2.fillRect(bxc - bwid / 2, bTop + 3, bwid, 2);
+      g2.fillRect(bxc - bwid / 2, bTop + bLen - 26, bwid, 2);
+      var emy = bTop + 32;
+      g2.fillStyle = '#ffd447';
+      g2.beginPath();
+      g2.moveTo(bxc - 8, emy + 6); g2.lineTo(bxc - 9, emy - 4); g2.lineTo(bxc - 4, emy + 1); g2.lineTo(bxc, emy - 7);
+      g2.lineTo(bxc + 4, emy + 1); g2.lineTo(bxc + 9, emy - 4); g2.lineTo(bxc + 8, emy + 6); g2.closePath(); g2.fill();
+      g2.fillRect(bxc - 8, emy + 7, 16, 2);
+      g2.fillStyle = 'rgba(255,230,140,0.9)';
+      g2.fillRect(bxc - 1, emy + 14, 3, 3); g2.fillRect(bxc - 3, emy + 15, 7, 1); g2.fillRect(bxc, emy + 12, 1, 7);
+    }
+    // v7: iron chains hanging from the ceiling (parallax 0.5)
+    var cho = cam.x * 0.5, perCh = 76;
+    var ch0 = Math.floor(cho / perCh) - 1;
+    for (var ci = ch0; ci < ch0 + Math.ceil(W / perCh) + 3; ci++) {
+      var chx = ci * perCh - cho + 20;
+      var chLen = 24 + Math.floor(bgRand(ci * 3 + 1) * 74);
+      var chSw = Math.sin(now * 0.9 + ci * 1.7) * 2.5;
+      var link = 6;
+      for (var cy = 0; cy < chLen; cy += link) {
+        var kx = Math.round(chx + chSw * (cy / chLen));
+        g2.fillStyle = ((cy / link) % 2 === 0) ? '#3a3450' : '#4a4366';
+        g2.fillRect(kx - 1, cy, 3, link - 1);
+        g2.fillStyle = 'rgba(160,150,200,0.35)';
+        g2.fillRect(kx - 1, cy, 1, link - 2);
+        g2.fillStyle = '#120c18';
+        g2.fillRect(kx - 1, cy + link - 2, 3, 1);
+      }
+      if (chLen > 70) {
+        var hx = Math.round(chx + chSw), hy = chLen;
+        g2.fillStyle = '#5a5478'; g2.beginPath(); g2.arc(hx, hy + 4, 4, 0, 6.29); g2.fill();
+        g2.fillStyle = '#1a1420'; g2.beginPath(); g2.arc(hx, hy + 4, 2, 0, 6.29); g2.fill();
+      }
     }
     // lava glow from below
     var lg = g2.createLinearGradient(0, gy - 40, 0, H);
@@ -3447,7 +4083,17 @@ function drawQBlocks(g, camX){
     if (ch === '?' || ch === 'M' || ch === 'F') {
       var fi = Math.floor(now * 3 + tx * 0.25) % 4;
       var off = bumpOffset(tx, ty);
-      g.drawImage(T.q[fi], tx * TILE, ty * TILE + Math.round(off));
+      var fx = blockFx[tx + ',' + ty];
+      var dy = 0, flash = 0;
+      if (fx) {
+        if (fx.drop > 0) { var dk = fx.drop / 0.45; dy = -Math.round(dk * 34); flash = Math.max(flash, dk); }
+        if (fx.flash > 0) flash = Math.max(flash, fx.flash / 0.45);
+      }
+      g.drawImage(T.q[fi], tx * TILE, ty * TILE + Math.round(off) + dy);
+      if (flash > 0) {
+        g.fillStyle = 'rgba(255,255,255,' + Math.min(0.9, flash).toFixed(2) + ')';
+        g.fillRect(tx * TILE, ty * TILE + Math.round(off) + dy, TILE, TILE);
+      }
     }
   }
 }
@@ -3573,6 +4219,26 @@ function drawEnemies(g, camX){
           var tbob = (Math.floor(now * 4) % 2) ? 1 : 0;
           blitSpr(g, shT, sxt2, syt2 - tbob, false, false);
           if (Math.floor(now * 6) % 3 === 0) px(g, sxt2 + 8, syt2 - tbob + 1, 1, 1, '#ffffff');
+        }
+      }
+      continue;
+    }
+    if (e.t === 'dry') {
+      var drx = Math.round(e.x) - 2, dryBase = Math.round(e.y) + e.h;
+      if (e.state === 'walk') {
+        var dsp = (Math.floor(e.anim * 7) % 2) ? SPR.dryB : SPR.dryA;
+        blitSpr(g, dsp, drx, dryBase - dsp.height, e.dir > 0, false);
+      } else if (e.state === 'flip') {
+        blitSpr(g, SPR.dryA, drx, dryBase - SPR.dryA.height, false, true);
+      } else {
+        var pile = SPR.dryPile;
+        var jit = 0;
+        if (e.state === 'shake') jit = (Math.floor(now * 26) % 2) ? 1 : -1;
+        var pbob = (e.state === 'shake') ? Math.round(Math.sin(now * 30) * 1) : 0;
+        blitSpr(g, pile, drx + jit, dryBase - pile.height + pbob, false, false);
+        if (e.state === 'shake') {
+          // 부들부들 떨리는 뼈 조각
+          px(g, drx - 3, dryBase - 8, 1, 2, '#f8f5ea'); px(g, drx + 18, dryBase - 10, 1, 2, '#f8f5ea'); px(g, drx + 17, dryBase - 5, 1, 1, '#ff3b4e');
         }
       }
       continue;
@@ -3703,6 +4369,17 @@ function drawAxe(g){
   if (!axe || axe.taken) return;
   var bob = Math.round(Math.sin(now * 4) * 1);
   var ax = Math.round(axe.x), ay = Math.round(axe.y) + bob;
+  var locked = !!(boss && boss.state === 'fight' && boss.hp > 0);
+  if (locked) {
+    // v7: 보스를 이기기 전에는 도끼가 잠겨 있다
+    g.globalAlpha = 0.5;
+    g.drawImage(SPR.axe, ax, ay);
+    g.globalAlpha = 1;
+    px(g, ax + 2, ay + 7, 10, 8, '#7a5a00'); px(g, ax + 3, ay + 8, 8, 6, '#ffd447');
+    px(g, ax + 4, ay + 4, 1, 4, '#d8deee'); px(g, ax + 9, ay + 4, 1, 4, '#d8deee'); px(g, ax + 4, ay + 3, 6, 1, '#d8deee'); px(g, ax + 5, ay + 2, 4, 1, '#d8deee');
+    px(g, ax + 6, ay + 10, 2, 3, '#3a2200');
+    return;
+  }
   var gg = g.createRadialGradient(ax + 7, ay + 7, 1, ax + 7, ay + 7, 14);
   var ga = 0.28 + 0.12 * Math.sin(now * 5);
   gg.addColorStop(0, 'rgba(255,224,110,' + ga.toFixed(2) + ')'); gg.addColorStop(1, 'rgba(255,200,80,0)');
@@ -3732,15 +4409,176 @@ function drawBoss(g){
   g.restore();
   if (boss.flash > 0 && Math.floor(now * 30) % 2) { g.fillStyle = 'rgba(255,240,200,0.5)'; g.fillRect(bx0, by0, boss.w, boss.h); }
   if (boss.state === 'fight') {
-    for (var i = 0; i < boss.maxHp; i++) px(g, bx0 + 4 + i * 7, by0 - 8, 5, 4, i < boss.hp ? '#ff5575' : '#4a3048');
+    var ptot = boss.maxHp * 7 - 2, pxs = bx0 + Math.round((boss.w - ptot) / 2);
+    for (var i = 0; i < boss.maxHp; i++) px(g, pxs + i * 7, by0 - 8, 5, 4, i < boss.hp ? '#ff5575' : '#4a3048');
   }
+}
+function drawFireBars(g){
+  for (var i = 0; i < fireBars.length; i++) {
+    var fb = fireBars[i];
+    if (!fb.on) continue;
+    if (fb.cx + 96 < cam.x || fb.cx - 96 > cam.x + viewW) continue;
+    var gr = 0.55 + 0.25 * Math.sin(now * 8 + i);
+    var gg = g.createRadialGradient(fb.cx, fb.cy, 2, fb.cx, fb.cy, 26);
+    gg.addColorStop(0, 'rgba(255,150,50,' + (0.42 * gr).toFixed(2) + ')'); gg.addColorStop(1, 'rgba(255,120,30,0)');
+    g.fillStyle = gg; g.beginPath(); g.arc(fb.cx, fb.cy, 26, 0, 6.29); g.fill();
+    for (var k = 1; k <= fb.len; k++) {
+      var r = k * FIREBAR_SPACE;
+      var bx2 = Math.round(fb.cx + Math.cos(fb.ang) * r), by2 = Math.round(fb.cy + Math.sin(fb.ang) * r);
+      var fl = Math.floor(now * 16 + k + i) % 2;
+      px(g, bx2 - 5, by2 - 5, 10, 10, '#ff5a16');
+      px(g, bx2 - 4, by2 - 4, 8, 8, fl ? '#ffa22a' : '#ff8a20');
+      px(g, bx2 - 2, by2 - 2, 4, 4, '#ffe066'); px(g, bx2 - 1, by2 - 1, 2, 2, '#fffbe0');
+      if (fl) px(g, bx2 - 6, by2 - 1, 2, 2, '#ff7a20');
+      if (fl) px(g, bx2 + 4, by2 - 1, 2, 2, '#ff7a20');
+      px(g, bx2 - 7, by2 - 7 - ((Math.floor(now * 10 + k * 2) + i) % 3), 1, 1, '#ffd447');
+    }
+  }
+}
+function drawJr(g){
+  if (!jr) return;
+  var fr = jr.landed ? ((Math.floor(now * 7) % 2) === 0 ? SPR.jrCry : SPR.jrSad) : SPR.jrCry;
+  var hop = jr.landed ? Math.abs(Math.sin(jr.bubbleT * 7)) * 5 : 0;
+  var jx = Math.round(jr.x - 33 + Math.sin(now * 26) * 1.4);
+  var jy = Math.round(jr.feetY - 66 - hop);
+  if (!jr.landed) {
+    g.save();
+    g.translate(jr.x, jr.feetY - 33);
+    g.rotate(Math.sin(now * 12) * 0.1);
+    g.drawImage(fr, -33, -33, 66, 66);
+    g.restore();
+  } else {
+    g.drawImage(fr, jx, jy, 66, 66);
+  }
+}
+function rrPath(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.lineTo(x + w - r, y); g.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  g.lineTo(x + w, y + h - r); g.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+  g.lineTo(x + r, y + h); g.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+  g.lineTo(x, y + r); g.arc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  g.closePath();
+}
+function drawJrBubble(g){
+  if (!jr || !jr.landed || jr.bubbleT < 0.2) return;
+  var k = Math.min(1, (jr.bubbleT - 0.2) / 0.22);
+  var hop = Math.abs(Math.sin(jr.bubbleT * 7)) * 5;
+  var anchorY = jr.feetY - 66 - hop - 6;
+  var sc = 0.55 + 0.45 * k;
+  if (k >= 1) sc += Math.sin(jr.bubbleT * 16) * 0.012;
+  g.save();
+  g.translate(Math.round(jr.x), Math.round(anchorY));
+  g.scale(sc, sc);
+  var txt = jr.bubble;
+  g.font = 'bold 12px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  var tw = g.measureText(txt).width;
+  var pw = Math.ceil(tw) + 22, ph = 26;
+  var x0 = -pw / 2, y0 = -ph - 12;
+  g.fillStyle = 'rgba(0,0,0,0.35)';
+  rrPath(g, x0 + 2, y0 + 3, pw, ph, 9); g.fill();
+  g.fillStyle = '#ffffff';
+  rrPath(g, x0, y0, pw, ph, 9); g.fill();
+  g.strokeStyle = '#2a1020'; g.lineWidth = 2;
+  rrPath(g, x0, y0, pw, ph, 9); g.stroke();
+  g.beginPath(); g.moveTo(-8, y0 + ph - 1); g.lineTo(2, y0 + ph + 11); g.lineTo(11, y0 + ph - 1); g.closePath();
+  g.fillStyle = '#ffffff'; g.fill();
+  g.strokeStyle = '#2a1020'; g.beginPath(); g.moveTo(-8, y0 + ph); g.lineTo(2, y0 + ph + 11); g.lineTo(11, y0 + ph); g.stroke();
+  g.fillStyle = '#d61f3f';
+  g.fillText(txt, 0, y0 + ph / 2 + 1);
+  g.restore();
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+}
+function drawWarpSign(g){
+  if (!warp) return;
+  var cx = Math.round((warp.x0 + warp.x1) / 2);
+  var pulse = 0.32 + 0.16 * Math.sin(now * 4.5);
+  var gg = g.createRadialGradient(cx, warp.topY + 8, 4, cx, warp.topY + 8, 60);
+  gg.addColorStop(0, 'rgba(140,255,150,' + pulse.toFixed(2) + ')'); gg.addColorStop(1, 'rgba(140,255,150,0)');
+  g.fillStyle = gg; g.beginPath(); g.arc(cx, warp.topY + 8, 60, 0, 6.29); g.fill();
+  var bob = Math.round(Math.sin(now * 3) * 1.5);
+  var txt = '마리오 대모험 2 →';
+  g.font = 'bold 8px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  var tw = Math.ceil(g.measureText(txt).width) + 14;
+  var x0 = Math.round(cx - tw / 2), y0 = warp.topY - 44 + bob, h = 17;
+  px(g, cx - 1, y0 + h, 2, warp.topY - (y0 + h), '#7a5a00');
+  px(g, x0 - 2, y0 - 2, tw + 4, h + 4, '#12240f');
+  px(g, x0, y0, tw, h, '#1f4a2a');
+  px(g, x0, y0, tw, 2, '#ffd447'); px(g, x0, y0 + h - 2, tw, 2, '#ffd447');
+  px(g, x0, y0, 2, h, '#ffd447'); px(g, x0 + tw - 2, y0, 2, h, '#ffd447');
+  g.fillStyle = (Math.floor(now * 3) % 2) ? '#fff6c8' : '#ffd447';
+  g.fillText(txt, cx, y0 + h / 2 + 1);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+}
+function drawBossBar(g){
+  if (!boss || !bossFight.started) return;
+  if (boss.state !== 'fight' && !(state === 'bossclear' && bossClearT < 1.4)) return;
+  var bw = 140, bh = 12;
+  if (bw > viewW - 70) bw = viewW - 70;
+  var bx0 = Math.round((viewW - bw) / 2), by0 = 5;
+  g.fillStyle = 'rgba(8,4,14,0.72)'; g.fillRect(bx0 - 34, by0 - 3, bw + 70, bh + 8);
+  px(g, bx0 - 2, by0 - 2, bw + 4, bh + 4, '#ffd447');
+  px(g, bx0 - 1, by0 - 1, bw + 2, bh + 2, '#3a1220');
+  var seg = bw / boss.maxHp;
+  for (var i = 0; i < boss.maxHp; i++) {
+    var sx = Math.round(bx0 + i * seg) + 1, sw = Math.floor(seg) - 2;
+    if (i < boss.hp) {
+      px(g, sx, by0 + 1, sw, bh - 2, boss.flash > 0 ? '#ffffff' : (boss.hp <= 2 ? '#ff3b5c' : '#ff5575'));
+      px(g, sx, by0 + 1, sw, 2, '#ffc0cc');
+    } else px(g, sx, by0 + 1, sw, bh - 2, '#2a0e18');
+  }
+  g.font = 'bold 8px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.fillStyle = '#ffd447'; g.fillText('쿠파', bx0 - 6, by0 + bh / 2 + 1);
+  g.textAlign = 'left';
+  g.fillStyle = '#ffe9a8'; g.fillText(boss.hp + '/' + boss.maxHp, bx0 + bw + 6, by0 + bh / 2 + 1);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+}
+function drawToast(g){
+  if (!toast) return;
+  var t = toast.t, dur = toast.dur;
+  if (t >= dur) return;
+  var aIn = Math.min(1, t / 0.16), aOut = Math.min(1, (dur - t) / 0.3);
+  var alpha = Math.min(aIn, aOut);
+  var main = toast.text, sub = toast.sub || '';
+  var fs = main.length >= 15 ? 11 : 13;
+  g.font = 'bold ' + fs + 'px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  var wMain = g.measureText(main).width;
+  g.font = 'bold 8px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var wSub = sub ? g.measureText(sub).width : 0;
+  var bw = Math.ceil(Math.max(wMain, wSub)) + 22;
+  if (bw > viewW - 8) bw = viewW - 8;
+  var bh = sub ? 34 : 22;
+  var cx = Math.round(viewW / 2), y0 = 25 - Math.round((1 - aIn) * 10);
+  g.globalAlpha = alpha;
+  g.fillStyle = 'rgba(10,6,20,0.84)'; g.fillRect(cx - bw / 2, y0, bw, bh);
+  px(g, cx - bw / 2, y0, bw, 2, '#ffd447'); px(g, cx - bw / 2, y0 + bh - 2, bw, 2, '#ffd447');
+  g.fillStyle = '#fff6c8'; g.font = 'bold ' + fs + 'px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  g.fillText(main, cx, y0 + (sub ? 12 : 11) + 1);
+  if (sub) { g.fillStyle = '#ffd9a0'; g.font = 'bold 8px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif'; g.fillText(sub, cx, y0 + 25); }
+  g.globalAlpha = 1; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+}
+function drawPipeHint(g){
+  if (!pipeReady || !warp || state !== 'play') return;
+  if (warp.x0 < cam.x + viewW - 12) return;
+  var a = 0.62 + 0.3 * Math.sin(now * 6);
+  g.globalAlpha = a;
+  px(g, viewW - 84, 26, 78, 18, 'rgba(10,24,12,0.82)');
+  px(g, viewW - 84, 26, 78, 2, '#ffd447'); px(g, viewW - 84, 42, 78, 2, '#ffd447');
+  g.font = 'bold 9px "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  g.fillStyle = '#fff6c8'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('배관으로 →', viewW - 45, 36);
+  g.globalAlpha = 1; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
 }
 function drawParticles(g, camX){
   for (var i = 0; i < particles.length; i++) {
     var p = particles[i];
     if (p.x < camX - 40 || p.x > camX + viewW + 40) continue;
     var a = p.life / p.max;
-    if (p.type === 'debris') { px(g, Math.round(p.x), Math.round(p.y), p.sz, p.sz, p.col); }
+    if (p.type === 'debris' || p.type === 'bone') { px(g, Math.round(p.x), Math.round(p.y), p.sz, p.type === 'bone' ? 2 : p.sz, p.col); }
     else if (p.type === 'spark') { px(g, Math.round(p.x), Math.round(p.y), 2, 2, p.col); }
     else if (p.type === 'ring') {
       var k = 1 - a;
@@ -3810,17 +4648,33 @@ function render(){
   drawQBlocks(bx, camX);
   drawBumps(bx);
   drawPlatforms(bx, camX);
+  drawFireBars(bx);
   drawAxe(bx);
   drawItems(bx, camX);
   drawEnemies(bx, camX);
   drawBolts(bx);
   drawBoss(bx);
+  drawWarpSign(bx);
   drawFireballs(bx);
-  drawPlayer(bx);
+  if (state === 'pipein' && warp && player) {
+    bx.save();
+    bx.beginPath();
+    bx.rect(warp.x0 - 4, camYv - 40, (warp.x1 - warp.x0) + 8, (warp.topY + 9) - (camYv - 40));
+    bx.clip();
+    drawPlayer(bx);
+    bx.restore();
+  } else {
+    drawPlayer(bx);
+  }
   drawStarBar(bx);
+  if (state === 'jrscene' && jr) drawJr(bx);
   drawParticles(bx, camX);
   drawPops(bx, camX);
+  if (state === 'jrscene' && jr) drawJrBubble(bx);
   bx.restore();
+  drawBossBar(bx);
+  drawToast(bx);
+  drawPipeHint(bx);
   mctx.drawImage(buf, 0, 0, viewW, viewH, 0, 0, cv.width, cv.height);
   if (clearConfetti && state === 'clear') drawConfetti();
 }
@@ -3850,7 +4704,7 @@ function loop(ts){
   if (dt > 0.05) dt = 0.05;
   if (dt < 0) dt = 0;
   now += dt;
-  if (state === 'play' || state === 'clearwalk' || state === 'dying' || state === 'bossclear') update(dt);
+  if (state === 'play' || state === 'clearwalk' || state === 'dying' || state === 'bossclear' || state === 'jrscene' || state === 'pipein') update(dt);
   else if (state === 'title') { updatePlatforms(dt); updateBumps(dt); updateParticles(dt); updatePops(dt); }
   updatePoundBtn();
   render();
@@ -3863,6 +4717,7 @@ function showPanel(which){
   pnPause.hidden = which !== 'pause';
   pnClear.hidden = which !== 'clear';
   pnOver.hidden = which !== 'over';
+  pnM2.hidden = which !== 'm2';
   if (which === 'title') refreshTitle();
 }
 function hideOverlay(){ overlay.hidden = true; }
@@ -3883,6 +4738,8 @@ function refreshStageCards(){
 function refreshTitle(){
   $('tBest').textContent = pad0(save.best, 6);
   refreshStageCards();
+  var pv = $('btnM2Preview');
+  if (pv) pv.hidden = !save.cleared['1-4'];
 }
 function refreshSoundBtn(){
   btnSound.innerHTML = soundOn
@@ -3969,6 +4826,7 @@ function keyName(ev){
 }
 window.addEventListener('keydown', function(ev){
   var k = keyName(ev);
+  if (state === 'jrscene') { trySkipJr(); ev.preventDefault(); return; }
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') { input.left = true; ev.preventDefault(); }
   else if (k === 'ArrowRight' || k === 'd' || k === 'D') { input.right = true; ev.preventDefault(); }
   else if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') {
@@ -4094,6 +4952,25 @@ $('btnPauseRetry').onclick = function(){ startRun(run.stageIdx); };
 $('btnPauseTitle').onclick = function(){ toTitle(); };
 btnPause.onclick = function(){ togglePause(); };
 btnSound.onclick = function(){ toggleSound(); };
+$('btnM2Home').onclick = function(){ selectedStage = 0; toTitle(); };
+$('btnM2Stages').onclick = function(){ if (run && run.stageIdx != null) selectedStage = run.stageIdx; toTitle(); };
+$('btnM2Preview').onclick = function(){ AudioSys.ensure(); openM2(true); };
+function stagePointer(ev){
+  var cx = null, cy = null;
+  if (ev.changedTouches && ev.changedTouches.length) { cx = ev.changedTouches[0].clientX; cy = ev.changedTouches[0].clientY; }
+  else if (ev.clientX != null) { cx = ev.clientX; cy = ev.clientY; }
+  if (cx == null) return;
+  if (state === 'jrscene') { trySkipJr(); return; }
+  if (state === 'play' && pipeReady && warp) {
+    var rect = cv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var wx = cam.x + (cx - rect.left) * viewW / rect.width;
+    var wy = cam.y + (cy - rect.top) * viewH / rect.height;
+    if (wx > warp.x0 - 30 && wx < warp.x1 + 30 && wy > warp.topY - 46 && wy < warp.topY + warp.h + 8) enterPipe();
+  }
+}
+if (window.PointerEvent) cv.addEventListener('pointerdown', stagePointer);
+else { cv.addEventListener('touchstart', stagePointer, {passive: true}); cv.addEventListener('mousedown', stagePointer); }
 
 (function(){
   var cards = document.querySelectorAll('.stageCard');
@@ -4134,7 +5011,12 @@ window.__marioState = function(){
     onGround: player ? !!player.onGround : false, pound: player ? player.pound : 0, poundGrace: player ? Math.round(player.poundGrace * 100) / 100 : 0, inv: player ? Math.round(player.inv * 10) / 10 : 0,
     star: player ? Math.round(player.star * 10) / 10 : 0, poundCd: Math.round(poundCd * 100) / 100,
     bolts: bolts.length, axTaken: axe ? !!axe.taken : false, collapse: collapse ? !!collapse.active : false,
-    boss: boss ? { hp: boss.hp, state: boss.state, x: Math.round(boss.x), y: Math.round(boss.y), dir: boss.dir, onGround: !!boss.onGround } : null
+    boss: boss ? { hp: boss.hp, maxHp: boss.maxHp, state: boss.state, x: Math.round(boss.x), y: Math.round(boss.y), dir: boss.dir, onGround: !!boss.onGround, flash: Math.round(boss.flash * 100) / 100, starCd: Math.round(boss.starCd * 100) / 100 } : null,
+    fireBars: fireBars.length, fireBarsOn: fireBars.some ? fireBars.some(function(f){ return !!f.on; }) : false,
+    bossStarted: !!bossFight.started, toast: toast ? toast.text : '', toastSub: toast ? (toast.sub || '') : '', toastT: toast ? Math.round(toast.t * 100) / 100 : 0,
+    jr: jr ? { text: jr.bubble, landed: !!jr.landed, t: Math.round(jrT * 100) / 100, landedT: Math.round(jr.landT * 100) / 100, bubbleT: Math.round(jr.bubbleT * 100) / 100, x: Math.round(jr.x) } : null,
+    pipeReady: !!pipeReady, pipeT: Math.round(pipeT * 100) / 100, warp: warp ? { x0: warp.x0, x1: warp.x1, topY: warp.topY } : null,
+    clear: { '1-4': !!save.cleared['1-4'] }
   };
 };
 window.__marioInput = input;
@@ -4166,7 +5048,15 @@ window.__marioDebug = {
   starChance: function(v){ if (v != null) STAR_CHANCE = v; return STAR_CHANCE; },
   giveStar: function(sec){ if (player) { player.star = sec == null ? STAR_TIME : sec; player.starT = 0; } },
   poundCd: function(){ return poundCd; },
-  tintCacheSize: function(){ var n = 0; for (var k in tintCache) if (tintCache.hasOwnProperty(k)) n++; return n; }
+  tintCacheSize: function(){ var n = 0; for (var k in tintCache) if (tintCache.hasOwnProperty(k)) n++; return n; },
+  fireBars: function(){ return fireBars; },
+  blockTimers: function(){ return blockTimers; },
+  blocks: function(){ var o = []; for (var i = 0; i < BOSS_BLOCKS.length; i++) { var b = BOSS_BLOCKS[i]; o.push({ tx: b.tx, ty: b.ty, kind: b.kind, tile: tileAt(b.tx, b.ty), timer: Math.round((blockTimers[b.tx + ',' + b.ty] || 0) * 100) / 100 }); } return o; },
+  jr: function(){ return jr; },
+  warp: function(){ return warp; },
+  toast: function(){ return toast; },
+  startBossFight: function(){ startBossFight(); },
+  skipJr: function(){ trySkipJr(); }
 };
 })();
 </script>
