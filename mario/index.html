@@ -876,125 +876,27 @@ var AudioSys = (function(){
     if (!a) return;
     if (enabled) bgmPlay();
   }
-  /* ---------- v11: Yoshi "Yo-shi!" voice SFX — in-memory WAV + small HTML5 audio pool (plays even with the iOS silent switch on) ---------- */
-  var YOSHI_SR = 22050, YOSHI_VOL = 0.4, YOSHI_DUR = 0.56, YOSHI_POOL_N = 2;
-  var yoshiUrl = '', yoshiBytes = 0, yoshiSamples = 0, yoshiDur = 0;
+  /* ---------- v12: Yoshi "Yoshi!" voice SFX — cute high baby-dino voice (TTS take pitch-shifted x1.95, 0.413s mono 44.1kHz 96kbps MP3, 5,642 bytes) embedded as base64 -> Blob <audio> pool (plays even with the iOS silent switch on) ---------- */
+  var YOSHI_SR = 44100, YOSHI_VOL = 0.5, YOSHI_DUR = 0.4125, YOSHI_POOL_N = 2, YOSHI_SAMPLES = 18193;
+  var YOSHI_MP3_B64 = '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IjQ3GyCtn4NYogteaCyAc1lsPMvjgNOmU7b/PnY27Mq50gNSNmpLg/u2Ej9QEw+Mzz273suivvLnzGVW2PPpYknHSLtyj0zFItljRxPb+yWR0KIup8fNZzEZoPQ3KkW/3FylGzaBTjbaABlq4oaCzVz/+3LE6QALuSV154y2kxYlKKGn6fIlyQDsPQXDR4ktoxKpsPuWK1u16JTFKuUs7sYGsDGDLVN0HhZV7z+Hum//O6/NTixzZJCqe+e8iPt//ZKJLMqrR2tImKMV/+sNqkxBTUU0LjEgKGFscGhhIDAp' +
+    'qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq0SBLkTcRBNuVVgzZxgncWKGdqoJuiCxKBTp4cTQeasZnztx381rjOKM0u4ykeaCMxX3Al/4ep/+XFCqG6cinKCcphSKXdVcSaQchV6n+f8+N/0tukKjdKarGr/8sLSSEouONsgB2Sc3hAv/7cMTMgAzNK2vsGPERWySstPGKqjeBcCDgQR8mUpjtLqZJ+E6VW9qVxtQGNqgphQUQ4CDElnfDDev+rk0Zm/aF7dnaTKpal+TVjY5NW6Gen/+rKn8xkK3UuQCNf/UiTEFNRTQuMSAoYWxwaGEgMCmqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqoJMhOSOREkm/2XJcXhOixUP1sNIilk5i5KKVNE6mSeCRGNNmc/cii1PLEm0jmzjgt/1e+FEl3/+3LExwALvSVjp4zXkVekqfTxijpYf9UmNdjUvWhjjqjMGUmblATh7HlYSAvLblHlf/1KUoATe//1kjxCymiwqXc5VfeKxQk/8X0hLXMCqTIt4p/2//Futn+L//qFakxBTUU0LjEgKGFscGhhIDApqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7cMStgAqg1zWnmG9QqQBf9BCMBKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq' +
+    'qqqqqqqqqqqqqqqqqqqqqqo=';
+  var yoshiUrl = '', yoshiBytes = 0, yoshiSamples = YOSHI_SAMPLES, yoshiDur = YOSHI_DUR;
   var yoshiEls = [], yoshiNext = 0, yoshiCalls = 0, yoshiPlays = 0, yoshiFalls = 0;
-  function yoshiSm(x){ if (x < 0) return 0; if (x > 1) return 1; return x * x * (3 - 2 * x); }
-  function yoshiLerp(a, b, k){ return a + (b - a) * k; }
-  function yoshiEnv(t, t0, att, t1, rel){
-    if (t < t0 || t > t1) return 0;
-    if (t < t0 + att) return yoshiSm((t - t0) / att);
-    if (t > t1 - rel) return yoshiSm((t1 - t) / rel);
-    return 1;
-  }
-  // pitch contour: "Yo" 430→590→520 Hz (excited rise + small fall), "shi" 640→820→480 Hz (up-down glide)
-  function yoshiF0(t){
-    var k;
-    if (t < 0.215) {
-      k = (t - 0.015) / 0.200; if (k < 0) k = 0; else if (k > 1) k = 1;
-      if (k < 0.62) return yoshiLerp(430, 590, yoshiSm(k / 0.62));
-      return yoshiLerp(590, 520, yoshiSm((k - 0.62) / 0.38));
-    }
-    k = (t - 0.272) / 0.225; if (k < 0) k = 0; else if (k > 1) k = 1;
-    if (k < 0.42) return yoshiLerp(640, 820, yoshiSm(k / 0.42));
-    return yoshiLerp(820, 480, yoshiSm((k - 0.42) / 0.58));
-  }
-  // vowel formants: /j/+o glide (F1 310→520, F2 2150→880) for "Yo", /i/ (F1 325, F2 2320, F3 3050) for "shi"
-  function yoshiFormants(t, fs){
-    var k;
-    if (t < 0.215) {
-      k = yoshiSm((t - 0.015) / 0.075);
-      fs[0] = yoshiLerp(310, 520, k); fs[1] = yoshiLerp(2150, 880, k); fs[2] = yoshiLerp(2900, 2550, k); fs[3] = 3500;
-      return;
-    }
-    k = yoshiSm((t - 0.272) / 0.032);
-    fs[0] = yoshiLerp(430, 325, k); fs[1] = yoshiLerp(1750, 2320, k); fs[2] = yoshiLerp(2800, 3050, k); fs[3] = 3600;
-  }
-  // 0.56s PCM16 mono @22050Hz: voiced formant harmonics + "sh" fricative + soft slurp/lick attack
-  function buildYoshiWav(){
-    var n = Math.floor(YOSHI_DUR * YOSHI_SR);
-    var mix = new Float32Array(n);
-    var FG = [1.0, 0.62, 0.30, 0.10], FB = [90, 110, 160, 240];
-    var nmax = n + 4000, noise = new Float32Array(nmax);
-    var seed = 12345, i, k, fi, cnt, power, d, w, f, v;
-    for (i = 0; i < nmax; i++) { seed = (seed * 16807) % 2147483647; noise[i] = seed / 1073741823.5 - 1; }
-    var ks = [], ws = [], fs = [0, 0, 0, 0];
-    var ph = 0;
-    for (i = 0; i < n; i++) {
-      var t = i / YOSHI_SR;
-      var f0 = yoshiF0(t);
-      var env = yoshiEnv(t, 0.015, 0.035, 0.215, 0.05) + yoshiEnv(t, 0.272, 0.020, 0.500, 0.075);
-      v = 0;
-      if (env > 0) {
-        yoshiFormants(t, fs);
-        cnt = 0; power = 0;
-        for (k = 1; k <= 32; k++) {
-          f = k * f0; if (f > 7800) break;
-          w = 0;
-          for (fi = 0; fi < 4; fi++) { d = (f - fs[fi]) / (FB[fi] * 0.5); w += FG[fi] / (1 + d * d); }
-          w = w / k;
-          ks[cnt] = k; ws[cnt] = w; power += w * w; cnt++;
-        }
-        if (power > 1e-12) {
-          var norm = 1 / Math.sqrt(power * 0.5);
-          var acc = 0;
-          for (fi = 0; fi < cnt; fi++) acc += ws[fi] * Math.sin(6.283185307 * ks[fi] * ph);
-          v = acc * norm * 0.42 * env;
-        }
-        ph += f0 / YOSHI_SR; ph -= Math.floor(ph);
-      }
-      mix[i] = v;
-    }
-    // "sh" fricative: band-passed noise (~3.4kHz) leading into the /i/ vowel
-    var low = 0, band = 0, high = 0;
-    var fSh = 2 * Math.sin(Math.PI * 3400 / YOSHI_SR), qSh = 0.55;
-    for (i = 0; i < n; i++) {
-      var g2 = yoshiEnv(i / YOSHI_SR, 0.205, 0.030, 0.298, 0.035);
-      low += fSh * band; high = noise[i] * g2 - low - qSh * band; band += fSh * high;
-      mix[i] += band * 0.26;
-    }
-    // slurp / lick attack (0..70ms): sweeping band-passed noise + tiny down-chirp click
-    low = 0; band = 0;
-    var att = Math.floor(0.07 * YOSHI_SR);
-    for (i = 0; i < att; i++) {
-      var t3 = i / YOSHI_SR, kk = t3 / 0.07;
-      var f2 = 2 * Math.sin(Math.PI * (900 + 2600 * kk) / YOSHI_SR);
-      var sw = t3 / 0.06; if (sw > 1) sw = 1;
-      var ge = Math.pow(Math.sin(Math.PI * sw), 1.4) * (1 - kk * 0.5);
-      var inp = noise[(n >> 1) + i] * ge;
-      low += f2 * band; high = inp - low - 0.7 * band; band += f2 * high;
-      mix[i] += band * 0.16 + Math.sin(6.283185307 * (1500 - 900 * kk) * t3) * ge * 0.05;
-    }
-    // soft clip -> peak normalize -> PCM16
-    var peak = 0;
-    for (i = 0; i < n; i++) {
-      var x = mix[i] * 1.15, ex = Math.exp(2 * x);
-      var th = (ex - 1) / (ex + 1);
-      mix[i] = th / 1.15;
-      var av = mix[i] < 0 ? -mix[i] : mix[i];
-      if (av > peak) peak = av;
-    }
-    var gain = peak > 1e-6 ? 0.90 / peak : 0;
-    var buf = new ArrayBuffer(44 + n * 2);
-    var dv = new DataView(buf);
-    function tag(off, s){ for (var q = 0; q < s.length; q++) dv.setUint8(off + q, s.charCodeAt(q)); }
-    tag(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); tag(8, 'WAVE');
-    tag(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
-    dv.setUint32(24, YOSHI_SR, true); dv.setUint32(28, YOSHI_SR * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
-    tag(36, 'data'); dv.setUint32(40, n * 2, true);
-    for (i = 0; i < n; i++) {
-      var sv = mix[i] * gain; if (sv > 0.95) sv = 0.95; else if (sv < -0.95) sv = -0.95;
-      dv.setInt16(44 + i * 2, Math.round(sv * 32767), true);
-    }
-    return { buf: buf, dur: n / YOSHI_SR, samples: n };
+  function yoshiB64Bytes(b64){
+    var bin = atob(b64), n = bin.length, out = new Uint8Array(n);
+    for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+    return out;
   }
   function makeYoshiUrl(){
     if (yoshiUrl) return yoshiUrl;
     try {
-      var w = buildYoshiWav();
-      var blob = new Blob([w.buf], { type: 'audio/wav' });
-      yoshiBytes = blob.size; yoshiSamples = w.samples; yoshiDur = w.dur;
+      var bytes = yoshiB64Bytes(YOSHI_MP3_B64);
+      var blob = new Blob([bytes], { type: 'audio/mpeg' });
+      yoshiBytes = blob.size;
       yoshiUrl = URL.createObjectURL(blob);
     } catch (e) { yoshiUrl = ''; }
     return yoshiUrl;
@@ -1092,7 +994,7 @@ var AudioSys = (function(){
     boomCatch: function(){ note(880, 0, 0.06, 'triangle', 0.1, 1046); },
     tongue: function(){ note(320, 0, 0.07, 'square', 0.12, 720); note(640, 0.05, 0.1, 'triangle', 0.11, 980); },
     /* v11: Web Audio fallback voice for "Yo-shi!" (used only when the WAV <audio> pool cannot play) */
-    yoshi: function(){ note(494, 0, 0.11, 'triangle', 0.3, 620); note(587, 0.125, 0.06, 'sine', 0.26, 700); note(784, 0.18, 0.1, 'triangle', 0.3, 900); note(880, 0.27, 0.16, 'triangle', 0.26, 520); },
+    yoshi: function(){ note(988, 0, 0.10, 'triangle', 0.24, 1319); note(1175, 0.10, 0.05, 'sine', 0.18, 1568); note(1568, 0.15, 0.14, 'triangle', 0.22, 784); noise(0.125, 0.05, 0.04); },
     gulp: function(){ note(240, 0, 0.1, 'triangle', 0.16, 90); note(120, 0.05, 0.08, 'square', 0.1, 60); },
     eggCrack: function(){ noise(0, 0.08, 0.24); note(240, 0, 0.06, 'square', 0.14, 120); noise(0.07, 0.1, 0.2); note(190, 0.07, 0.08, 'square', 0.12, 90); },
     hatch: function(){ var ns = [523, 659, 784, 1046, 1319]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.06, 0.12, 'triangle', 0.14); note(880, 0.3, 0.16, 'square', 0.1, 1200); },
@@ -3277,7 +3179,7 @@ function tryFire(){
   if (p.ride) {
     if (p.tongue > 0 || p.tongueCd > 0) return;
     p.tongue = TONGUE_DUR; p.tongueCd = TONGUE_CD;
-    AudioSys.play('yoshi'); /* v11: 혀 낼름 "요시!" 목소리 (메모리 WAV 풀 + Web Audio fallback) */
+    AudioSys.play('yoshi'); /* v12: 혀 낼름 귀여운 아기 공룡 "요시!" 목소리 (임베드 MP3 Blob <audio> 풀 + Web Audio fallback) */
     return;
   }
   if (p.size !== 2 || fireCd > 0) return;
