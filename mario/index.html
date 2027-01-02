@@ -843,6 +843,7 @@ var AudioSys = (function(){
   }
   function musicStart(theme, fromStep){
     ensure();
+    try { makeYoshiEls(); } catch (eY) {}
     var key = TRACKS[theme] ? theme : 'grass';
     bgmTheme = key; bgmActive = true; bgmPaused = false;
     var a = bgmLoad(key);
@@ -874,6 +875,167 @@ var AudioSys = (function(){
     var a = bgmLoad(bgmTheme);
     if (!a) return;
     if (enabled) bgmPlay();
+  }
+  /* ---------- v11: Yoshi "Yo-shi!" voice SFX — in-memory WAV + small HTML5 audio pool (plays even with the iOS silent switch on) ---------- */
+  var YOSHI_SR = 22050, YOSHI_VOL = 0.4, YOSHI_DUR = 0.56, YOSHI_POOL_N = 2;
+  var yoshiUrl = '', yoshiBytes = 0, yoshiSamples = 0, yoshiDur = 0;
+  var yoshiEls = [], yoshiNext = 0, yoshiCalls = 0, yoshiPlays = 0, yoshiFalls = 0;
+  function yoshiSm(x){ if (x < 0) return 0; if (x > 1) return 1; return x * x * (3 - 2 * x); }
+  function yoshiLerp(a, b, k){ return a + (b - a) * k; }
+  function yoshiEnv(t, t0, att, t1, rel){
+    if (t < t0 || t > t1) return 0;
+    if (t < t0 + att) return yoshiSm((t - t0) / att);
+    if (t > t1 - rel) return yoshiSm((t1 - t) / rel);
+    return 1;
+  }
+  // pitch contour: "Yo" 430→590→520 Hz (excited rise + small fall), "shi" 640→820→480 Hz (up-down glide)
+  function yoshiF0(t){
+    var k;
+    if (t < 0.215) {
+      k = (t - 0.015) / 0.200; if (k < 0) k = 0; else if (k > 1) k = 1;
+      if (k < 0.62) return yoshiLerp(430, 590, yoshiSm(k / 0.62));
+      return yoshiLerp(590, 520, yoshiSm((k - 0.62) / 0.38));
+    }
+    k = (t - 0.272) / 0.225; if (k < 0) k = 0; else if (k > 1) k = 1;
+    if (k < 0.42) return yoshiLerp(640, 820, yoshiSm(k / 0.42));
+    return yoshiLerp(820, 480, yoshiSm((k - 0.42) / 0.58));
+  }
+  // vowel formants: /j/+o glide (F1 310→520, F2 2150→880) for "Yo", /i/ (F1 325, F2 2320, F3 3050) for "shi"
+  function yoshiFormants(t, fs){
+    var k;
+    if (t < 0.215) {
+      k = yoshiSm((t - 0.015) / 0.075);
+      fs[0] = yoshiLerp(310, 520, k); fs[1] = yoshiLerp(2150, 880, k); fs[2] = yoshiLerp(2900, 2550, k); fs[3] = 3500;
+      return;
+    }
+    k = yoshiSm((t - 0.272) / 0.032);
+    fs[0] = yoshiLerp(430, 325, k); fs[1] = yoshiLerp(1750, 2320, k); fs[2] = yoshiLerp(2800, 3050, k); fs[3] = 3600;
+  }
+  // 0.56s PCM16 mono @22050Hz: voiced formant harmonics + "sh" fricative + soft slurp/lick attack
+  function buildYoshiWav(){
+    var n = Math.floor(YOSHI_DUR * YOSHI_SR);
+    var mix = new Float32Array(n);
+    var FG = [1.0, 0.62, 0.30, 0.10], FB = [90, 110, 160, 240];
+    var nmax = n + 4000, noise = new Float32Array(nmax);
+    var seed = 12345, i, k, fi, cnt, power, d, w, f, v;
+    for (i = 0; i < nmax; i++) { seed = (seed * 16807) % 2147483647; noise[i] = seed / 1073741823.5 - 1; }
+    var ks = [], ws = [], fs = [0, 0, 0, 0];
+    var ph = 0;
+    for (i = 0; i < n; i++) {
+      var t = i / YOSHI_SR;
+      var f0 = yoshiF0(t);
+      var env = yoshiEnv(t, 0.015, 0.035, 0.215, 0.05) + yoshiEnv(t, 0.272, 0.020, 0.500, 0.075);
+      v = 0;
+      if (env > 0) {
+        yoshiFormants(t, fs);
+        cnt = 0; power = 0;
+        for (k = 1; k <= 32; k++) {
+          f = k * f0; if (f > 7800) break;
+          w = 0;
+          for (fi = 0; fi < 4; fi++) { d = (f - fs[fi]) / (FB[fi] * 0.5); w += FG[fi] / (1 + d * d); }
+          w = w / k;
+          ks[cnt] = k; ws[cnt] = w; power += w * w; cnt++;
+        }
+        if (power > 1e-12) {
+          var norm = 1 / Math.sqrt(power * 0.5);
+          var acc = 0;
+          for (fi = 0; fi < cnt; fi++) acc += ws[fi] * Math.sin(6.283185307 * ks[fi] * ph);
+          v = acc * norm * 0.42 * env;
+        }
+        ph += f0 / YOSHI_SR; ph -= Math.floor(ph);
+      }
+      mix[i] = v;
+    }
+    // "sh" fricative: band-passed noise (~3.4kHz) leading into the /i/ vowel
+    var low = 0, band = 0, high = 0;
+    var fSh = 2 * Math.sin(Math.PI * 3400 / YOSHI_SR), qSh = 0.55;
+    for (i = 0; i < n; i++) {
+      var g2 = yoshiEnv(i / YOSHI_SR, 0.205, 0.030, 0.298, 0.035);
+      low += fSh * band; high = noise[i] * g2 - low - qSh * band; band += fSh * high;
+      mix[i] += band * 0.26;
+    }
+    // slurp / lick attack (0..70ms): sweeping band-passed noise + tiny down-chirp click
+    low = 0; band = 0;
+    var att = Math.floor(0.07 * YOSHI_SR);
+    for (i = 0; i < att; i++) {
+      var t3 = i / YOSHI_SR, kk = t3 / 0.07;
+      var f2 = 2 * Math.sin(Math.PI * (900 + 2600 * kk) / YOSHI_SR);
+      var sw = t3 / 0.06; if (sw > 1) sw = 1;
+      var ge = Math.pow(Math.sin(Math.PI * sw), 1.4) * (1 - kk * 0.5);
+      var inp = noise[(n >> 1) + i] * ge;
+      low += f2 * band; high = inp - low - 0.7 * band; band += f2 * high;
+      mix[i] += band * 0.16 + Math.sin(6.283185307 * (1500 - 900 * kk) * t3) * ge * 0.05;
+    }
+    // soft clip -> peak normalize -> PCM16
+    var peak = 0;
+    for (i = 0; i < n; i++) {
+      var x = mix[i] * 1.15, ex = Math.exp(2 * x);
+      var th = (ex - 1) / (ex + 1);
+      mix[i] = th / 1.15;
+      var av = mix[i] < 0 ? -mix[i] : mix[i];
+      if (av > peak) peak = av;
+    }
+    var gain = peak > 1e-6 ? 0.90 / peak : 0;
+    var buf = new ArrayBuffer(44 + n * 2);
+    var dv = new DataView(buf);
+    function tag(off, s){ for (var q = 0; q < s.length; q++) dv.setUint8(off + q, s.charCodeAt(q)); }
+    tag(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); tag(8, 'WAVE');
+    tag(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, YOSHI_SR, true); dv.setUint32(28, YOSHI_SR * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    tag(36, 'data'); dv.setUint32(40, n * 2, true);
+    for (i = 0; i < n; i++) {
+      var sv = mix[i] * gain; if (sv > 0.95) sv = 0.95; else if (sv < -0.95) sv = -0.95;
+      dv.setInt16(44 + i * 2, Math.round(sv * 32767), true);
+    }
+    return { buf: buf, dur: n / YOSHI_SR, samples: n };
+  }
+  function makeYoshiUrl(){
+    if (yoshiUrl) return yoshiUrl;
+    try {
+      var w = buildYoshiWav();
+      var blob = new Blob([w.buf], { type: 'audio/wav' });
+      yoshiBytes = blob.size; yoshiSamples = w.samples; yoshiDur = w.dur;
+      yoshiUrl = URL.createObjectURL(blob);
+    } catch (e) { yoshiUrl = ''; }
+    return yoshiUrl;
+  }
+  function makeYoshiEls(){
+    if (yoshiEls.length) return yoshiEls;
+    var url = makeYoshiUrl();
+    if (!url) return yoshiEls;
+    for (var i = 0; i < YOSHI_POOL_N; i++) {
+      try {
+        var a = document.createElement('audio');
+        a.id = i === 0 ? 'yoshiAudio' : ('yoshiAudio' + (i + 1));
+        a.setAttribute('playsinline', '');
+        a.setAttribute('webkit-playsinline', '');
+        a.setAttribute('aria-hidden', 'true');
+        a.preload = 'auto';
+        a.loop = false;
+        a.volume = YOSHI_VOL;
+        a.src = url;
+        (document.body || document.documentElement).appendChild(a);
+        yoshiEls.push(a);
+      } catch (e) {}
+    }
+    return yoshiEls;
+  }
+  function yoshiPlay(){
+    yoshiCalls++;
+    var els = makeYoshiEls();
+    if (els.length) {
+      var a = els[yoshiNext % els.length];
+      yoshiNext++;
+      try {
+        try { a.currentTime = 0; } catch (e0) {}
+        var pr = a.play();
+        yoshiPlays++;
+        if (pr && pr.then) { try { pr.then(null, function(){ yoshiFalls++; try { if (sfx.yoshi) sfx.yoshi(); } catch (e3) {} }); } catch (e2) {} }
+        return;
+      } catch (e) {}
+    }
+    yoshiFalls++;
+    if (sfx.yoshi) sfx.yoshi();
   }
   var sfx = {
     jump: function(){ note(330, 0, 0.16, 'square', 0.15, 760); },
@@ -929,6 +1091,8 @@ var AudioSys = (function(){
     boom: function(){ note(420, 0, 0.1, 'triangle', 0.15, 820); note(820, 0.07, 0.12, 'sine', 0.12, 480); noise(0, 0.07, 0.08); },
     boomCatch: function(){ note(880, 0, 0.06, 'triangle', 0.1, 1046); },
     tongue: function(){ note(320, 0, 0.07, 'square', 0.12, 720); note(640, 0.05, 0.1, 'triangle', 0.11, 980); },
+    /* v11: Web Audio fallback voice for "Yo-shi!" (used only when the WAV <audio> pool cannot play) */
+    yoshi: function(){ note(494, 0, 0.11, 'triangle', 0.3, 620); note(587, 0.125, 0.06, 'sine', 0.26, 700); note(784, 0.18, 0.1, 'triangle', 0.3, 900); note(880, 0.27, 0.16, 'triangle', 0.26, 520); },
     gulp: function(){ note(240, 0, 0.1, 'triangle', 0.16, 90); note(120, 0.05, 0.08, 'square', 0.1, 60); },
     eggCrack: function(){ noise(0, 0.08, 0.24); note(240, 0, 0.06, 'square', 0.14, 120); noise(0.07, 0.1, 0.2); note(190, 0.07, 0.08, 'square', 0.12, 90); },
     hatch: function(){ var ns = [523, 659, 784, 1046, 1319]; for (var i = 0; i < ns.length; i++) note(ns[i], i * 0.06, 0.12, 'triangle', 0.14); note(880, 0.3, 0.16, 'square', 0.1, 1200); },
@@ -949,6 +1113,7 @@ var AudioSys = (function(){
     if (!enabled) return;
     ensure();
     if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    if (name === 'yoshi') { yoshiPlay(); return; }
     var f = sfx[name];
     if (f) f();
   }
@@ -956,6 +1121,7 @@ var AudioSys = (function(){
     play: play, ensure: ensure, midi: midi,
     prepare: function(){
       try { for (var k in TRACKS) if (TRACKS.hasOwnProperty(k) && (k === 'grass' || k === 'cave' || k === 'sky' || k === 'castle')) makeBgmUrl(k); } catch (e) {}
+      try { makeYoshiUrl(); } catch (e1) {}
     },
     prepareLazy: function(keys){
       try { for (var i = 0; i < keys.length; i++) if (TRACKS[keys[i]]) makeBgmUrl(keys[i]); } catch (e) {}
@@ -964,6 +1130,7 @@ var AudioSys = (function(){
       enabled = !!v;
       if (!enabled) {
         if (bgmEl && bgmActive) { try { bgmEl.pause(); } catch (e0) {} }
+        for (var yi = 0; yi < yoshiEls.length; yi++) { try { yoshiEls[yi].pause(); } catch (e1) {} }
       } else if (bgmTheme && bgmActive) {
         ensure();
         var a = bgmLoad(bgmTheme);
@@ -990,7 +1157,15 @@ var AudioSys = (function(){
         duration: a && isFinite(a.duration) ? Math.round(a.duration * 100) / 100 : 0,
         readyState: a ? a.readyState : 0, volume: a ? a.volume : 0,
         srcKind: a && a.src ? (a.src.indexOf('blob:') === 0 ? 'blob' : 'other') : '',
-        wav: urls, session: ses, loop: a ? !!a.loop : false, durs: bgmDurs
+        wav: urls, session: ses, loop: a ? !!a.loop : false, durs: bgmDurs,
+        yoshi: {
+          url: yoshiUrl, bytes: yoshiBytes, samples: yoshiSamples, dur: Math.round(yoshiDur * 1000) / 1000,
+          pool: yoshiEls.length, next: yoshiNext, calls: yoshiCalls, plays: yoshiPlays, falls: yoshiFalls,
+          paused: yoshiEls.length ? !!yoshiEls[(yoshiNext + yoshiEls.length - 1) % yoshiEls.length].paused : null,
+          time: yoshiEls.length ? Math.round(yoshiEls[(yoshiNext + yoshiEls.length - 1) % yoshiEls.length].currentTime * 1000) / 1000 : 0,
+          ready: yoshiEls.length ? yoshiEls[(yoshiNext + yoshiEls.length - 1) % yoshiEls.length].readyState : 0,
+          srcKind: yoshiEls.length && yoshiEls[0].src ? (yoshiEls[0].src.indexOf('blob:') === 0 ? 'blob' : 'other') : ''
+        }
       };
     }
   };
@@ -3193,7 +3368,7 @@ function tryFire(){
   if (p.ride) {
     if (p.tongue > 0 || p.tongueCd > 0) return;
     p.tongue = TONGUE_DUR; p.tongueCd = TONGUE_CD;
-    AudioSys.play('tongue');
+    AudioSys.play('yoshi'); /* v11: 혀 낼름 "요시!" 목소리 (메모리 WAV 풀 + Web Audio fallback) */
     return;
   }
   if (p.size !== 2 || fireCd > 0) return;
@@ -6961,6 +7136,8 @@ window.__marioState = function(){
 };
 window.__marioInput = input;
 window.__marioAudio = function(){ return AudioSys.debug(); };
+/* v11 검증용: 효과음 이름으로 직접 호출 (연타·폴백 확인) */
+window.__marioSfx = function(name, n){ for (var i = 0; i < (n || 1); i++) AudioSys.play(name); return AudioSys.debug().yoshi; };
 window.__marioDebug = {
   player: function(){ return player; },
   run: function(){ return run; },
