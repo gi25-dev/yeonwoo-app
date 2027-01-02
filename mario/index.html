@@ -1861,95 +1861,6 @@ var BOWSER_B = [
 '.HHHpppppppHHHppppppppHH........',
 ];
 
-/* --- v10: 해골 쿠파(Dry Bowser) 40x40 — 왼쪽 보기. 일반 쿠파의 웅장한 실루엣을 해골화:
-   뼈 두개골·곡선 뿔 2개·푸른 유령 불꽃 갈기·검은 눈구멍 속 붉은/주황 빛 눈동자·날카로운 뼈 이빨,
-   척추와 갈비뼈가 드러난 몸통, 짙은 흑회색 등껍질 + 아이보리 테두리 + 큼직한 뼈 가시 3개,
-   뼈 팔·발톱·다리, 마디진 뼈 꼬리. A=근엄한 기본, B=입 크게 벌린 포효 --- */
-var DRY_BOWSER_A = [
-'OOO......OOO............................',
-'OHOOO....OFO..........OOO...............',
-'OOuuOO...OFOOOOOOOO.OOOuO...............',
-'.OHWuOOOOOGFOFFOOFOOOHWuO......OOO......',
-'.OOHuuuOOFGFFGFwFGOOHWuOO......OuO......',
-'..OOHuOOWFFFFFGGGFwHFWuOO.....OOuO......',
-'..OOHOOWWWWWWWWWWFGGGuOOOOO...OHuOO.....',
-'.OOOOwwWWWWWWWWWWWWGFuOOHuO...OHuuO.....',
-'OOWWWWKKKWWWKKKKWWWWwOOOHuO..OOHWuO.....',
-'OWWWWKYYKKWwKyYKKWWWwOOOHuOO.OHWWuOO....',
-'OWKKKKeeKKWwYeeKKWwwwOOOWWuOOOHWWuuO....',
-'OwWKWKYYKWwwKYKwWWwwwOOOWWuOOOHHWuuO....',
-'OWWWWWWWWWWWWWWwWWwwwOOHWWuuOOHHHuuO....',
-'OWWWWSWSWSWSWSWwwwwwOOOHHHuuRHHHHuOO..OO',
-'OWkkSkSkSkSkSkSkwwwOO.OHHHuBBBBBBRROOOOu',
-'OWkkWWWWWWWWWWWWwwOO..ORRRBbbBBBBBRHHHuO',
-'OOOWWWWWWWWWWWWWwOO..OORbbbbbbbbBBBHHuuO',
-'.OOwwwwwwwwwwwwwwOOOOORbbhhhhhbBBBBHuuOO',
-'..OOOOOOOOOOOOWWWWWOORRbhhhhhhBBBBBBuuOO',
-'..........OOkkSSSSSWORbbhhhhhhBBBBBBHRRO',
-'.........OkkkkkkkSSSkRbbbhhhhhBBBBBBBBRO',
-'.....OOOOkWkkWWWWWkkkRbbbbBBBBBBBBbBBBRO',
-'.....OwWWWWWWwwwwwkkRRBbbBBBBBBBBbBbBBRO',
-'.....OwWWWWWWkkkkWWWRBBbBBBBBBBbBBbBBBRO',
-'.....OwWkWWwkkkkkSSSRRBBBBBBBBbBbBBBBBRO',
-'.....OwWkWWwkWWWWWkkkRBBBBBBBBBbBBBBbBRO',
-'....OOwWWWwwWwwwwwkkkRBBBBBBBBBBBbBbBbRO',
-'...OOOwWWwwwwkkkkWWWkRBBBBBBBbBBbBbBbRRO',
-'...OWWWWwwkkkkkkkSSSkRRBBBBBbBbBBbBBBROO',
-'...OWWWWwkkkkWWWWWkkkkRBBBBBBbBBBBBBRRO.',
-'..OOWwwwWWWWWwwwwwkkkkRRBBBBBBBbBBBRROO.',
-'.OOOOwwWSSSwwkkkkWWWkkkRRBBBBBbBbBRROO..',
-'OOWWWwwWOkkkkkkkkSSSkkOORRRBBBBbBRROO...',
-'OHHWWWwWOOkkkWWWWWkkkO.OOORRRRRRRROO....',
-'OHWWWWwWWWwWWwwwWWwkO....OOOORROOOO.....',
-'OHuuHHOWWWWwwWWwWWWwO.....OOwWWWwOOOO...',
-'OOuuOHOwWWwwwwwwWWwwOO.....OwWWWwWWwOOOO',
-'.OWOSOOOWWwOOOOOWWwOOOO....OOwwwwWWwwwWO',
-'.OWWWWWWWWWOOWWWWWWWWWO.....OOOOOwwOwWWO',
-'.OOSWWSWWSOOOOWSWWSWWSO.........OOOOOOOW',
-];
-var DRY_BOWSER_B = [
-'OOO.....OFOOOOO.OOO.....................',
-'OHOOO...OFFOOFOOOFO...OOO...............',
-'OOuuOO..OFFOOGOOFFO.OOOuO...............',
-'.OHWuOOOOGGFFGFOGGOOOFWuO......OOO......',
-'.OOHuuuOOGGFGGFFGGOOFWuOO......OuO......',
-'..OOHuOOWGFWWWFFGGwFGWuOO.....OOuO......',
-'..OOHOOWWWWWWWWWWWFGGuOOOOO...OHuOO.....',
-'.OOOOwwWWWWWWWWWWWWFFuOOHuO...OHuuO.....',
-'OOWWWWKKKWWWKKKKWWWWwOOOHuO..OOHWuO.....',
-'OWWWWKYYKKWwKyYKKWWWwOOOHuOO.OHWWuOO....',
-'OWKKKKeeKKWwYeeKKWwwwOOOWWuOOOHWWuuO....',
-'OwWKWKYYKWwwKYKwWWwwwOOOWWuOOOHHWuuO....',
-'OWWWWWWWWWWWWWWwWWwwwOOHWWuuOOHHHuuO....',
-'OWWWWSWSWSWSWSWwwwwwOOOHHHuuRHHHHuOO..OO',
-'OWkkkkkkkkkkkkkkwwwOO.OHHHuBBBBBBRROOOOu',
-'OWkkkkkkkkkkkkkkwwOO..ORRRBbbBBBBBRHHHuO',
-'OOkkkFGGGGGFFkkkOOO..OORbbbbbbbbBBBHHuuO',
-'.OkkSFFFFFFFFkSkOOOOOORbbhhhhhbBBBBHuuOO',
-'..kkWWWWWWWWWWWWWWWOORRbhhhhhhBBBBBBuuOO',
-'..OWWWWWWWWWWWWWwSSWORbbhhhhhhBBBBBBHRRO',
-'..OwwwwwwwwwwwwwwSSSkRbbbhhhhhBBBBBBBBRO',
-'..OOOOOOOkWkkWWWWWkkkRbbbbBBBBBBBBbBBBRO',
-'....OOwWWWWWWwwwwwkkRRBbbBBBBBBBBbBbBBRO',
-'.....OwWWWWWWkkkkWWWRBBbBBBBBBBbBBbBBBRO',
-'.....OwWkWWwkkkkkSSSRRBBBBBBBBbBbBBBBBRO',
-'.....OwWkWWwkWWWWWkkkRBBBBBBBBBbBBBBbBRO',
-'....OOwWWWwwWwwwwwkkkRBBBBBBBBBBBbBbBbRO',
-'...OOOwWWwwwwkkkkWWWkRBBBBBBBbBBbBbBbRRO',
-'...OWWWWwwkkkkkkkSSSkRRBBBBBbBbBBbBBBROO',
-'...OWWWWwkkkkWWWWWkkkkRBBBBBBbBBBBBBRRO.',
-'..OOWwwwWWWWWwwwwwkkkkRRBBBBBBBbBBBRROO.',
-'.OOOOwwWSSSwwkkkkWWWkkkRRBBBBBbBbBRROO..',
-'OOWWWwwWOkkkkkkkkSSSkkOORRRBBBBbBRROO...',
-'OHHWWWwWOOkkkWWWWWkkkO.OOORRRRRRRROO....',
-'OHWWWWwWWWwWWwwwWWwkO....OOOORROOOO.....',
-'OHuuHHOWWWWwwWWwWWWwO.....OOwWWWwOOOO...',
-'OOuuOHOwWWwwwwwwWWwwOO.....OwWWWwWWwOOOO',
-'.OWOSOOOWWwOOOOOWWwOOOO....OOwwwwWWwwwWO',
-'.OWWWWWWWWWOOWWWWWWWWWO.....OOOOOwwOwWWO',
-'.OOSWWSWWSOOOOWSWWSWWSO.........OOOOOOOW',
-];
-
 /* --- axe switch --- */
 var AXE = [
 '....WWWWWW....',
@@ -2404,9 +2315,6 @@ var SPR = (function(){
   var JP = { K:'#1a1218', P:'#f7ad3c', p:'#d8841c', l:'#ffd47a', H:'#fff4d8', h:'#c9cfe0', E:'#ffffff', T:'#1a1014', B:'#7a2a10', W:'#ffffff', w:'#ccd6e8', R:'#e2342a', r:'#9c1a16', G:'#3fae3c', L:'#7ee06a', D:'#1e6a28', O:'#ff7a2a', o:'#c94e12', C:'#ffe066', A:'#8fe0ff', S:'#3a6fd8', N:'#ffb48a', Y:'#d8a030' };
   /* --- v9 팔레트 --- */
   var BS3 = { H:'#f4f1e4', h:'#c9c2b0', R:'#bfe8ff', r:'#7fc6ff', M:'#3a1620', E:'#7fe8ff', k:'#101018', B:'#3a3448', b:'#5a5468', P:'#efe9d8', p:'#bdb49e', O:'#0f0e18', o:'#3a3648', T:'#6b6478', t:'#4a4458', l:'#c8c0d8', Q:'#2c2838', y:'#6b6478', C:'#fffdf2', c:'#d9d2bc', X:'#0f0e18' };
-  /* v10: 해골 쿠파 전용 팔레트 — 뼈 하이라이트(W)/기본(w)/그늘(S)/깊은 그늘(D), 칠흑 눈구멍(K), 뼈 사이 틈(k), 진한 외곽선(O),
-     흑회색 등껍질(B/b/h)·아이보리 테두리(R/r), 뿔·가시(H/u), 푸른 유령 불꽃(F/G), 붉은/주황 눈동자(Y/y/e) */
-  var DB = { O:'#120e1c', k:'#261a30', K:'#0a0714', W:'#fdf9ee', w:'#e2dac6', S:'#b3a998', D:'#7c7488', B:'#272334', b:'#3c374e', h:'#5c5675', R:'#efe7cf', r:'#b9ae92', H:'#f6f1dd', u:'#c9bfa4', f:'#1c5fb8', F:'#3fb0ff', G:'#a8ecff', Y:'#ff3b2a', y:'#ffb03a', e:'#fff3c8' };
   var YO = { K:'#17310f', G:'#4fc23e', L:'#9be86a', D:'#1f7c2a', W:'#ffffff', w:'#d8ead0', T:'#1a1014', R:'#e8482a', Y:'#ffd447', O:'#ff9a2a', o:'#d06a12', E:'#ffffff' };
   var EG = { K:'#2a3448', W:'#fffdf4', w:'#d8d2c0', G:'#4fc23e' };
   var WI = { K:'#6a4a00', W:'#ffffff', L:'#bfe8ff', Y:'#ffd447' };
@@ -2438,7 +2346,8 @@ var SPR = (function(){
     dryA: makeSprite(DRY_A, DP), dryB: makeSprite(DRY_B, DP), dryPile: makeSprite(DRY_PILE, DP),
     jrCry: makeSprite(JR_A, JP), jrSad: makeSprite(JR_B, JP),
     bowser: makeSprite(BOWSER_A, BS2), bowserB: makeSprite(BOWSER_B, BS2), axe: makeSprite(AXE, AX),
-    drybowser: makeSprite(DRY_BOWSER_A, DB), drybowserB: makeSprite(DRY_BOWSER_B, DB),
+    /* v11.1: 해골 쿠파는 v9 디자인으로 복원 (사용자: "쿠파가 좀 무섭네… v9의 해골 쿠파로 다시") — 일반 쿠파 32×32 도트 + v9 팔레트 BS3(창백한 뼈·푸른 눈) */
+    drybowser: makeSprite(BOWSER_A, BS3), drybowserB: makeSprite(BOWSER_B, BS3),
     yoshiA: makeSprite(YOSHI_A, YO), yoshiB: makeSprite(YOSHI_B, YO), egg: makeSprite(EGG, EG),
     wingItem: makeSprite(WING_ITEM, WI), minionA: makeSprite(MINION_A, MN), minionB: makeSprite(MINION_B, MN),
     bonebroA: makeSprite(BONEBRO_A, BB), bonebroB: makeSprite(BONEBRO_B, BB),
